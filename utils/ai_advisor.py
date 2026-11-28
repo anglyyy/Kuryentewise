@@ -37,7 +37,7 @@ def get_tips(table, rate, predicted_kwh, language="English"):
         resp = client.models.generate_content(model=_secret("GEMINI_MODEL", "gemini-2.5-flash"), contents=prompt)
         return resp.text, "Gemini AI"
     except Exception as e:  # network/quota/key problems
-        return _fallback_tips(table, rate), f"Rule-based tips (Gemini unavailable: {type(e).__name__})"
+        return _fallback_tips(table, rate), f"Rule-based tips (Gemini unavailable: {type(e).__name__}: {e})"
 
 
 # ---------- Chat ("typing bar") ----------
