@@ -1,0 +1,7 @@
+streamlit>=1.46
+pandas
+numpy
+scikit-learn
+plotly
+google-genai
+supabase>=2.0
