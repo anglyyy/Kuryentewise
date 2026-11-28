@@ -80,4 +80,4 @@ def chat_reply(question, table, rate, predicted_kwh, history, language="English"
         resp = client.models.generate_content(model=_secret("GEMINI_MODEL", "gemini-2.5-flash"), contents=prompt)
         return resp.text, "Gemini AI"
     except Exception as e:
-        return _fallback_chat(question, table, rate, predicted_kwh), f"Rule-based answer (Gemini unavailable: {type(e).__name__})"
+        return _fallback_chat(question, table, rate, predicted_kwh), f"Rule-based answer (Gemini unavailable: {type(e).__name__}: {e})"
