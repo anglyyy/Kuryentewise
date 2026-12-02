@@ -3,8 +3,12 @@ Inspired by smart-home dashboard UIs (rounded cards, pill chips, glossy blue ban
 import base64
 from datetime import date
 from html import escape
+from inspect import signature
 
 import streamlit as st
+
+# Plotly charts gained the width argument after buttons and dataframes.
+STRETCH = {"width": "stretch"} if "width" in signature(st.plotly_chart).parameters else {"use_container_width": True}
 
 BLUE = "#2F80FF"
 PALETTE = ["#2F80FF", "#0A0F1C", "#00C2FF", "#7FB2FF", "#1F4FB4", "#8FA3C4", "#5B6B85", "#0A3FA8"]
@@ -27,15 +31,12 @@ html, body, [class*="css"], .stApp { font-family: 'Sora', 'Segoe UI', sans-serif
 .stApp { background: radial-gradient(900px 600px at 50% 0%, #3B9BFF 0%, #0B4FC2 38%, #061B45 100%); background-attachment: fixed; }
 [data-testid="stHeader"] { background: #FFFFFF; box-shadow: 0 6px 24px rgba(0,10,40,.28); }
 .stApp .block-container, .stApp .stMainBlockContainer, .stApp [data-testid="stMainBlockContainer"] {
-  background: #F3F8FF; border-radius: 32px; margin: 4.8rem 50px 1rem 50px !important;
-  width: calc(100% - 100px) !important; max-width: calc(100% - 100px) !important;
+  background: #F3F8FF; border-radius: 32px; margin: 4.8rem 30px 1rem !important;
+  width: calc(100% - 60px) !important; max-width: calc(100% - 60px) !important;
                    padding: 2.2rem 2.4rem 3rem !important; box-shadow: 0 30px 80px rgba(0,10,40,.45); }
-[data-testid="stSidebar"] { background: #FFFFFF; border-right: none; }
-[data-testid="stSidebarNav"] a { border-radius: 14px; }
-[data-testid="stSidebarNav"] a[aria-current="page"] { background: linear-gradient(135deg, #2F80FF, #4FB3FF); color: #fff !important; font-weight: 600;
-                                                      box-shadow: 0 8px 20px rgba(47,128,255,.35); }
-[data-testid="stSidebarNav"] a[aria-current="page"] span { color: #fff !important; }
-[data-testid="stSidebarNav"] a:hover { background: #E6F0FF; }
+[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"],
+[data-testid="stSidebarCollapseButton"], [data-testid="collapsedControl"] { display: none !important; }
+.stApp [data-testid="stElementContainer"]:has(style) { display: none !important; }
 @media (max-width: 700px) { .stApp .block-container, .stApp .stMainBlockContainer, .stApp [data-testid="stMainBlockContainer"] { border-radius: 20px; margin: 4.8rem 10px .6rem 10px !important; width: calc(100% - 20px) !important; max-width: calc(100% - 20px) !important; padding: 1.2rem 1rem 2rem !important; } }
 
 /* ---------- landing ---------- */
@@ -126,10 +127,6 @@ html, body, [class*="css"], .stApp { font-family: 'Sora', 'Segoe UI', sans-serif
 h2, h3 { font-weight: 700; color: #05070D; letter-spacing: -.5px; }
 
 /* ---------- make every text readable: black / dark blue on light surfaces ---------- */
-[data-testid="stSidebar"] p, [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3,
-[data-testid="stSidebar"] h4, [data-testid="stSidebar"] label, [data-testid="stSidebar"] span:not([data-testid="stIconMaterial"]),
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"], [data-testid="stSidebar"] [data-testid="stCaptionContainer"] * { color: #0A1B3D !important; }
-[data-testid="stSidebarNav"] a[aria-current="page"], [data-testid="stSidebarNav"] a[aria-current="page"] * { color: #FFFFFF !important; }
 [data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] *, label, label p { color: #0A1B3D !important; font-weight: 600; }
 [data-testid="stMarkdownContainer"] > p, [data-testid="stMarkdownContainer"] > ul, [data-testid="stMarkdownContainer"] > ol,
 [data-testid="stMarkdownContainer"] > h1, [data-testid="stMarkdownContainer"] > h2, [data-testid="stMarkdownContainer"] > h3,

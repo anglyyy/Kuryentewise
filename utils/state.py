@@ -1,7 +1,5 @@
-"""Shared session state so all pages see the same data, plus optional Supabase persistence."""
+"""Shared session state so all pages see the same data, with authenticated Supabase persistence."""
 import json
-import re
-import uuid
 
 import streamlit as st
 from utils import db
@@ -26,9 +24,21 @@ DEMO_HISTORY = [  # (month number, kWh, bill in PHP)
 
 
 def init_state():
-    st.session_state.setdefault("appliances", [])
-    st.session_state.setdefault("history", [])
-    st.session_state.setdefault("rate", DEFAULT_RATE_PER_KWH)
+    """Load the account before any page reads its data or attempts an autosave."""
+    user_id = st.session_state["user_id"]
+    if st.session_state.get("_household_owner") == user_id:
+        return
+    try:
+        data = db.load_profile(user_id) or {}
+    except Exception:
+        st.error("Your household could not be loaded. Check the connection and the Supabase migration, then retry.")
+        st.button("Retry")
+        st.stop()
+    st.session_state["appliances"] = data.get("appliances", [])
+    st.session_state["history"] = data.get("history", [])
+    st.session_state["rate"] = float(data.get("rate", DEFAULT_RATE_PER_KWH))
+    st.session_state["_household_owner"] = user_id
+    st.session_state["_saved_snapshot"] = _snapshot()
 
 
 def load_demo():
@@ -37,98 +47,24 @@ def load_demo():
     st.session_state["rate"] = 13.2
 
 
-# ---------------- persistence (Supabase) ----------------
-def _clean_code(raw: str) -> str:
-    return re.sub(r"[^a-z0-9_-]", "", (raw or "").lower().strip())[:30]
-
-
-def _snapshot() -> str:
-    return json.dumps({"rate": round(float(st.session_state["rate"]), 4),
-                       "appliances": st.session_state["appliances"],
-                       "history": st.session_state["history"]}, sort_keys=True, default=str)
-
-
-def _switch_profile(code: str, fresh_start: bool = False):
-    previous = st.session_state.get("profile", "")
-    st.session_state["profile"] = code
-    st.session_state["_snap"] = None
-    st.session_state["db_error"] = ""
-    if code:
-        st.query_params["profile"] = code
-    elif "profile" in st.query_params:
-        del st.query_params["profile"]
-    if not code:
-        return
-    try:
-        data = db.load_profile(code)
-    except Exception as e:
-        st.session_state["db_error"] = f"Could not load ({type(e).__name__})"
-        return
-    if data:
-        st.session_state["appliances"] = data["appliances"]
-        st.session_state["history"] = data["history"]
-        st.session_state["rate"] = data["rate"]
-        st.session_state["_snap"] = _snapshot()
-    elif previous and fresh_start:  # typed a brand-new code in the profile box: start clean
-        st.session_state["appliances"], st.session_state["history"] = [], []
-
-
-def auto_profile():
-    """No button needed: each visitor gets an automatic profile code kept in the page link (?profile=...).
-    Data is saved under it, and opening the same link later brings the data back.
-    Switching pages drops the code from the link, so the code is also kept in the session and put back."""
-    if not db.db_enabled():
-        return
-    code = _clean_code(st.query_params.get("profile", "")) or st.session_state.get("profile", "")
-    if not code:
-        code = "kw-" + uuid.uuid4().hex[:8]
-    if st.query_params.get("profile", "") != code:
-        st.query_params["profile"] = code
-    st.session_state["profile_input"] = code
-    if code != st.session_state.get("profile", ""):
-        _switch_profile(code)
-
-
-def profile_popover():
-    """Small profile button (top right). The user types a profile code; data is saved under that code."""
-    st.session_state.setdefault("profile_input", st.query_params.get("profile", ""))
-    shown = _clean_code(st.session_state.get("profile_input", ""))
-    _, right = st.columns([5, 1.3])
-    with right:
-        with st.popover(f"👤 {shown}" if shown else "👤 Profile", use_container_width=True):
-            st.markdown("**Your profile**")
-            if not db.db_enabled():
-                st.caption("Database not connected. Your data lasts only for this browser session.")
-                return
-            raw = st.text_input("Profile code", key="profile_input", placeholder="e.g. my-house-cebu",
-                                help="A nickname so your data is saved and can be opened again. "
-                                     "Use a nickname, not your real name.")
-            code = _clean_code(raw)
-            if code != st.session_state.get("profile", ""):
-                _switch_profile(code, fresh_start=True)
-            if st.session_state.get("db_error"):
-                st.error(st.session_state["db_error"])
-            elif code:
-                st.caption(f"Saving automatically as **{code}**. Use the same code next time to get your data back.")
-            else:
-                st.caption("Type a profile code to save your appliances and bills.")
+def _snapshot():
+    return json.dumps(
+        [st.session_state["rate"], st.session_state["appliances"], st.session_state["history"]],
+        sort_keys=True,
+    )
 
 
 def autosave():
-    """Save to Supabase when something changed. Safe to call on every run."""
-    code = st.session_state.get("profile", "")
-    if not code or not db.db_enabled():
+    user_id = st.session_state.get("user_id")
+    if not user_id or st.session_state.get("_household_owner") != user_id:
         return
-    snap = _snapshot()
-    if snap == st.session_state.get("_snap"):
-        return
-    # do not create an empty profile row for visitors who have not entered anything yet
-    if not st.session_state["appliances"] and not st.session_state["history"] and st.session_state.get("_snap") is None:
+    snapshot = _snapshot()
+    if snapshot == st.session_state.get("_saved_snapshot"):
         return
     try:
-        db.save_profile(code, st.session_state["rate"], st.session_state["appliances"],
-                        st.session_state["history"])
-        st.session_state["_snap"] = snap
-        st.session_state["db_error"] = ""
-    except Exception as e:
-        st.session_state["db_error"] = f"Could not save ({type(e).__name__}). Check your Supabase keys and tables."
+        db.save_profile(user_id, st.session_state["rate"], st.session_state["appliances"], st.session_state["history"])
+    except Exception:
+        st.error("Your latest changes are still in this tab. Retry the save before logging out.")
+        st.button("Retry save")
+    else:
+        st.session_state["_saved_snapshot"] = snapshot

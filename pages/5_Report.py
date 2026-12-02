@@ -3,15 +3,12 @@ import re
 from datetime import date
 
 import streamlit as st
-from utils.state import init_state
-from utils.theme import inject_css, hero
+from utils.theme import STRETCH, hero
 from utils.estimator import build_table, total_kwh
 from utils.ai_advisor import _fallback_tips
 from models.predictor import predict_next
 
 st.set_page_config(page_title="Report", page_icon="📄", layout="wide")
-init_state()
-inject_css()
 hero("Downloadable Report", "Summary of your usage, prediction and recommendations.")
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -135,11 +132,11 @@ csv_text = table.to_csv(index=False)
 
 b = st.columns(3)
 b[0].download_button("Download report (HTML)", html_text, "kuryentewise_report.html", "text/html",
-                     type="primary", width="stretch")
+                     type="primary", **STRETCH)
 b[1].download_button("Download report (Markdown)", md_text, "kuryentewise_report.md", "text/markdown",
-                     width="stretch")
+                     **STRETCH)
 b[2].download_button("Download appliance table (CSV)", csv_text, "kuryentewise_appliances.csv", "text/csv",
-                     width="stretch")
+                     **STRETCH)
 st.caption("Tip: open the HTML file in your browser and choose Print > Save as PDF.")
 st.divider()
 
@@ -148,13 +145,13 @@ st.header("KuryenteWise Report")
 st.caption(f"Generated: {today_str}")
 st.subheader("1. Appliance usage and estimated bill")
 st.write(f"Electricity rate: PHP {rate:g} per kWh")
-st.dataframe(table, width="stretch", hide_index=True)
+st.dataframe(table, hide_index=True, **STRETCH)
 st.markdown(f"**Estimated monthly usage:** {kwh:,.1f} kWh  \n**Estimated monthly bill:** PHP {bill:,.2f}")
 st.markdown(f"**Biggest energy consumers:** {biggest}")
 st.subheader("2. Bill history")
 if hist:
     st.dataframe([{"Month": MONTHS[x["month"] - 1], "kWh": x["kwh"], "Bill (PHP)": x["bill"]} for x in hist],
-                 width="stretch", hide_index=True)
+                 hide_index=True, **STRETCH)
 else:
     st.info("No bill history yet. Add months on the Bill History page.")
 st.subheader("3. Next-month prediction")

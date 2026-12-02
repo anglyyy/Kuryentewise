@@ -1,12 +1,9 @@
 import streamlit as st
-from utils.state import init_state
-from utils.theme import inject_css, hero
+from utils.theme import hero
 from utils.estimator import build_table, total_kwh
 from utils.ai_advisor import get_tips, chat_reply
 
 st.set_page_config(page_title="AI Advisor", page_icon="💡", layout="wide")
-init_state()
-inject_css()
 hero("AI Energy-Saving Advisor", "Personalized tips to cut your kuryente.")
 
 apps = st.session_state["appliances"]
@@ -35,7 +32,8 @@ chat = st.session_state.setdefault("chat", [])
 for m in chat:
     with st.chat_message(m["role"]):
         st.markdown(m["content"])
-question = st.chat_input("Ask about your bill, appliances, or saving tips...")
+with st.container():
+    question = st.chat_input("Ask about your bill, appliances, or saving tips...")
 if question:
     with st.chat_message("user"):
         st.markdown(question)
@@ -49,5 +47,5 @@ if chat and st.button("Clear chat"):
     st.session_state["chat"] = []
     st.rerun()
 
-st.info("Want to test changes like \"aircon 2 hours less per day\"? Open **What If Simulator** in the sidebar. "
+st.info("Want to test changes like \"aircon 2 hours less per day\"? Open **What-If** in the bottom menu. "
         "To save your tips in a file, open **Report**.")

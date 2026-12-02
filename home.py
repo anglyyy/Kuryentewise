@@ -1,11 +1,9 @@
 import streamlit as st
 from utils.appliances import COMMON_APPLIANCES
 from utils.estimator import build_table, total_kwh
-from utils.state import init_state, load_demo
-from utils.theme import inject_css, landing_hero, feature_cards, appliance_tiles
+from utils.state import load_demo
+from utils.theme import STRETCH, landing_hero, feature_cards, appliance_tiles
 
-init_state()
-inject_css()
 
 apps = st.session_state["appliances"]
 rate = st.session_state["rate"]
@@ -17,10 +15,10 @@ else:
 feature_cards()
 
 top = st.columns([1, 1, 2])
-if top[0].button("Load Demo Data", type="primary", width="stretch"):
+if top[0].button("Load Demo Data", type="primary", **STRETCH):
     load_demo()
     st.rerun()
-if top[1].button("Clear All", width="stretch"):
+if top[1].button("Clear All", **STRETCH):
     st.session_state["appliances"], st.session_state["history"] = [], []
     st.rerun()
 st.session_state["rate"] = top[2].number_input("Electricity rate (PHP per kWh) — check your latest bill",
@@ -35,7 +33,7 @@ with st.form("add_appliance", clear_on_submit=True):
     qty = c[2].number_input("Qty", min_value=1, value=1)
     hours = c[3].number_input("Hours/day", min_value=0.0, max_value=24.0, value=4.0, step=0.5)
     c[4].write("")
-    submitted = c[4].form_submit_button("Add", width="stretch")
+    submitted = c[4].form_submit_button("Add", **STRETCH)
     if submitted:
         label = custom.strip() if name.startswith("Other") and custom.strip() else name
         w = watts or COMMON_APPLIANCES.get(name, 100)
@@ -51,7 +49,7 @@ rate = st.session_state["rate"]
 table = build_table(apps, rate)
 appliance_tiles(table)
 with st.expander("See full table"):
-    st.dataframe(table, width="stretch", hide_index=True)
+    st.dataframe(table, hide_index=True, **STRETCH)
 rm = st.selectbox("Remove an appliance", ["—"] + [a["name"] for a in apps])
 if rm != "—":
     st.session_state["appliances"].remove(next(a for a in apps if a["name"] == rm))
@@ -64,4 +62,4 @@ m[0].metric("Estimated usage", f"{kwh:,.1f} kWh")
 m[1].metric("Estimated bill", f"PHP {kwh * rate:,.2f}")
 m[2].metric("Biggest consumer", table.sort_values("kWh/month").iloc[-1]["Appliance"])
 st.caption("Formula: kWh = (watts x qty x hours/day x 30) / 1000; Bill = kWh x rate. "
-           "Next: open **Bill History & Prediction** in the sidebar.")
+           "Open **History** in the bottom menu to add past bills.")

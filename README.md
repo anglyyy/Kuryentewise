@@ -1,25 +1,64 @@
 # KuryenteWise
-AI Electricity Bill Predictor and Energy-Saving Advisor for Filipino Households.
-Course: Applications Development and Emerging Technologies (BSIT-3B)
-Members: Joanah Loraine S. Mante, Angelie G. Opon
+
+KuryenteWise helps Filipino households estimate electricity costs, forecast the next bill and compare ways to save.
+
+Course — Applications Development and Emerging Technologies (BSIT-3B)
+
+Members — Joanah Loraine S. Mante and Angelie G. Opon
+
+## Set up Supabase
+
+1. Open your Supabase project. Under **Authentication → Sign In / Providers**, enable **Email** and allow new users to sign up. Keep **Confirm email** enabled for deployment. For quick testing in a development project, you can turn it off to sign in immediately after signup.
+2. Under **Authentication → URL Configuration**, set **Site URL** to `http://localhost:8501` for local testing. Set it to your deployed HTTPS app URL when you go live. With confirmation enabled, users open the email link, then log in with their password. For public signups, configure a sender for confirmation emails in Supabase. [Supabase password authentication](https://supabase.com/docs/guides/auth/passwords)
+3. Run [supabase_auth_migration.sql](supabase_auth_migration.sql) in the **SQL Editor**. It supports a fresh project and one using the original profile-code schema. Upgrading? Back up the database first. The migration preserves the old tables in the restricted `kw_legacy` schema. New accounts start with empty households because the old codes contain no verified account ownership.
+4. The three active tables in **public** are `profiles`, `appliances`, and `bill_history`. Each uses a UUID `user_id` and row-level security. In **Table Editor**, check that RLS is enabled on all three.
+5. Get your project URL and **publishable** key from the project’s **Connect** dialog or **Settings → API Keys**. A legacy **anon** key also works. Put them in the Streamlit secrets described below. [Supabase API keys](https://supabase.com/docs/guides/getting-started/api-keys)
 
 ## Run locally
+
+From the folder containing `app.py`, create a fresh Python environment. These commands use Windows PowerShell and Python 3.12.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+if (!(Test-Path .streamlit/secrets.toml)) {
+    Copy-Item .streamlit/secrets.toml.example .streamlit/secrets.toml
+}
 ```
-pip install -r requirements.txt
-cp .streamlit/secrets.toml.example .streamlit/secrets.toml   # then add your Gemini key
+
+On macOS or Linux, use `python3 -m venv .venv`, activate it with `source .venv/bin/activate`, and copy the example file if needed. Edit `.streamlit/secrets.toml` to set `SUPABASE_URL` and `SUPABASE_KEY`. Accounts and autosave require these settings. `GEMINI_API_KEY` is optional. The Advisor provides built-in tips when Gemini is unavailable. Git ignores the local secrets file.
+
+```powershell
 streamlit run app.py
 ```
-The app works without a Gemini key (rule-based tips fallback).
 
-## Deploy (Streamlit Community Cloud)
-Push to GitHub > share.streamlit.io > New app > select repo, main file `app.py` > Advanced settings > Secrets (paste the contents of secrets.toml).
+On Windows, you can also launch the configured project with `run.bat`. Open [KuryenteWise on localhost](http://localhost:8501). If PowerShell prevents activation, use `.\.venv\Scripts\python.exe -m streamlit run app.py` after installing the requirements with that same interpreter.
 
 ## User guide
-1. Click **Load Demo Data** (or add your own appliances and rate).
-2. Home: see estimated monthly bill.
-3. **Bill History & Prediction**: add past months, see next-month forecast.
-4. **Dashboard**: charts per appliance.
-5. **AI Advisor**: tips and what-if simulator.
 
-## Libraries / AI
-Streamlit, pandas, NumPy, scikit-learn (Random Forest, Linear Regression), Plotly, Google Gemini API.
+Open **Sign up**, enter your full name and email, then enter the same password twice (at least eight characters). If email confirmation is enabled, confirm your address and use **Log in**. Once signed in, choose a page from the bottom menu.
+
+| Page | What you can do |
+| --- | --- |
+| Home | Add appliances and set your electricity rate to estimate monthly usage and cost. **Load Demo Data** replaces the current household inputs with a sample. |
+| History | Enter past bills in chronological order and see a next-month forecast. Three months of history unlock the model-based forecast. |
+| Dashboard | Compare appliance costs and monthly trends. |
+| Advisor | Generate savings tips or ask a question in the chat. |
+| What-If | Change daily usage with the sliders to compare projected costs. |
+| Report | Download your household report as HTML or Markdown, or export the appliance table as CSV. |
+
+The bottom menu keeps your session open while you move between pages. Your saved rate, appliances and bills return when you sign in again. Reports are generated from the active household. Use **Log out** in the account area to end the session. A full browser reload can require a new login.
+
+## Test locally with two accounts
+
+1. Sign up as the first test user. On Home, add an appliance with a recognizable name. In History, enter a bill. Open Report and check both values.
+2. On a narrow screen, tap each of the six menu items. Check that the active item turns blue, the menu stays at the bottom as you scroll, and you can reach the last control, including the Advisor chat box.
+3. Log out. The login card should appear, including when you open a bookmarked Report URL. Sign up as a second user. Home and History should be empty and Report should prompt you to add appliances.
+4. Sign back in as the first user. Check that the original appliance and bill return. Also try a wrong password and mismatched signup passwords to verify the form feedback.
+
+## Deploy to Streamlit Community Cloud
+
+Push the project files to your GitHub repository. In [Streamlit Community Cloud](https://share.streamlit.io), choose **Create app**, then select the repository, branch and path to `app.py`. In **Advanced settings**, choose Python 3.12 and enter the same TOML settings under **Secrets**. Deploy and update Supabase’s Site URL to the deployed app address. [Community Cloud deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
+
+Built with Streamlit, pandas, NumPy, scikit-learn, Plotly, Supabase and Google Gemini. The forecasting model trains on synthetic household data.

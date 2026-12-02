@@ -1,31 +1,92 @@
--- Run this once in Supabase: SQL Editor > New query > paste > Run.
+-- Fresh Supabase project. To upgrade the original schema, run supabase_auth_migration.sql.
+begin;
 
-create table if not exists profiles (
-  code        text primary key,
-  rate        numeric not null default 13,
-  updated_at  timestamptz not null default now()
+create table if not exists public.profiles (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  rate numeric not null default 13,
+  updated_at timestamptz not null default now()
 );
 
-create table if not exists appliances (
-  id            bigint generated always as identity primary key,
-  profile_code  text not null references profiles(code) on delete cascade,
-  name          text not null,
-  watts         numeric not null,
-  qty           integer not null default 1,
-  hours         numeric not null
+create table if not exists public.appliances (
+  id bigint generated always as identity primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  name text not null,
+  watts numeric not null,
+  qty integer not null default 1,
+  hours numeric not null
 );
 
-create table if not exists bill_history (
-  profile_code  text not null references profiles(code) on delete cascade,
-  month         integer not null check (month between 1 and 12),
-  kwh           numeric not null,
-  bill          numeric not null,
-  position      integer not null default 0,
-  primary key (profile_code, month)
+create index if not exists appliances_user_id_idx on public.appliances (user_id, id);
+
+create table if not exists public.bill_history (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  month integer not null check (month between 1 and 12),
+  kwh numeric not null,
+  bill numeric not null,
+  position integer not null default 0,
+  primary key (user_id, month)
 );
 
--- Simple school-project setup: the app talks to these tables with the anon key.
--- (No personal data is stored: only a nickname-style profile code, appliances and bills.)
-alter table profiles      disable row level security;
-alter table appliances    disable row level security;
-alter table bill_history  disable row level security;
+-- A single owner policy covers reading, writing, and changes to the owner column.
+do $policies$
+declare
+  tbl text;
+begin
+  foreach tbl in array array['profiles','appliances','bill_history'] loop
+    execute format('alter table public.%I enable row level security', tbl);
+    execute format('revoke all on public.%I from public, anon, authenticated', tbl);
+    execute format('grant select, insert, update, delete on public.%I to authenticated', tbl);
+    execute format('drop policy if exists household_owner on public.%I', tbl);
+    execute format(
+      'create policy household_owner on public.%I for all to authenticated
+       using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id)', tbl);
+  end loop;
+end
+$policies$;
+
+-- Read the settings and both ordered lists from the same database snapshot.
+create or replace function public.kw_load_household()
+returns jsonb language sql stable security invoker set search_path = '' as $$
+  select jsonb_build_object(
+    'rate', p.rate,
+    'appliances', coalesce((select jsonb_agg(jsonb_build_object(
+        'name', a.name, 'watts', a.watts, 'qty', a.qty, 'hours', a.hours) order by a.id)
+      from public.appliances a where a.user_id = p.user_id), '[]'::jsonb),
+    'history', coalesce((select jsonb_agg(jsonb_build_object(
+        'month', h.month, 'kwh', h.kwh, 'bill', h.bill) order by h.position)
+      from public.bill_history h where h.user_id = p.user_id), '[]'::jsonb)
+  ) from public.profiles p where p.user_id = (select auth.uid());
+$$;
+
+-- The upsert locks this user's profile until both lists are saved. Errors roll back the whole save.
+create or replace function public.kw_save_household(p_rate numeric, p_appliances jsonb, p_history jsonb)
+returns void language plpgsql security invoker set search_path = '' as $$
+declare
+  owner_id uuid := auth.uid();
+begin
+  if owner_id is null then
+    raise exception 'Sign in to save your household' using errcode = '42501';
+  end if;
+  insert into public.profiles(user_id, rate) values (owner_id, p_rate)
+    on conflict (user_id) do update set rate = excluded.rate, updated_at = now();
+
+  delete from public.appliances where user_id = owner_id;
+  insert into public.appliances(user_id, name, watts, qty, hours)
+    select owner_id, item->>'name', (item->>'watts')::numeric,
+           (item->>'qty')::integer, (item->>'hours')::numeric
+    from jsonb_array_elements(p_appliances) with ordinality as a(item, position)
+    order by position;
+
+  delete from public.bill_history where user_id = owner_id;
+  insert into public.bill_history(user_id, month, kwh, bill, position)
+    select owner_id, (item->>'month')::integer, (item->>'kwh')::numeric,
+           (item->>'bill')::numeric, (position-1)::integer
+    from jsonb_array_elements(p_history) with ordinality as h(item, position);
+end;
+$$;
+
+revoke all on function public.kw_load_household(), public.kw_save_household(numeric,jsonb,jsonb) from public, anon;
+grant execute on function public.kw_load_household(), public.kw_save_household(numeric,jsonb,jsonb) to authenticated;
+
+notify pgrst, 'reload schema';
+commit;

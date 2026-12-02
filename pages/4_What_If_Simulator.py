@@ -1,13 +1,10 @@
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-from utils.state import init_state
-from utils.theme import inject_css, hero, style_fig, PALETTE
+from utils.theme import STRETCH, hero, style_fig, PALETTE
 from utils.estimator import appliance_kwh
 
 st.set_page_config(page_title="What-If Simulator", page_icon="🎚️", layout="wide")
-init_state()
-inject_css()
 hero("What-If Simulator", "Change daily hours (e.g. aircon 2 hours less) and see the projected bill right away.")
 
 apps = st.session_state["appliances"]
@@ -59,4 +56,4 @@ long = df.melt(id_vars="Appliance", value_vars=["Current", "Projected"],
 fig = px.bar(long, x="Appliance", y="PHP / month", color="Scenario", barmode="group",
              color_discrete_sequence=PALETTE)
 fig.update_layout(height=420, xaxis_title=None, legend_title_text=None)
-st.plotly_chart(style_fig(fig), width="stretch")
+st.plotly_chart(style_fig(fig), **STRETCH)

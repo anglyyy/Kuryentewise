@@ -4,4 +4,4 @@ numpy
 scikit-learn
 plotly
 google-genai
-supabase>=2.0
+supabase>=2.18,<3

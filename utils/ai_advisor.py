@@ -36,8 +36,8 @@ def get_tips(table, rate, predicted_kwh, language="English"):
         )
         resp = client.models.generate_content(model=_secret("GEMINI_MODEL", "gemini-2.5-flash"), contents=prompt)
         return resp.text, "Gemini AI"
-    except Exception as e:  # network/quota/key problems
-        return _fallback_tips(table, rate), f"Rule-based tips (Gemini unavailable: {type(e).__name__}: {e})"
+    except Exception:  # network/quota/key problems
+        return _fallback_tips(table, rate), "Rule-based tips (Gemini is unavailable)"
 
 
 # ---------- Chat ("typing bar") ----------
@@ -50,7 +50,7 @@ def _fallback_chat(question, table, rate, predicted_kwh):
             per_hour = r["kWh/month"] / r["Hours/day"] * rate if r["Hours/day"] else 0
             return (f"**{r['Appliance']}** uses about **{r['kWh/month']} kWh/month** "
                     f"(PHP {r['Cost (PHP)']:,.0f}). Each hour less per day saves roughly "
-                    f"**PHP {per_hour:,.0f}/month**. Try the What-If Simulator below to test it.")
+                    f"**PHP {per_hour:,.0f}/month**. Open What-If in the bottom menu to test it.")
     # 2) next-month bill / prediction
     if any(k in q for k in ["next month", "predict", "forecast", "magkano", "pila", "bill"]):
         return (f"Your predicted next-month usage is about **{predicted_kwh:,.0f} kWh**, which is "
@@ -79,5 +79,5 @@ def chat_reply(question, table, rate, predicted_kwh, history, language="English"
         )
         resp = client.models.generate_content(model=_secret("GEMINI_MODEL", "gemini-2.5-flash"), contents=prompt)
         return resp.text, "Gemini AI"
-    except Exception as e:
-        return _fallback_chat(question, table, rate, predicted_kwh), f"Rule-based answer (Gemini unavailable: {type(e).__name__}: {e})"
+    except Exception:
+        return _fallback_chat(question, table, rate, predicted_kwh), "Rule-based answer (Gemini is unavailable)"
