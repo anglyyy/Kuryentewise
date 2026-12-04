@@ -62,3 +62,20 @@ The bottom menu keeps your session open while you move between pages. Your saved
 Push the project files to your GitHub repository. In [Streamlit Community Cloud](https://share.streamlit.io), choose **Create app**, then select the repository, branch and path to `app.py`. In **Advanced settings**, choose Python 3.12 and enter the same TOML settings under **Secrets**. Deploy and update Supabase’s Site URL to the deployed app address. [Community Cloud deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
 
 Built with Streamlit, pandas, NumPy, scikit-learn, Plotly, Supabase and Google Gemini. The forecasting model trains on synthetic household data.
+
+## Login design and password recovery
+
+The login and signup forms use the existing KuryenteWise logo in a frosted-glass card. The native password eye button reveals or hides the value. **Remember me** retains the email after logging out in the same tab. A full browser refresh can clear it. Google and Facebook buttons are omitted because their OAuth providers and callbacks require additional configuration.
+
+To enable **Forgot password?**, open **Authentication → Email Templates → Reset Password** in Supabase and replace the message body with the following. The app accepts the code directly.
+
+```html
+<h2>Reset your KuryenteWise password</h2>
+<p>Enter this code in KuryenteWise to choose a new password.</p>
+<p><strong>{{ .Token }}</strong></p>
+<p>If you did not request a reset, you can ignore this email.</p>
+```
+
+Then set `PASSWORD_RESET_ENABLED = true` in your local `.streamlit/secrets.toml` or Streamlit Cloud secrets. Use the Supabase email provider settings to configure delivery for your deployment. The app sends a recovery code with `reset_password_for_email`, verifies it with `verify_otp(type="recovery")` and sets the password with `update_user`. A friendly setup message appears until recovery is enabled. [Supabase email template documentation](https://supabase.com/docs/guides/auth/auth-email-templates)
+
+Test with `python -m streamlit run app.py`. Check Log in and Sign up at desktop and phone widths, toggle the password eye, test invalid inputs, and sign in to check the bottom menu. For recovery, request a code, enter it, set a new password, and log in again.
