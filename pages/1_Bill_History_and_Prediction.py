@@ -2,6 +2,7 @@ import streamlit as st
 import plotly.graph_objects as go
 from utils.theme import STRETCH, hero, style_fig
 from utils.estimator import total_kwh
+from utils.state import INTERVIEW_BILL_NOTE, history_bill_basis
 from models.predictor import predict_next, get_model
 
 st.set_page_config(page_title="Bill History & Prediction", page_icon="📈", layout="wide")
@@ -26,7 +27,10 @@ if not hist:
     st.stop()
 
 st.caption("Enter months in order (oldest first) so the forecast follows the right sequence.")
-st.dataframe([{"Month": MONTHS[x["month"] - 1], "kWh": x["kwh"], "Bill (PHP)": x["bill"]} for x in hist],
+if any(x.get("bill_estimated") for x in hist):
+    st.caption(INTERVIEW_BILL_NOTE)
+st.dataframe([{"Month": MONTHS[x["month"] - 1], "kWh": x["kwh"], "Bill (PHP)": x["bill"],
+               "Bill basis": history_bill_basis(x)} for x in hist],
              hide_index=True, **STRETCH)
 
 est = total_kwh(st.session_state["appliances"])
@@ -51,4 +55,7 @@ with st.expander("Model evaluation (train/test split)"):
     name, _, metrics = get_model()
     st.write(f"Selected model: **{name}**")
     st.table(metrics)
-    st.caption("Currently trained on synthetic data. Replace with a real dataset before the demo.")
+    st.caption("Currently trained on synthetic data. Replace with a real dataset before the demo. "
+               "The three interviewed households are used strictly as sample/validation cases, "
+               "not as training data. The metrics above come from the synthetic train/test split, "
+               "not from the interview cases.")

@@ -1,0 +1,10 @@
+house,year,month,month_name,kwh,source
+House 1,2026,2,February,400,"Interview with Joanah (Angelie Opon), household respondent, 2026"
+House 1,2026,3,March,380,"Interview with Joanah (Angelie Opon), household respondent, 2026"
+House 1,2026,4,April,500,"Interview with Joanah (Angelie Opon), household respondent, 2026"
+House 2,2026,9,September,200,"Interview with Joanah (Angelie Opon), household respondent, 2026"
+House 2,2026,10,October,190,"Interview with Joanah (Angelie Opon), household respondent, 2026"
+House 2,2026,11,November,250,"Interview with Joanah (Angelie Opon), household respondent, 2026"
+House 3,2026,6,June,90,"Interview with Joanah (Angelie Opon), household respondent, 2026"
+House 3,2026,7,July,100,"Interview with Joanah (Angelie Opon), household respondent, 2026"
+House 3,2026,8,August,120,"Interview with Joanah (Angelie Opon), household respondent, 2026"

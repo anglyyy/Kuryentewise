@@ -79,3 +79,38 @@ To enable **Forgot password?**, open **Authentication → Email Templates → Re
 Then set `PASSWORD_RESET_ENABLED = true` in your local `.streamlit/secrets.toml` or Streamlit Cloud secrets. Use the Supabase email provider settings to configure delivery for your deployment. The app sends a recovery code with `reset_password_for_email`, verifies it with `verify_otp(type="recovery")` and sets the password with `update_user`. A friendly setup message appears until recovery is enabled. [Supabase email template documentation](https://supabase.com/docs/guides/auth/auth-email-templates)
 
 Test with `python -m streamlit run app.py`. Check Log in and Sign up at desktop and phone widths, toggle the password eye, test invalid inputs, and sign in to check the bottom menu. For recovery, request a code, enter it, set a new password, and log in again.
+
+## Interview Data & References
+
+Source: **Joanah / Angelie Opon**, household respondent, interview (2026).
+The dataset in [data/household_interviews.csv](data/household_interviews.csv) contains
+nine self-reported monthly kWh readings across three households, spanning
+**February–November 2026**. These are three separate three-month histories.
+
+| Household | Reading period (2026) | Monthly usage (kWh) |
+| --- | --- | --- |
+| House 1 | February, March, April | 400, 380, 500 |
+| House 2 | September, October, November | 200, 190, 250 |
+| House 3 | June, July, August | 90, 100, 120 |
+
+Only electricity usage was collected during the interview. Peso bill amounts are
+**estimated at ₱13.20/kWh**, using `bill = round(kwh * 13.2, 2)`; they are not
+reported or verified bills. The CSV preserves the collected kWh figures and their
+source. The sample loader adds estimated bills and provenance metadata in session
+state. Changing the current electricity rate affects forecasts, not these original
+sample bill estimates.
+
+On Home, select **House 1**, **House 2**, or **House 3**, then click
+**Load Sample Household**. Open History to view the readings and prediction, or
+Report to preview/download a report with the interview reference. No appliance
+inventory was collected, so a loaded sample starts with an empty appliance list.
+Reports support these history-only samples. Sample sessions are kept in the current
+tab, with autosave paused; **Return to My Household** restores your previous inputs
+and resumes normal autosave. A reload or logout ends the sample session.
+
+The Random Forest and Linear Regression models remain trained on **synthetic data**.
+The three interviewed households are used strictly as **sample/validation cases,
+not training data**, and do not contribute to the displayed synthetic train/test
+metrics. Each history provides the three months required to generate a forecast.
+Without a measured following month, these cases alone do not establish forecast
+accuracy.

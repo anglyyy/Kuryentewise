@@ -1,7 +1,8 @@
 import streamlit as st
 from utils.appliances import COMMON_APPLIANCES
 from utils.estimator import build_table, total_kwh
-from utils.state import load_demo
+from utils.state import (INTERVIEW_BILL_NOTE, SAMPLE_HOUSEHOLDS, clear_household,
+                         load_demo, load_sample_household, restore_household)
 from utils.theme import STRETCH, landing_hero, feature_cards, appliance_tiles
 
 
@@ -14,15 +15,32 @@ else:
     landing_hero()
 feature_cards()
 
-top = st.columns([1, 1, 2])
+top = st.columns([1, 2, 1])
 if top[0].button("Load Demo Data", type="primary", **STRETCH):
     load_demo()
     st.rerun()
-if top[1].button("Clear All", **STRETCH):
-    st.session_state["appliances"], st.session_state["history"] = [], []
+with top[1]:
+    sample = st.selectbox("Sample household", list(SAMPLE_HOUSEHOLDS),
+                          help="Interview readings from 2026; peso bills are estimated.")
+    if st.button("Load Sample Household", **STRETCH):
+        load_sample_household(sample)
+        st.rerun()
+if top[2].button("Clear All", **STRETCH):
+    clear_household()
     st.rerun()
-st.session_state["rate"] = top[2].number_input("Electricity rate (PHP per kWh) — check your latest bill",
-                                               min_value=1.0, value=float(st.session_state["rate"]), step=0.1)
+
+if "_sample_previous_state" in st.session_state:
+    st.caption("Sample session: changes stay in this tab. Return to your household to resume autosave.")
+    if st.button("Return to My Household"):
+        restore_household()
+        st.rerun()
+metadata = st.session_state.get("history_metadata")
+if metadata:
+    st.info(f"{metadata['house']} · {metadata['year']} interview sample. {INTERVIEW_BILL_NOTE}")
+    st.caption(f"Source: {metadata['source']}. Open History or Report in the bottom menu.")
+
+st.session_state["rate"] = st.number_input("Electricity rate (PHP per kWh) — check your latest bill",
+                                          min_value=1.0, value=float(st.session_state["rate"]), step=0.1)
 
 st.subheader("1. Add your appliances")
 with st.form("add_appliance", clear_on_submit=True):

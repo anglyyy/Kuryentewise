@@ -1,6 +1,8 @@
 """Next-month kWh prediction.
 
 Trains on SYNTHETIC household data by default (so the app runs anywhere).
+The three interviewed households in data/household_interviews.csv are used strictly
+as sample/validation cases, not as training data or as the synthetic evaluation set.
 TODO (before demo): replace make_training_data() with the real dataset
 (e.g. UCI Individual Household Electric Power Consumption aggregated to monthly kWh).
 """
@@ -55,7 +57,11 @@ def get_model():
 
 
 def predict_next(history: list[dict], appliance_est: float):
-    """Returns (predicted_kwh, method). Falls back to appliance estimate if < 3 months."""
+    """Return (predicted_kwh, method); three months are enough, including interview samples.
+
+    Shorter histories fall back to the appliance estimate. History supplies prediction
+    features only and never becomes training data.
+    """
     if len(history) < 3:
         return appliance_est, "Appliance-based estimate (need 3+ months of history for ML forecast)"
     h = history[-3:]
