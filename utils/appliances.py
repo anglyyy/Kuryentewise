@@ -20,4 +20,4 @@ COMMON_APPLIANCES = {
     "Water heater (shower)": 3500,
 }
 
-DEFAULT_RATE_PER_KWH = 13.2  # PHP/kWh placeholder; user can edit (check your latest bill)
+DEFAULT_RATE_PER_KWH = 13.0  # PHP/kWh placeholder; user can edit (check your latest bill)

@@ -1,116 +1,119 @@
 # KuryenteWise
 
-KuryenteWise helps Filipino households estimate electricity costs, forecast the next bill and compare ways to save.
+KuryenteWise is a responsive Streamlit app for Filipino households to estimate electricity use, record bills, forecast monthly use, find unusual changes, and compare savings actions.
 
-Course — Applications Development and Emerging Technologies (BSIT-3B)
+Course: Applications Development and Emerging Technologies (BSIT-3B)  
+Members: Joanah Loraine S. Mante and Angelie G. Opon  
+Track: Web Development + AI
 
-Members — Joanah Loraine S. Mante and Angelie G. Opon
+## Project links and demo
 
-## Set up Supabase
+- Live URL: `https://YOUR-DEPLOYED-APP-URL`
+- Demo account: `YOUR-DEMO-EMAIL`
+- Demo password: `YOUR-DEMO-PASSWORD`
 
-1. Open your Supabase project. Under **Authentication → Sign In / Providers**, enable **Email** and allow new users to sign up. Keep **Confirm email** enabled for deployment. For quick testing in a development project, you can turn it off to sign in immediately after signup.
-2. Under **Authentication → URL Configuration**, set **Site URL** to `http://localhost:8501` for local testing. Set it to your deployed HTTPS app URL when you go live. With confirmation enabled, users open the email link, then log in with their password. For public signups, configure a sender for confirmation emails in Supabase. [Supabase password authentication](https://supabase.com/docs/guides/auth/passwords)
-3. Run [supabase_auth_migration.sql](supabase_auth_migration.sql) in the **SQL Editor**. It supports a fresh project and one using the original profile-code schema. Upgrading? Back up the database first. The migration preserves the old tables in the restricted `kw_legacy` schema. New accounts start with empty households because the old codes contain no verified account ownership.
-4. The three active tables in **public** are `profiles`, `appliances`, and `bill_history`. Each uses a UUID `user_id` and row-level security. In **Table Editor**, check that RLS is enabled on all three.
-5. Get your project URL and **publishable** key from the project’s **Connect** dialog or **Settings → API Keys**. A legacy **anon** key also works. Put them in the Streamlit secrets described below. [Supabase API keys](https://supabase.com/docs/guides/getting-started/api-keys)
+Replace these placeholders after deployment. The repository alone cannot supply a working hosted URL or account; deploy the app and configure Supabase before sharing it.
 
-## Run locally
+## Try it without signing in
 
-From the folder containing `app.py`, create a fresh Python environment. These commands use Windows PowerShell and Python 3.12.
+The public landing page includes an appliance estimator and savings tip. Create an account only when you want to save appliances and bill history, use household forecasts, and download reports.
+
+The code is organized by pages, models, and shared utilities. `VERSION` records the current release label, `CHANGELOG.md` records changes, and Git is the recommended history for team contributions.
+
+## User guide
+
+1. On the public landing page, try the no-account estimator. Scroll down to log in or sign up.
+2. On Home, set the PHP/kWh rate and add appliances with watts, quantity and hours/day. You may load the sample household.
+3. Open History and enter each bill's year, month, number of billing days, kWh and PHP total. Existing month entries are updated. You can keep more than 12 months.
+4. Review the forecast, confidence range and data source. Add at least three consecutive bills to use a learned model.
+5. Open Dashboard for appliance cost shares and usage trends. Open Advisor for saving actions, anomaly checks and household-data chat. Use What-If to compare changed hours. Report provides downloads.
+6. Remove individual rows with the indexed selector. Clear All asks for confirmation.
+
+Bills are scaled to a 30-day equivalent for model inputs. The estimate is not a utility bill and depends on the accuracy of entered values.
+
+## AI components
+
+| Component | Algorithm/model | Specific AI service or API | Purpose |
+|---|---|---|---|
+| Forecast | Linear Regression, Random Forest, Gradient Boosting; selected by validation MAE, evaluated by household splits | No external AI API; local scikit-learn | Predict next 30-day kWh, compare with naive last bill, show test metrics and an 80% residual range |
+| Question intent | TF-IDF character 2–5-grams + Logistic Regression; 3-fold cross-validation | No external AI API; local scikit-learn | Classify English, Tagalog and Cebuano questions into eight supported intents |
+| Saving recommendations | Appliance action rules ranked by calculated kWh and PHP savings | No external AI API; local Python rules | Estimate savings for each household appliance |
+| Anomaly checks | Median/MAD robust z-score, PHP/kWh median comparison, appliance estimate gap | No external AI API; local Python rules | Flag unusual monthly usage, rates, and estimate gaps |
+| Dashboard analytics | Cost shares, monthly change, linear trend, unit-price change, seasonal comparison | No external AI API; local pandas/NumPy calculations | Explain household usage patterns |
+
+The project uses local, non-generative components and makes no external AI calls. `data/collected_bills.csv` is the input location for real training bills. It must have `household_id,year,month,days,kwh` columns and enough consecutive rows for at least five households; otherwise the app clearly labels its synthetic training fallback. The provided wattage PDF includes PHP bill totals but does not include billed kWh, so those figures are not misrepresented as training readings.
+
+### Proposal-ready AI description
+
+KuryenteWise is a web-based household energy analytics app. Its forecasting component uses scikit-learn Linear Regression, Random Forest and Gradient Boosting regressors trained on consecutive monthly household bills and selects the lowest validation-MAE model. It reports held-out household test MAE and R² beside a naive last-month baseline and uses held-out residuals for an 80% prediction range. A local TF-IDF character n-gram and Logistic Regression classifier routes supported multilingual questions; rule-based recommendation and anomaly components calculate results directly from the signed-in household's appliances and bills. The AI components call no external AI service or API. Supabase is used for authenticated household storage, not for AI inference.
+
+## Architecture and data flow
+
+```mermaid
+flowchart TD
+  Visitor[Visitor] --> Landing[Public Streamlit landing and estimator]
+  Landing --> Auth[Supabase email authentication]
+  Auth --> App[Authenticated Streamlit pages]
+  App --> State[Session household state]
+  State --> DB[(Supabase PostgreSQL with RLS)]
+  State --> Forecast[Feature builder and household-split regressors]
+  CSV[data/collected_bills.csv] --> Forecast
+  Forecast --> UI[Forecast, range, evaluation]
+  State --> Rules[Recommendation, anomaly, dashboard rules]
+  State --> Intent[TF-IDF + Logistic Regression intent classifier]
+  Rules --> UI
+  Intent --> Answers[Intent response computed from household values]
+  Answers --> UI
+```
+
+## Libraries and tools
+
+| Library/tool | Use |
+|---|---|
+| Python 3.12 | Application language |
+| Streamlit | Responsive web UI and navigation |
+| pandas, NumPy | Household data and calculations |
+| scikit-learn | Forecast regressors and intent classifier |
+| Plotly | Interactive dashboard charts |
+| Supabase Python client | Authentication and authenticated database calls |
+| Supabase PostgreSQL | User-scoped storage protected by row-level security |
+| pytest | Unit tests |
+
+Exact dependency versions are pinned in `requirements.txt`. Release label: `0.2.0` (`VERSION`). Keep team changes in Git commits and summarize releases in `CHANGELOG.md`.
+
+## Setup
+
+1. Create a Supabase project. Enable email/password sign-up. Set the local Site URL to `http://localhost:8501`.
+2. For a new database run `supabase_schema.sql`. For an existing database, run `supabase_auth_migration.sql`, then `supabase_bill_year_days_migration.sql` in the SQL editor.
+3. Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml`. Set `SUPABASE_URL` and the publishable/anon `SUPABASE_KEY`. Never commit actual keys; Streamlit Cloud secrets are configured in the app settings.
+4. Create and activate a Python 3.12 virtual environment, then install dependencies:
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-if (!(Test-Path .streamlit/secrets.toml)) {
-    Copy-Item .streamlit/secrets.toml.example .streamlit/secrets.toml
-}
-```
-
-On macOS or Linux, use `python3 -m venv .venv`, activate it with `source .venv/bin/activate`, and copy the example file if needed. Edit `.streamlit/secrets.toml` to set `SUPABASE_URL` and `SUPABASE_KEY`. Accounts and autosave require these settings. `GEMINI_API_KEY` is optional. The Advisor provides built-in tips when Gemini is unavailable. Git ignores the local secrets file.
-
-```powershell
+Copy-Item .streamlit/secrets.toml.example .streamlit/secrets.toml
+git init
+git add .
+git commit -m "KuryenteWise 0.2.0"
 streamlit run app.py
 ```
 
-On Windows, you can also launch the configured project with `run.bat`. Open [KuryenteWise on localhost](http://localhost:8501). If PowerShell prevents activation, use `.\.venv\Scripts\python.exe -m streamlit run app.py` after installing the requirements with that same interpreter.
+Edit the copied secrets before signing up. The public estimator is usable without database credentials.
 
-## User guide
+## Tests
 
-Open **Sign up**, enter your full name and email, then enter the same password twice (at least eight characters). If email confirmation is enabled, confirm your address and use **Log in**. Once signed in, choose a page from the bottom menu.
-
-| Page | What you can do |
-| --- | --- |
-| Home | Add appliances and set your electricity rate to estimate monthly usage and cost. **Load Demo Data** replaces the current household inputs with a sample. |
-| History | Enter past bills in chronological order and see a next-month forecast. Three months of history unlock the model-based forecast. |
-| Dashboard | Compare appliance costs and monthly trends. |
-| Advisor | Generate savings tips or ask a question in the chat. |
-| What-If | Change daily usage with the sliders to compare projected costs. |
-| Report | Download your household report as HTML or Markdown, or export the appliance table as CSV. |
-
-The bottom menu keeps your session open while you move between pages. Your saved rate, appliances and bills return when you sign in again. Reports are generated from the active household. Use **Log out** in the account area to end the session. A full browser reload can require a new login.
-
-## Test locally with two accounts
-
-1. Sign up as the first test user. On Home, add an appliance with a recognizable name. In History, enter a bill. Open Report and check both values.
-2. On a narrow screen, tap each of the six menu items. Check that the active item turns blue, the menu stays at the bottom as you scroll, and you can reach the last control, including the Advisor chat box.
-3. Log out. The login card should appear, including when you open a bookmarked Report URL. Sign up as a second user. Home and History should be empty and Report should prompt you to add appliances.
-4. Sign back in as the first user. Check that the original appliance and bill return. Also try a wrong password and mismatched signup passwords to verify the form feedback.
+Run `pytest -q` from the project root. The tests cover 30-day normalization, consecutive-month feature building, ranking/savings math, multilingual intent routing and off-topic refusal.
 
 ## Deploy to Streamlit Community Cloud
 
-Push the project files to your GitHub repository. In [Streamlit Community Cloud](https://share.streamlit.io), choose **Create app**, then select the repository, branch and path to `app.py`. In **Advanced settings**, choose Python 3.12 and enter the same TOML settings under **Secrets**. Deploy and update Supabase’s Site URL to the deployed app address. [Community Cloud deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
+1. Push the project to GitHub and create an app at [Streamlit Community Cloud](https://share.streamlit.io), selecting `app.py` and Python 3.12.
+2. Add `SUPABASE_URL` and `SUPABASE_KEY` in app secrets.
+3. Set the Supabase Site URL to the deployed HTTPS app address and test account signup, email confirmation, login, persistence and row-level security using two accounts.
+4. Replace the live URL and demo placeholders above only after confirming the deployed link and demo account work.
 
-Built with Streamlit, pandas, NumPy, scikit-learn, Plotly, Supabase and Google Gemini. The forecasting model trains on synthetic household data.
+A hosted URL and credentials cannot be truthfully filled in until deployment and account setup are performed by the project owners.
 
-## Login design and password recovery
+## Screenshots
 
-The login and signup forms use the existing KuryenteWise logo in a frosted-glass card. The native password eye button reveals or hides the value. **Remember me** retains the email after logging out in the same tab. A full browser refresh can clear it. Google and Facebook buttons are omitted because their OAuth providers and callbacks require additional configuration.
-
-To enable **Forgot password?**, open **Authentication → Email Templates → Reset Password** in Supabase and replace the message body with the following. The app accepts the code directly.
-
-```html
-<h2>Reset your KuryenteWise password</h2>
-<p>Enter this code in KuryenteWise to choose a new password.</p>
-<p><strong>{{ .Token }}</strong></p>
-<p>If you did not request a reset, you can ignore this email.</p>
-```
-
-Then set `PASSWORD_RESET_ENABLED = true` in your local `.streamlit/secrets.toml` or Streamlit Cloud secrets. Use the Supabase email provider settings to configure delivery for your deployment. The app sends a recovery code with `reset_password_for_email`, verifies it with `verify_otp(type="recovery")` and sets the password with `update_user`. A friendly setup message appears until recovery is enabled. [Supabase email template documentation](https://supabase.com/docs/guides/auth/auth-email-templates)
-
-Test with `python -m streamlit run app.py`. Check Log in and Sign up at desktop and phone widths, toggle the password eye, test invalid inputs, and sign in to check the bottom menu. For recovery, request a code, enter it, set a new password, and log in again.
-
-## Interview Data & References
-
-Source: **Joanah / Angelie Opon**, household respondent, interview (2026).
-The dataset in [data/household_interviews.csv](data/household_interviews.csv) contains
-nine self-reported monthly kWh readings across three households, spanning
-**February–November 2026**. These are three separate three-month histories.
-
-| Household | Reading period (2026) | Monthly usage (kWh) |
-| --- | --- | --- |
-| House 1 | February, March, April | 400, 380, 500 |
-| House 2 | September, October, November | 200, 190, 250 |
-| House 3 | June, July, August | 90, 100, 120 |
-
-Only electricity usage was collected during the interview. Peso bill amounts are
-**estimated at ₱13.20/kWh**, using `bill = round(kwh * 13.2, 2)`; they are not
-reported or verified bills. The CSV preserves the collected kWh figures and their
-source. The sample loader adds estimated bills and provenance metadata in session
-state. Changing the current electricity rate affects forecasts, not these original
-sample bill estimates.
-
-On Home, select **House 1**, **House 2**, or **House 3**, then click
-**Load Sample Household**. Open History to view the readings and prediction, or
-Report to preview/download a report with the interview reference. No appliance
-inventory was collected, so a loaded sample starts with an empty appliance list.
-Reports support these history-only samples. Sample sessions are kept in the current
-tab, with autosave paused; **Return to My Household** restores your previous inputs
-and resumes normal autosave. A reload or logout ends the sample session.
-
-The Random Forest and Linear Regression models remain trained on **synthetic data**.
-The three interviewed households are used strictly as **sample/validation cases,
-not training data**, and do not contribute to the displayed synthetic train/test
-metrics. Each history provides the three months required to generate a forecast.
-Without a measured following month, these cases alone do not establish forecast
-accuracy.
+Add current screenshots before submission. Capture the responsive landing page and no-account estimator, bill history with forecast/source, dashboard, advisor, and report. Save them as `screenshots/landing.png`, `screenshots/history.png`, `screenshots/dashboard.png`, `screenshots/advisor.png`, and `screenshots/report.png`. Keep real email addresses, API keys and private household data out of screenshots.

@@ -1,73 +1,159 @@
-"""Next-month kWh prediction.
-
-Trains on SYNTHETIC household data by default (so the app runs anywhere).
-The three interviewed households in data/household_interviews.csv are used strictly
-as sample/validation cases, not as training data or as the synthetic evaluation set.
-TODO (before demo): replace make_training_data() with the real dataset
-(e.g. UCI Individual Household Electric Power Consumption aggregated to monthly kWh).
-"""
+"""Household-level bill forecasting with a synthetic fallback for training."""
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import streamlit as st
-from sklearn.ensemble import RandomForestRegressor
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, r2_score
-from sklearn.model_selection import train_test_split
 
-# PH seasonality: hot months (Mar-Jun) use more aircon/fans
-SEASON = {1: .93, 2: .95, 3: 1.05, 4: 1.12, 5: 1.15, 6: 1.08,
-          7: 1.0, 8: .98, 9: .97, 10: .98, 11: .96, 12: 1.0}
-FEATURES = ["month_sin", "month_cos", "lag1", "avg3", "appliance_est"]
+FEATURES = ["month_sin", "month_cos", "lag1", "lag2", "lag3", "avg3", "trend", "appliance_est"]
+DATA_FILE = Path(__file__).resolve().parents[1] / "data" / "collected_bills.csv"
 
 
-def _features(next_month, lag1, avg3, appliance_est):
-    ang = 2 * np.pi * next_month / 12
-    return [np.sin(ang), np.cos(ang), lag1, avg3, appliance_est]
+def _scale_bill(value, days):
+    return float(value) * 30 / float(days)
 
 
-def make_training_data(n_households=1500, seed=42) -> pd.DataFrame:
-    rng = np.random.default_rng(seed)
+def _features(month, previous, appliance_est):
+    last = list(previous[-3:])
+    while len(last) < 3:
+        last.insert(0, last[0] if last else float(appliance_est))
+    angle = 2 * np.pi * month / 12
+    return [np.sin(angle), np.cos(angle), *last[::-1], float(np.mean(last)),
+            float(last[0] - last[-1]), float(appliance_est)]
+
+
+def _rows_from_series(frame):
     rows = []
-    for _ in range(n_households):
-        base = rng.uniform(60, 600)
-        est = base * rng.uniform(0.85, 1.15)
-        start = int(rng.integers(1, 13))
-        series = [base * SEASON[((start + i - 1) % 12) + 1] * rng.normal(1, 0.06) for i in range(8)]
-        for i in range(3, 8):
-            nm = ((start + i - 1) % 12) + 1
-            rows.append(dict(zip(FEATURES, _features(nm, series[i - 1], np.mean(series[i - 3:i]), est)),
-                             target=series[i]))
+    for household, group in frame.groupby("household_id"):
+        group = group.sort_values(["year", "month"])
+        vals = group["kwh_30d"].tolist()
+        months = group["month"].tolist()
+        for i in range(3, len(group)):
+            # Only create targets when all prior months are consecutive.
+            prior = group.iloc[i-3:i+1]
+            dates = prior["year"].to_numpy() * 12 + prior["month"].to_numpy()
+            if not np.all(np.diff(dates) == 1):
+                continue
+            x = _features(months[i], vals[i-3:i], float(np.mean(vals[i-3:i])))
+            rows.append({"household_id": household, **dict(zip(FEATURES, x)), "target": vals[i]})
     return pd.DataFrame(rows)
 
 
-@st.cache_resource(show_spinner="Training prediction model...")
+def _synthetic_data(n_households=300, seed=42):
+    rng = np.random.default_rng(seed)
+    records = []
+    for household in range(n_households):
+        base = rng.uniform(80, 650)
+        start_year, start_month = 2024, int(rng.integers(1, 13))
+        for i in range(12):
+            month_index = (start_month - 1 + i) % 12 + 1
+            year = start_year + (start_month - 1 + i) // 12
+            seasonal = 1 + .12 * np.sin(2 * np.pi * month_index / 12)
+            value = base * seasonal * (1 + .02 * i) * rng.normal(1, .06)
+            records.append({"household_id": household, "year": year, "month": month_index,
+                            "days": int(rng.integers(29, 33)), "kwh": value})
+    return pd.DataFrame(records)
+
+
+def load_training_data():
+    if DATA_FILE.exists():
+        raw = pd.read_csv(DATA_FILE)
+        required = {"household_id", "year", "month", "days", "kwh"}
+        if required.issubset(raw.columns):
+            raw = raw.dropna(subset=list(required)).copy()
+            raw["kwh_30d"] = raw.apply(lambda r: _scale_bill(r.kwh, r.days), axis=1)
+            rows = _rows_from_series(raw)
+            if not rows.empty and rows["household_id"].nunique() >= 5 and len(rows) >= 30:
+                return rows, "Real collected bills (normalized to 30 days)"
+    raw = _synthetic_data()
+    raw["kwh_30d"] = raw.apply(lambda r: _scale_bill(r.kwh, r.days), axis=1)
+    return _rows_from_series(raw), "Synthetic training data (collected bills unavailable or too short)"
+
+
+def _split_households(df):
+    ids = np.array(sorted(df.household_id.unique(), key=str))
+    rng = np.random.default_rng(42)
+    rng.shuffle(ids)
+    a, b = max(1, int(len(ids) * .6)), max(2, int(len(ids) * .8))
+    train_ids, val_ids, test_ids = ids[:a], ids[a:b], ids[b:]
+    if not len(val_ids) or not len(test_ids):
+        raise ValueError("Need at least five households for separate train, validation and test sets.")
+    return (df[df.household_id.isin(train_ids)], df[df.household_id.isin(val_ids)],
+            df[df.household_id.isin(test_ids)])
+
+
+@st.cache_resource(show_spinner="Training household forecast models...")
+def evaluate_models():
+    data, source = load_training_data()
+    train, valid, test = _split_households(data)
+    candidates = {"Linear Regression": LinearRegression(),
+                  "Random Forest": RandomForestRegressor(n_estimators=80, min_samples_leaf=2, random_state=42, n_jobs=1),
+                  "Gradient Boosting": GradientBoostingRegressor(random_state=42)}
+    val_scores, fitted = {}, {}
+    for name, model in candidates.items():
+        model.fit(train[FEATURES], train.target)
+        val_scores[name] = mean_absolute_error(valid.target, model.predict(valid[FEATURES]))
+        fitted[name] = model
+    selected = min(val_scores, key=val_scores.get)
+    model = candidates[selected]
+    model.fit(pd.concat([train, valid])[FEATURES], pd.concat([train, valid]).target)
+    pred = model.predict(test[FEATURES])
+    naive = test.lag1.to_numpy()
+    residuals = test.target.to_numpy() - pred
+    metrics = {name: {"Validation MAE (kWh)": round(float(score), 2)} for name, score in val_scores.items()}
+    metrics[selected].update({"Test MAE (kWh)": round(float(mean_absolute_error(test.target, pred)), 2),
+                              "Test R²": round(float(r2_score(test.target, pred)), 3),
+                              "Naive test MAE (kWh)": round(float(mean_absolute_error(test.target, naive)), 2)})
+    return selected, model, metrics, source, float(np.quantile(np.abs(residuals), .8))
+
+
+def session_forecast(history, appliance_est):
+    """Return a shared forecast result used by the app pages."""
+    clean = sorted(history, key=lambda x: (int(x.get("year", 0)), int(x["month"])))
+    if not clean:
+        value = float(appliance_est)
+        return {"kwh": value, "low": value * .8, "high": value * 1.2,
+                "method": "Appliance estimate", "source": "Your household estimate", "metrics": {}}
+    recent = clean[-3:]
+    vals = [_scale_bill(x["kwh"], x.get("days", 30)) for x in recent]
+    month = int(recent[-1]["month"]) % 12 + 1
+    consecutive = len(recent) == 3 and all(
+        (int(recent[i].get("year", 2026)) * 12 + int(recent[i]["month"])) + 1 ==
+        (int(recent[i+1].get("year", 2026)) * 12 + int(recent[i+1]["month"])) for i in range(2))
+    if len(recent) < 3 or not consecutive:
+        center = vals[-1]
+        return {"kwh": center, "low": center * .8, "high": center * 1.2,
+                "method": "Naive last-month baseline", "source": "Your latest bill, normalized to 30 days", "metrics": {}}
+    selected, model, metrics, source, margin = evaluate_models()
+    x = pd.DataFrame([_features(month, vals, appliance_est or np.mean(vals))], columns=FEATURES)
+    estimate = max(0.0, float(model.predict(x)[0]))
+    # Walk-forward test uses only earlier bills for each prediction.
+    backtest = []
+    ordered = sorted(clean, key=lambda h: (int(h.get("year", 2026)), int(h["month"])))
+    for i in range(3, len(ordered)):
+        window = ordered[i-3:i]
+        dates = [int(h.get("year", 2026)) * 12 + int(h["month"]) for h in window]
+        if dates[1] != dates[0] + 1 or dates[2] != dates[1] + 1:
+            continue
+        prior_values = [_scale_bill(h["kwh"], h.get("days", 30)) for h in window]
+        target_month = int(ordered[i]["month"])
+        vector = pd.DataFrame([_features(target_month, prior_values, appliance_est or np.mean(prior_values))], columns=FEATURES)
+        ml_value = max(0.0, float(model.predict(vector)[0]))
+        actual_value = _scale_bill(ordered[i]["kwh"], ordered[i].get("days", 30))
+        backtest.append({"year": ordered[i].get("year", 2026), "month": target_month,
+                         "actual": actual_value, "model": ml_value,
+                         "naive": prior_values[-1]})
+    return {"kwh": estimate, "low": max(0, estimate-margin), "high": estimate+margin,
+            "method": selected, "source": source, "metrics": metrics, "backtest": backtest}
+
+
+def predict_next(history, appliance_est):
+    result = session_forecast(history, appliance_est)
+    return result["kwh"], result["method"]
+
+
 def get_model():
-    df = make_training_data()
-    X_tr, X_te, y_tr, y_te = train_test_split(df[FEATURES], df["target"], test_size=0.2, random_state=1)
-    candidates = {"Random Forest": RandomForestRegressor(n_estimators=120, random_state=1, n_jobs=-1),
-                  "Linear Regression": LinearRegression()}
-    best, metrics = None, {}
-    for name, m in candidates.items():
-        m.fit(X_tr, y_tr)
-        p = m.predict(X_te)
-        metrics[name] = {"MAE": round(mean_absolute_error(y_te, p), 2), "R2": round(r2_score(y_te, p), 3)}
-        if best is None or metrics[name]["MAE"] < metrics[best[0]]["MAE"]:
-            best = (name, m)
-    return best[0], best[1], metrics
-
-
-def predict_next(history: list[dict], appliance_est: float):
-    """Return (predicted_kwh, method); three months are enough, including interview samples.
-
-    Shorter histories fall back to the appliance estimate. History supplies prediction
-    features only and never becomes training data.
-    """
-    if len(history) < 3:
-        return appliance_est, "Appliance-based estimate (need 3+ months of history for ML forecast)"
-    h = history[-3:]
-    kwhs = [x["kwh"] for x in h]
-    next_month = (h[-1]["month"] % 12) + 1
-    name, model, _ = get_model()
-    X = pd.DataFrame([_features(next_month, kwhs[-1], float(np.mean(kwhs)), appliance_est or float(np.mean(kwhs)))],
-                     columns=FEATURES)
-    return float(model.predict(X)[0]), f"ML forecast ({name})"
+    name, model, metrics, _, _ = evaluate_models()
+    return name, model, metrics

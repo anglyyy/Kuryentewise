@@ -20,11 +20,13 @@ create index if not exists appliances_user_id_idx on public.appliances (user_id,
 
 create table if not exists public.bill_history (
   user_id uuid not null references auth.users(id) on delete cascade,
+  year integer not null check (year between 2000 and 2100),
   month integer not null check (month between 1 and 12),
+  days integer not null default 30 check (days between 1 and 60),
   kwh numeric not null,
   bill numeric not null,
   position integer not null default 0,
-  primary key (user_id, month)
+  primary key (user_id, year, month)
 );
 
 -- A single owner policy covers reading, writing, and changes to the owner column.
@@ -53,7 +55,7 @@ returns jsonb language sql stable security invoker set search_path = '' as $$
         'name', a.name, 'watts', a.watts, 'qty', a.qty, 'hours', a.hours) order by a.id)
       from public.appliances a where a.user_id = p.user_id), '[]'::jsonb),
     'history', coalesce((select jsonb_agg(jsonb_build_object(
-        'month', h.month, 'kwh', h.kwh, 'bill', h.bill) order by h.position)
+        'year', h.year, 'month', h.month, 'days', h.days, 'kwh', h.kwh, 'bill', h.bill) order by h.year, h.month)
       from public.bill_history h where h.user_id = p.user_id), '[]'::jsonb)
   ) from public.profiles p where p.user_id = (select auth.uid());
 $$;
@@ -78,8 +80,8 @@ begin
     order by position;
 
   delete from public.bill_history where user_id = owner_id;
-  insert into public.bill_history(user_id, month, kwh, bill, position)
-    select owner_id, (item->>'month')::integer, (item->>'kwh')::numeric,
+  insert into public.bill_history(user_id, year, month, days, kwh, bill, position)
+    select owner_id, (item->>'year')::integer, (item->>'month')::integer, coalesce((item->>'days')::integer,30), (item->>'kwh')::numeric,
            (item->>'bill')::numeric, (position-1)::integer
     from jsonb_array_elements(p_history) with ordinality as h(item, position);
 end;
