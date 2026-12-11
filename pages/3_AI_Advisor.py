@@ -1,51 +1,24 @@
 import streamlit as st
 from utils.theme import hero
-from utils.estimator import build_table, total_kwh
-from utils.ai_advisor import get_tips, chat_reply
-
-st.set_page_config(page_title="AI Advisor", page_icon="💡", layout="wide")
-hero("AI Energy-Saving Advisor", "Personalized tips to cut your kuryente.")
-
-apps = st.session_state["appliances"]
-if not apps:
-    st.info("Add appliances on the home page, or load the demo data.")
-    st.stop()
-
-rate = st.session_state["rate"]
-table = build_table(apps, rate)
-pred = st.session_state.get("predicted_kwh", total_kwh(apps))
-
-lang = st.radio("Language", ["English", "Cebuano (Bisaya)", "Tagalog"], horizontal=True)
-if st.button("Generate tips", type="primary"):
-    with st.spinner("Thinking..."):
-        tips, source = get_tips(table, rate, pred, lang)
-    st.session_state["ai_tips"], st.session_state["ai_tips_source"] = tips, source
-
-if st.session_state.get("ai_tips"):
-    st.markdown(st.session_state["ai_tips"])
-    st.caption(f"Source: {st.session_state['ai_tips_source']}")
-
-st.divider()
-st.subheader("💬 Ask KuryenteWise")
-st.caption("Type a question below, e.g. \"How can I lower my aircon cost?\" or \"Magkano ang bill next month?\"")
-chat = st.session_state.setdefault("chat", [])
-for m in chat:
-    with st.chat_message(m["role"]):
-        st.markdown(m["content"])
-with st.container():
-    question = st.chat_input("Ask about your bill, appliances, or saving tips...")
+from utils.ai_engine import recommendations, detect_anomalies, answer, chat_accuracy
+st.set_page_config(page_title="AI Advisor",page_icon="💡",layout="wide")
+hero("AI Energy-Saving Advisor","Local machine-learning classification and household-based rules; no generative AI.")
+apps=st.session_state["appliances"]; history=st.session_state["history"]; rate=st.session_state["rate"]; forecast=st.session_state["forecast"]
+if not apps: st.info("Add appliances on Home to personalize advice.")
+else:
+ st.subheader("Ranked saving actions"); st.dataframe(recommendations(apps,rate),hide_index=True,use_container_width=True)
+st.subheader("Bill checks")
+checks=detect_anomalies(history,apps,rate)
+if checks:
+ for item in checks: st.warning(item)
+else: st.success("No anomaly checks were triggered by the current entries.")
+st.subheader("Ask KuryenteWise")
+st.caption("English, Tagalog and Cebuano intents use character n-grams, then answers are calculated from your data.")
+chat=st.session_state.setdefault("chat",[])
+for item in chat:
+ with st.chat_message(item["role"]): st.markdown(item["content"])
+question=st.chat_input("Ask about biggest use, ref, ac, forecast, savings, anomalies, or total...", max_chars=500)
 if question:
-    with st.chat_message("user"):
-        st.markdown(question)
-    with st.chat_message("assistant"):
-        with st.spinner("Thinking..."):
-            answer, source = chat_reply(question, table, rate, pred, chat, lang)
-        st.markdown(answer)
-        st.caption(f"Source: {source}")
-    chat += [{"role": "user", "content": question}, {"role": "assistant", "content": answer}]
-if chat and st.button("Clear chat"):
-    st.session_state["chat"] = []
-    st.rerun()
-
-st.info("Want to test changes like \"aircon 2 hours less per day\"? Open **What-If** in the bottom menu. "
-        "To save your tips in a file, open **Report**.")
+ response=answer(question,apps,history,rate,forecast); chat.extend([{"role":"user","content":question},{"role":"assistant","content":response}]); st.rerun()
+st.caption(f"Intent model: TF-IDF character n-grams + Logistic Regression · 3-fold cross-validated accuracy: {chat_accuracy():.0%}.")
+if chat and st.button("Clear chat"): st.session_state["chat"]=[]; st.rerun()

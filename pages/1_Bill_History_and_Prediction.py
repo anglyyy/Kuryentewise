@@ -1,61 +1,29 @@
 import streamlit as st
 import plotly.graph_objects as go
 from utils.theme import STRETCH, hero, style_fig
-from utils.estimator import total_kwh
-from utils.state import INTERVIEW_BILL_NOTE, history_bill_basis
-from models.predictor import predict_next, get_model
-
-st.set_page_config(page_title="Bill History & Prediction", page_icon="📈", layout="wide")
-MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-
-hero("Bill History & Prediction", "Log your past bills and let the model forecast next month.")
-with st.form("add_hist", clear_on_submit=True):
-    c = st.columns(4)
-    mo = c[0].selectbox("Month", range(1, 13), format_func=lambda i: MONTHS[i - 1])
-    kwh = c[1].number_input("kWh used", min_value=1.0, value=200.0)
-    bill = c[2].number_input("Bill (PHP)", min_value=0.0, value=2600.0)
-    c[3].write("")
-    if c[3].form_submit_button("Add month", **STRETCH):
-        h = [x for x in st.session_state["history"] if x["month"] != mo]
-        h.append({"month": mo, "kwh": kwh, "bill": bill})
-        st.session_state["history"] = h
-        st.rerun()
-
-hist = st.session_state["history"]
-if not hist:
-    st.info("Add at least 3 months for the ML forecast, or use **Load Demo Data** on the home page.")
-    st.stop()
-
-st.caption("Enter months in order (oldest first) so the forecast follows the right sequence.")
-if any(x.get("bill_estimated") for x in hist):
-    st.caption(INTERVIEW_BILL_NOTE)
-st.dataframe([{"Month": MONTHS[x["month"] - 1], "kWh": x["kwh"], "Bill (PHP)": x["bill"],
-               "Bill basis": history_bill_basis(x)} for x in hist],
-             hide_index=True, **STRETCH)
-
-est = total_kwh(st.session_state["appliances"])
-pred, method = predict_next(hist, est)
-rate = st.session_state["rate"]
-c = st.columns(2)
-c[0].metric("Predicted next-month usage", f"{pred:,.1f} kWh")
-c[1].metric("Predicted next-month bill", f"PHP {pred * rate:,.2f}")
-st.caption(f"Method: {method}")
-st.session_state["predicted_kwh"] = pred
-
-labels = [MONTHS[x["month"] - 1] for x in hist] + ["Next (pred.)"]
-fig = go.Figure()
-fig.add_scatter(x=labels[:-1], y=[x["kwh"] for x in hist], mode="lines+markers", name="Actual kWh")
-fig.add_scatter(x=labels[-2:], y=[hist[-1]["kwh"], pred], mode="lines+markers", name="Forecast",
-                line=dict(dash="dash"))
-fig.update_layout(height=380, yaxis_title="kWh")
-style_fig(fig)
-st.plotly_chart(fig, **STRETCH)
-
-with st.expander("Model evaluation (train/test split)"):
-    name, _, metrics = get_model()
-    st.write(f"Selected model: **{name}**")
-    st.table(metrics)
-    st.caption("Currently trained on synthetic data. Replace with a real dataset before the demo. "
-               "The three interviewed households are used strictly as sample/validation cases, "
-               "not as training data. The metrics above come from the synthetic train/test split, "
-               "not from the interview cases.")
+st.set_page_config(page_title="Bill History & Prediction",page_icon="📈",layout="wide")
+MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+hero("Bill History & Prediction","Log bills with their billing days and review the shared household forecast.")
+with st.form("add_hist",clear_on_submit=True):
+ c=st.columns(5); year=c[0].number_input("Year",min_value=2000,max_value=2100,value=2026); month=c[1].selectbox("Month",range(1,13),format_func=lambda i:MONTHS[i-1]); days=c[2].number_input("Billing days",29,32,30); kwh=c[3].number_input("kWh used",min_value=.1,max_value=100000.0,value=200.0); bill=c[4].number_input("Bill PHP",min_value=0.0,max_value=10000000.0,value=2600.0)
+ if st.form_submit_button("Add or update bill",**STRETCH):
+  hist=st.session_state["history"]; hist=[x for x in hist if (int(x.get("year",year)),int(x["month"]))!=(int(year),int(month))]
+  hist.append({"year":int(year),"month":int(month),"days":int(days),"kwh":float(kwh),"bill":float(bill)})
+  st.session_state["history"]=sorted(hist,key=lambda x:(x["year"],x["month"])); st.rerun()
+hist=sorted(st.session_state["history"],key=lambda x:(int(x.get("year",2026)),int(x["month"])))
+if not hist: st.info("Add bills to see forecasts."); st.stop()
+st.dataframe([{"Year":x.get("year",2026),"Month":MONTHS[x["month"]-1],"Days":x.get("days",30),"kWh":x["kwh"],"Bill (PHP)":x["bill"]} for x in hist],hide_index=True,**STRETCH)
+labels=[f"{x.get('year',2026)} {MONTHS[x['month']-1]}" for x in hist]
+selected=st.selectbox("Remove bill",["—"]+[f"{i+1}. {label}" for i,label in enumerate(labels)])
+if selected!="—": del st.session_state["history"][int(selected.split(".",1)[0])-1]; st.rerun()
+f=st.session_state["forecast"]; c=st.columns(3); c[0].metric("Next month estimate",f"{f['kwh']:,.1f} kWh"); c[1].metric("Estimated bill",f"PHP {f['kwh']*st.session_state['rate']:,.2f}"); c[2].metric("80% residual range",f"{f['low']:,.1f}–{f['high']:,.1f} kWh")
+st.caption(f"Model: {f['method']} · Training source: {f['source']}")
+fig=go.Figure(); fig.add_scatter(x=labels,y=[x['kwh']*30/x.get('days',30) for x in hist],mode="lines+markers",name="Actual (30-day normalized)"); fig.add_scatter(x=[labels[-1],"Next bill"],y=[hist[-1]['kwh']*30/hist[-1].get('days',30),f['kwh']],mode="lines+markers",name="Forecast",line=dict(dash="dash")); fig.update_layout(height=380,yaxis_title="kWh (30-day equivalent)"); st.plotly_chart(style_fig(fig),**STRETCH)
+with st.expander("Model evaluation and walk-forward back-test"):
+ st.write(f"Selected by validation MAE: **{f['method']}**")
+ if f.get("metrics"): st.dataframe(f["metrics"],use_container_width=True)
+ else: st.caption("A machine-learning forecast requires three consecutive billing months.")
+ if f.get("backtest"):
+  bt=f["backtest"]; model_mae=sum(abs(x["actual"]-x["model"]) for x in bt)/len(bt); naive_mae=sum(abs(x["actual"]-x["naive"]) for x in bt)/len(bt)
+  st.write(f"Walk-forward test on your bills: model MAE {model_mae:.1f} kWh; naive last-bill MAE {naive_mae:.1f} kWh ({len(bt)} predictions).")
+ else: st.caption("Add more consecutive bills to enable a walk-forward check on your own history.")
