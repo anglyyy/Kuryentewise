@@ -1,0 +1,46 @@
+# Changelog
+
+## Unreleased
+
+## 0.3.0 — 2026-12-11
+
+### Forecast model
+- Fixed a train/serve mismatch: the `appliance_est` feature was a copy of the 3-bill mean in training but the user's appliance total at prediction time. Synthetic households now carry their own appliance estimate (real usage × 0.6–1.4), and training rows use it (`models/predictor.py`).
+- `data/collected_bills.csv` accepts an optional `appliance_est` column; the 3-bill mean is used only when it is missing or empty.
+- Replaced the fixed +2%/month synthetic growth with a random per-household trend (−2% to +2%/month). The demo history (370→340 kWh) now forecasts about 346 kWh instead of about 379 kWh.
+- Forecast results include `synthetic` and `margin`; the Bill History page shows a warning, not just a caption, when metrics come from simulated training data.
+
+### Ask KuryenteWise (intent classifier)
+- The classifier is trained once and its cross-validated accuracy computed once with `@st.cache_resource` (`train_classifier()`, `chat_accuracy()`), instead of on every question and page rerun.
+- Added a 0.4 confidence threshold on `predict_proba`; uncertain questions get a "not sure what you mean" reply listing supported topics. Logistic Regression now uses `C=10` so in-domain probabilities clear the threshold.
+- New `bill` intent with English, Cebuano and Tagalog phrases (e.g. "pila akong bayad karong bulan", "magkano bill ko ngayong buwan") that replies with the latest bill; these were misclassified as "anomaly".
+- Added appliance phrases (TV, laptop, washing machine) to the `appliance` intent.
+- An `appliance` question about an appliance that is not in the list now says so instead of falling through to saving tips; a `biggest` question with no appliances asks the user to add some.
+- Appliance matching recognizes "ac", "AC", "a/c", "air con", "aircon", "air conditioner", "fridge" and "ref" case-insensitively (`appliance_kinds()`, `find_appliance()`).
+
+### Anomaly detection
+- Removed the always-true `if mad >= 0`. When MAD is 0 the check now flags only values more than 25% from the median and never prints "inf".
+- All messages use "2026 June"-style labels, including the PHP-per-kWh message.
+
+### Smaller fixes
+- Saving recommendations use the same alias matching, so appliances named "AC" or "Air con" get the aircon tip.
+- `home.py`: adding an "Other (custom)" appliance with 0 W shows an error asking for the wattage instead of silently using 100 W.
+- Bill History: billing-days input widened to 25–35.
+- Report: removed the dead `st.session_state["ai_tips"]` branch; the HTML report now includes the 80% range and training source, matching the Markdown report.
+- Removed the unused `utils/ai_advisor.py` (nothing imported it).
+
+### Landing page and dependencies
+- Redesigned the account pop-up: wide two-panel layout with a blue welcome panel, icon inputs, full-width submit button and a "Don't have an account? / Already have an account?" switch (`landing.py`, `utils/auth.py`).
+- Pinned Streamlit to 1.50.0 (needed for `width=` on buttons and medium-width dialogs).
+
+### Tests
+- Added `tests/test_v030_fixes.py` (29 tests) covering each fix above, including AppTest checks of the Home, Bill History and Report pages.
+
+### Carried over from the previous Unreleased section
+- Removed external generative AI and all external generative AI key/model settings; AI features now run locally with scikit-learn and explainable calculations.
+- Added household-split bill forecasting, 30-day normalization, validation model selection, held-out evaluation, uncertainty range and household walk-forward comparison.
+- Added multilingual intent classification, ranked savings actions, anomaly checks and dashboard insights.
+- Added public landing page and no-account estimator.
+- Added bill year and billing days, multi-year history migration, automatic sorting and indexed removal.
+- Added confirmation before Clear All, input limits, tests and pinned dependencies.
+- Rewrote setup, AI proposal description, architecture, user guide and deploy documentation.
