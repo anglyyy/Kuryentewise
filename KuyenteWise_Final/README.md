@@ -8,9 +8,9 @@ Track: Web Development + AI
 
 ## Project links and demo
 
-- Live URL: `https://YOUR-DEPLOYED-APP-URL`
-- Demo account: `YOUR-DEMO-EMAIL`
-- Demo password: `YOUR-DEMO-PASSWORD`
+- Live URL: `https://kuryentewise-ulwakjb2pmvxxytgrdfqxx.streamlit.app/`
+- Demo account: `oponangelie9@gmail.com`
+- Demo password: `A.opn2006`
 
 Replace these placeholders after deployment. The repository alone cannot supply a working hosted URL or account; deploy the app and configure Supabase before sharing it.
 
