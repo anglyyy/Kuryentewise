@@ -135,6 +135,7 @@ def _account_form(register):
         try:
             user = sign_up(email, password, name) if register else sign_in(email, password)
         except Exception as exc:
+            st.code(repr(exc))  # TEMP debug - remove after fixing
             st.error(_auth_error(exc))
             return
         if user:
