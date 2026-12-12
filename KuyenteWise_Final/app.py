@@ -2,11 +2,12 @@ import streamlit as st
 
 from landing import render as render_landing
 from models.predictor import session_forecast
-from utils.auth import get_current_user, sign_out
+from utils.auth import delete_account, get_current_user, restore_session, sign_out
 from utils.bottom_nav import build_pages, render_bottom_nav
 from utils.estimator import total_kwh
 from utils.state import autosave, init_state
 from utils.theme import inject_css
+from utils.token_store import browser_token
 
 st.set_page_config(
     page_title="KuryenteWise",
@@ -20,6 +21,17 @@ current_page = st.navigation(pages, position="hidden")
 inject_css()
 user = get_current_user()
 
+# Keep the sign-in across page refreshes (see utils/token_store).
+if user:
+    browser_token("set", st.session_state["auth_session"].refresh_token)
+elif st.session_state.get("_forget"):
+    if browser_token("clear") == "":
+        del st.session_state["_forget"]
+else:
+    saved = browser_token("get")
+    if saved and restore_session(saved):
+        st.rerun()
+
 # Visitors can understand and try the app before we ask them to sign in.
 if not user:
     render_landing()
@@ -28,6 +40,16 @@ if not user:
 with st.popover("Account", icon=":material/person:"):
     st.text(user.email)
     st.button("Log out", on_click=sign_out)
+    with st.expander("Privacy and account"):
+        st.caption("Deleting removes your account, appliances and bills permanently.")
+        typed = st.text_input("Type DELETE to confirm", key="delete_confirm")
+        if st.button("Delete my account", disabled=typed != "DELETE"):
+            try:
+                delete_account()
+            except Exception:
+                st.error("The account could not be deleted. Run supabase_delete_account.sql, then try again.")
+            else:
+                st.rerun()
 
 init_state()
 st.session_state["forecast"] = session_forecast(

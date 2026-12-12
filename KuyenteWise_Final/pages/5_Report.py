@@ -55,7 +55,7 @@ def build_markdown() -> str:
         L += ["", "No bill history entered."]
     L += ["", "## 3. Next-month prediction", f"Predicted usage: {pred:,.1f} kWh",
           f"Predicted bill: PHP {pred_bill:,.2f}", f"Method: {method}",
-          f"80% residual range: {forecast['low']:,.1f}–{forecast['high']:,.1f} kWh",
+          f"{forecast['range_label']}: {forecast['low']:,.1f}–{forecast['high']:,.1f} kWh",
           f"Training source: {forecast['source']}", "",
           "## 4. Energy-saving recommendations", "", tips, "", f"*Source: {tips_source}*"]
     return "\n".join(L)
@@ -119,7 +119,7 @@ th,td{{border:1px solid #ccd3cf;padding:6px 10px;text-align:left}} th{{backgroun
 <h2>2. Bill history</h2>{hist_html}
 <h2>3. Next-month prediction</h2>
 <p>Predicted usage: <b>{pred:,.1f} kWh</b><br>Predicted bill: <b>PHP {pred_bill:,.2f}</b><br>Method: {e(method)}<br>
-80% residual range: {forecast['low']:,.1f}–{forecast['high']:,.1f} kWh<br>Training source: {e(forecast['source'])}</p>
+{forecast['range_label']}: {forecast['low']:,.1f}–{forecast['high']:,.1f} kWh<br>Training source: {e(forecast['source'])}</p>
 <h2>4. Energy-saving recommendations</h2>{tips_to_html(tips)}
 <p class="src">Source: {e(tips_source)}</p>
 </body></html>"""
@@ -154,7 +154,7 @@ if hist:
 else:
     st.info("No bill history yet. Add months on the Bill History page.")
 st.subheader("3. Next-month prediction")
-st.markdown(f"Predicted usage: **{pred:,.1f} kWh**  \nPredicted bill: **PHP {pred_bill:,.2f}**  \nMethod: {method}  \n80% residual range: {forecast['low']:,.1f}–{forecast['high']:,.1f} kWh  \nTraining source: {forecast['source']}")
+st.markdown(f"Predicted usage: **{pred:,.1f} kWh**  \nPredicted bill: **PHP {pred_bill:,.2f}**  \nMethod: {method}  \n{forecast['range_label']}: {forecast['low']:,.1f}–{forecast['high']:,.1f} kWh  \nTraining source: {forecast['source']}")
 st.subheader("4. Energy-saving recommendations")
 st.markdown(tips)
 st.caption(f"Source: {tips_source}")

@@ -26,8 +26,8 @@ for i, a in enumerate(apps):
 
 rows = []
 for a, h in zip(apps, new_hours):
-    old_kwh = appliance_kwh(a["watts"], a["qty"], a["hours"])
-    new_kwh = appliance_kwh(a["watts"], a["qty"], h)
+    old_kwh = appliance_kwh(a["watts"], a["qty"], a["hours"], name=a["name"])
+    new_kwh = appliance_kwh(a["watts"], a["qty"], h, name=a["name"])
     rows.append({"Appliance": a["name"], "old_kwh": old_kwh, "new_kwh": new_kwh,
                  "Current": old_kwh * rate, "Projected": new_kwh * rate})
 df = pd.DataFrame(rows)

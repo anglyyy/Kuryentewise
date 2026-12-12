@@ -8,6 +8,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import cross_val_score
 from sklearn.pipeline import make_pipeline
 
+from utils.estimator import duty_cycle, total_kwh
+
 # Each phrase is an example for the supervised intent classifier.
 TRAINING = {
  "biggest": ["biggest appliance", "which uses most power", "which appliance uses the most electricity", "largest electricity user", "highest kwh appliance", "what appliance costs the most", "which device has highest consumption", "most expensive appliance in my bill", "unsa ang pinakadako konsumo", "unsa pinaka dako og gamit nga kuryente", "pinakadako kumonsumo sa balay", "unsay appliance kusog mogamit", "unsa ang pinakadako gasto sa kuryente", "alin ang pinakamalakas kumonsumo", "anong appliance ang pinakamalaki ang konsumo", "pinakamataas na gamit na appliance", "alin ang pinakamalaking gastos na gamit", "which one is my biggest energy user"],
@@ -117,8 +119,8 @@ def recommendations(appliances, rate):
         else:
             hours_cut, pct = None, .10
             action = "Reduce daily use by about 10% where practical."
-        current = app["watts"] * app["qty"] * app["hours"] * 30 / 1000
-        saved = (app["watts"] * app["qty"] * min(app["hours"], hours_cut) * 30 / 1000
+        current = _monthly_kwh(app)
+        saved = (_monthly_kwh({**app, "hours": min(app["hours"], hours_cut)})
                  if hours_cut is not None else current * pct)
         actions.append({"appliance": app["name"], "action": action,
                         "saved_kwh": round(saved, 2), "saved_php": round(saved * rate, 2)})
@@ -149,7 +151,7 @@ def detect_anomalies(history, appliances, rate):
             if mid and abs(price-mid)/mid > .15:
                 alerts.append(f"{period_label(row)}: PHP per kWh differs by more than 15% from your median.")
                 break
-    estimate = sum(a["watts"]*a["qty"]*a["hours"]*30/1000 for a in appliances)
+    estimate = total_kwh(appliances)
     if values.size and estimate:
         recent = float(np.mean(values[-3:]))
         if abs(estimate-recent)/recent > .30:
@@ -176,10 +178,53 @@ def dashboard_insights(history):
 
 
 def _monthly_kwh(app):
-    return app["watts"] * app["qty"] * app["hours"] * 30 / 1000
+    return app["watts"] * app["qty"] * app["hours"] * 30 * duty_cycle(app["name"]) / 1000
+
+
+# Words that clearly ask for saving advice, even inside a long sentence.
+SAVE_WORDS = re.compile(r"\b(save|saving|savings|tipid|makatipid|pagtipid|reduce|lower|bawas|bawasan|pagminus|makamenos)\b")
+MENTIONS = {
+    "aircon": APPLIANCE_ALIASES["aircon"], "refrigerator": APPLIANCE_ALIASES["refrigerator"],
+    "electric fan": re.compile(r"\b(fan|fans|electric ?fan)\b"), "laptop": re.compile(r"\blaptops?\b"),
+    "desktop computer": re.compile(r"\b(pc|pcs|desktop|desktops|computer|computers)\b"),
+    "TV": re.compile(r"\b(tv|tvs|television)\b"), "rice cooker": re.compile(r"\brice ?cooker\b"),
+    "washing machine": re.compile(r"\bwashing( machine)?\b"),
+}
+
+
+def _saving_reply(appliances, rate):
+    tips = recommendations(appliances, rate)
+    return "\n\n".join(f"{r['appliance']}: {r['action']} Estimated saving: {r['saved_kwh']:.1f} kWh / PHP {r['saved_php']:.0f} monthly." for r in tips[:3]) or "Add appliances to see household-specific tips."
+
+
+def _several_appliances(question, appliances, rate):
+    """Answer a message that names two or more kinds of appliance, or return None."""
+    folded = question.casefold()
+    named = [(kind, pattern) for kind, pattern in MENTIONS.items() if pattern.search(folded)]
+    if len(named) < 2:
+        return None
+    lines, missing, total = [], [], 0.0
+    for kind, pattern in named:
+        matches = [a for a in appliances if pattern.search(a["name"].casefold())]
+        if not matches:
+            missing.append(kind)
+        for app in matches:
+            kwh = _monthly_kwh(app)
+            total += kwh
+            lines.append(f"{app['name']} (x{app['qty']}): {kwh:.1f} kWh, PHP {kwh * rate:,.2f} a month")
+    if lines:
+        lines.append(f"Together: {total:.1f} kWh, PHP {total * rate:,.2f} a month, based on your saved list.")
+    if missing:
+        lines.append(f"Not in your list yet: {', '.join(missing)}. Add them on Home so I can count them.")
+    return "\n\n".join(lines)
 
 
 def answer(question, appliances, history, rate, forecast):
+    if SAVE_WORDS.search(question.casefold()):
+        return _saving_reply(appliances, rate)
+    several = _several_appliances(question, appliances, rate)
+    if several:
+        return several
     intent, confidence = classify(question)
     if confidence < CONFIDENCE_THRESHOLD:
         return UNSURE_REPLY
@@ -210,5 +255,4 @@ def answer(question, appliances, history, rate, forecast):
     if intent == "anomaly":
         found=detect_anomalies(history,appliances,rate)
         return "\n".join(found) if found else "I found no flagged changes in the bills and appliance estimate you entered."
-    tips=recommendations(appliances,rate)
-    return "\n".join(f"{r['appliance']}: {r['action']} Estimated saving: {r['saved_kwh']:.1f} kWh / PHP {r['saved_php']:.0f} monthly." for r in tips[:3]) or "Add appliances to see household-specific tips."
+    return _saving_reply(appliances, rate)

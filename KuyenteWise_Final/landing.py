@@ -5,7 +5,7 @@ import streamlit as st
 
 from utils.appliances import COMMON_APPLIANCES, DEFAULT_RATE_PER_KWH
 from utils.auth import _account_form
-from utils.estimator import appliance_kwh
+from utils.estimator import appliance_kwh, duty_cycle
 
 LOGO = Path(__file__).resolve().parent / "assets" / "logo.svg"
 
@@ -146,6 +146,14 @@ div[role="dialog"] [data-testid="stBaseButton-tertiary"] {
 </style>
 """
 
+PRIVACY = """**What we store:** your name, email, appliance list, electricity rate and bills.
+
+**Why:** only to show your estimates, forecasts and reports.
+
+**Where:** in Supabase, protected so each account can read only its own household. Your password is handled by Supabase and is never stored by this app. To keep you signed in after a refresh, this browser stores a sign-in token until you log out, so log out on shared computers.
+
+**Your choice:** open **Account** and choose **Delete my account** to remove your account and saved data. This is a student project for BSIT-3B."""
+
 AUTH_COPY = {
     "Log in": ("Welcome back", "Log in to open your saved household."),
     "Sign up": ("Create your free account", "Save appliances, bills, forecasts, and reports."),
@@ -236,14 +244,19 @@ def render():
     columns = st.columns([2, 1, 1, 1])
     appliance = columns[0].selectbox("Choose an appliance", list(COMMON_APPLIANCES), key="public_appliance")
     quantity = columns[1].number_input("How many?", min_value=1, max_value=20, value=1, key="public_quantity")
-    hours = columns[2].number_input("Hours used daily", min_value=0.0, max_value=24.0, value=4.0, step=0.5, key="public_hours")
+    is_fridge = duty_cycle(appliance) < 1
+    hours = columns[2].number_input("Hours plugged in daily" if is_fridge else "Hours used daily", min_value=0.0, max_value=24.0,
+                                    value=24.0 if is_fridge else 4.0, step=0.5, key="public_hours_fridge" if is_fridge else "public_hours")
     rate = columns[3].number_input("Your PHP/kWh rate", min_value=1.0, max_value=100.0, value=float(DEFAULT_RATE_PER_KWH), step=0.1, key="public_rate")
-    monthly_kwh = appliance_kwh(COMMON_APPLIANCES[appliance], quantity, hours)
+    monthly_kwh = appliance_kwh(COMMON_APPLIANCES[appliance], quantity, hours, name=appliance)
     monthly_cost = monthly_kwh * rate
     saved_pesos = appliance_kwh(COMMON_APPLIANCES[appliance], quantity, min(1.0, hours)) * rate
     result, tip = st.columns(2)
     result.metric("Estimated monthly cost", f"PHP {monthly_cost:,.2f}", f"{monthly_kwh:,.1f} kWh")
-    tip.success(f"Use it one hour less per day and save about PHP {saved_pesos:,.2f} per month.")
+    if is_fridge:
+        tip.success("Keep it plugged in. Save by opening the door less, checking the door seal and not putting in hot food.")
+    else:
+        tip.success(f"Use it one hour less per day and save about PHP {saved_pesos:,.2f} per month.")
     st.caption("Quick estimate from wattage and hours. Actual bills vary with appliance cycling and provider charges.")
 
     nudge, nudge_button = st.columns([3, 1.2], vertical_alignment="center")
@@ -297,6 +310,9 @@ def render():
 **Does KuryenteWise read my meter?** No. You enter appliance details and bill readings yourself.
 
 **Are forecasts guaranteed?** No. They are estimates based on available bill history, and the app shows the training source.""")
+
+    with st.expander("Privacy notice"):
+        st.markdown(PRIVACY)
 
     st.markdown("""
     <div class="kw-banner"><h2>Ready to understand your bill?</h2><p>Create an account when you want to save your household and return later.</p></div>

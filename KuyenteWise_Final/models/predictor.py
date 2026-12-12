@@ -57,7 +57,8 @@ def _synthetic_data(n_households=300, seed=42):
     rng = np.random.default_rng(seed)
     records = []
     for household in range(n_households):
-        base = rng.uniform(80, 650)
+        # Log-uniform from 10 to 900 kWh so single-room tenants and large homes are both covered.
+        base = float(np.exp(rng.uniform(np.log(10), np.log(900))))
         # Each household drifts its own way (-2% to +2% a month) so the model learns
         # to follow the recent direction instead of assuming bills always grow.
         trend = rng.uniform(-.02, .02)
@@ -130,13 +131,38 @@ def evaluate_models():
     return selected, model, metrics, source, float(np.quantile(np.abs(residuals), .8))
 
 
+SIMPLE_RANGE = "Rough ±20% range"
+
+
+REAL_FILE = Path(__file__).resolve().parents[1] / "data" / "real_household_bills.csv"
+
+
+@st.cache_data(show_spinner=False)
+def real_data_check():
+    """Test the selected model on surveyed households that it was not trained on."""
+    if not REAL_FILE.exists():
+        return None
+    _, model, _, source, _ = evaluate_models()
+    if source != SYNTHETIC_SOURCE:
+        return None  # the model already trained on collected bills, so this is not a clean test
+    raw = pd.read_csv(REAL_FILE)
+    raw["kwh_30d"] = raw.kwh * 30 / raw.days
+    rows = _rows_from_series(raw)
+    if rows.empty:
+        return None
+    predicted = model.predict(rows[FEATURES])
+    return {"households": int(raw.household_id.nunique()), "tested": int(rows.household_id.nunique()),
+            "predictions": len(rows), "model_mae": float(mean_absolute_error(rows.target, predicted)),
+            "naive_mae": float(mean_absolute_error(rows.target, rows.lag1))}
+
+
 def session_forecast(history, appliance_est):
     """Return a shared forecast result used by the app pages."""
     clean = sorted(history, key=lambda x: (int(x.get("year", 0)), int(x["month"])))
     if not clean:
         value = float(appliance_est)
         return {"kwh": value, "low": value * .8, "high": value * 1.2,
-                "method": "Appliance estimate", "source": "Your household estimate", "metrics": {}}
+                "method": "Appliance estimate", "range_label": SIMPLE_RANGE, "source": "Your household estimate", "metrics": {}}
     recent = clean[-3:]
     vals = [_scale_bill(x["kwh"], x.get("days", 30)) for x in recent]
     month = int(recent[-1]["month"]) % 12 + 1
@@ -146,7 +172,7 @@ def session_forecast(history, appliance_est):
     if len(recent) < 3 or not consecutive:
         center = vals[-1]
         return {"kwh": center, "low": center * .8, "high": center * 1.2,
-                "method": "Naive last-month baseline", "source": "Your latest bill, normalized to 30 days", "metrics": {}}
+                "method": "Naive last-month baseline", "range_label": SIMPLE_RANGE, "source": "Your latest bill, normalized to 30 days", "metrics": {}}
     selected, model, metrics, source, margin = evaluate_models()
     x = pd.DataFrame([_features(month, vals, appliance_est or np.mean(vals))], columns=FEATURES)
     estimate = max(0.0, float(model.predict(x)[0]))
@@ -167,7 +193,7 @@ def session_forecast(history, appliance_est):
                          "actual": actual_value, "model": ml_value,
                          "naive": prior_values[-1]})
     return {"kwh": estimate, "low": max(0, estimate-margin), "high": estimate+margin,
-            "method": selected, "source": source, "synthetic": source == SYNTHETIC_SOURCE,
+            "method": selected, "range_label": "80% residual range", "source": source, "synthetic": source == SYNTHETIC_SOURCE,
             "metrics": metrics, "backtest": backtest, "margin": margin}
 
 

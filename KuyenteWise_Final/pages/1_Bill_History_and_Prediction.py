@@ -1,6 +1,7 @@
 import streamlit as st
 import plotly.graph_objects as go
 from utils.theme import STRETCH, hero, style_fig
+from models.predictor import real_data_check
 st.set_page_config(page_title="Bill History & Prediction",page_icon="📈",layout="wide")
 MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
 hero("Bill History & Prediction","Log bills with their billing days and review the shared household forecast.")
@@ -16,10 +17,16 @@ st.dataframe([{"Year":x.get("year",2026),"Month":MONTHS[x["month"]-1],"Days":x.g
 labels=[f"{x.get('year',2026)} {MONTHS[x['month']-1]}" for x in hist]
 selected=st.selectbox("Remove bill",["—"]+[f"{i+1}. {label}" for i,label in enumerate(labels)])
 if selected!="—": del st.session_state["history"][int(selected.split(".",1)[0])-1]; st.rerun()
-f=st.session_state["forecast"]; c=st.columns(3); c[0].metric("Next month estimate",f"{f['kwh']:,.1f} kWh"); c[1].metric("Estimated bill",f"PHP {f['kwh']*st.session_state['rate']:,.2f}"); c[2].metric("80% residual range",f"{f['low']:,.1f}–{f['high']:,.1f} kWh")
+f=st.session_state["forecast"]; c=st.columns(3); c[0].metric("Next month estimate",f"{f['kwh']:,.1f} kWh"); c[1].metric("Estimated bill",f"PHP {f['kwh']*st.session_state['rate']:,.2f}"); c[2].metric(f["range_label"],f"{f['low']:,.1f}–{f['high']:,.1f} kWh")
 if f.get("synthetic"): st.warning("These forecast metrics come from **simulated** training data, not real collected bills. Treat the accuracy figures as a demonstration until `data/collected_bills.csv` has real bills from at least five households.",icon=":material/science:")
 st.caption(f"Model: {f['method']} · Training source: {f['source']}")
 fig=go.Figure(); fig.add_scatter(x=labels,y=[x['kwh']*30/x.get('days',30) for x in hist],mode="lines+markers",name="Actual (30-day normalized)"); fig.add_scatter(x=[labels[-1],"Next bill"],y=[hist[-1]['kwh']*30/hist[-1].get('days',30),f['kwh']],mode="lines+markers",name="Forecast",line=dict(dash="dash")); fig.update_layout(height=380,yaxis_title="kWh (30-day equivalent)"); st.plotly_chart(style_fig(fig),**STRETCH)
+check=real_data_check()
+if check:
+ st.subheader("Check against surveyed households")
+ r=st.columns(3); r[0].metric("Model average error",f"{check['model_mae']:.1f} kWh"); r[1].metric("Last-bill average error",f"{check['naive_mae']:.1f} kWh"); r[2].metric("Predictions tested",check["predictions"])
+ better="smaller" if check["model_mae"]<check["naive_mae"] else "not smaller"
+ st.caption(f"The model's error is {better} than simply repeating the last bill. Only {check['tested']} of {check['households']} surveyed households have enough consecutive months to test. The simulated household sizes were widened after seeing how small some surveyed homes are. Readings mix utility bills, bill-chart estimates and tenant interviews, so treat this as a small early check.")
 with st.expander("Model evaluation and walk-forward back-test"):
  st.write(f"Selected by validation MAE: **{f['method']}**")
  if f.get("metrics"): st.dataframe(f["metrics"],use_container_width=True)

@@ -16,10 +16,23 @@ feature_cards()
 
 actions = st.columns([1, 1, 2])
 if actions[0].button("Load Demo Data", type="primary", **STRETCH):
-    load_demo()
-    st.rerun()
+    if st.session_state["appliances"] or st.session_state["history"]:
+        st.session_state["confirm_demo"] = True
+    else:
+        load_demo()
+        st.rerun()
 if actions[1].button("Clear All", **STRETCH):
     st.session_state["confirm_clear"] = True
+if st.session_state.get("confirm_demo"):
+    st.warning("Demo data will replace your saved appliances, bills and rate. Continue?")
+    replace, keep = st.columns(2)
+    if replace.button("Yes, replace with demo data", type="primary"):
+        load_demo()
+        st.session_state["confirm_demo"] = False
+        st.rerun()
+    if keep.button("Keep my data"):
+        st.session_state["confirm_demo"] = False
+        st.rerun()
 if st.session_state.get("confirm_clear"):
     st.warning("Clear all appliances and bills from this account?")
     yes, no = st.columns(2)

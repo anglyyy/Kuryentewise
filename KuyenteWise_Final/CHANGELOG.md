@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Confirm before demo data replaces saved data.
+- Refrigerator estimates apply an assumed 42% duty cycle; removed the unsafe "use it one hour less" tip.
+- Forecast ranges are labelled by how they were calculated.
+- Added a check of the model against surveyed households (`data/real_household_bills.csv`).
+- The advisor handles long saving questions and messages naming several appliances.
+- Added forgot password, stay signed in after refresh, privacy notice and account deletion (`supabase_delete_account.sql`).
+
 ## 0.3.0 — 2026-12-11
 
 ### Forecast model

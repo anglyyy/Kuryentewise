@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 
 import streamlit as st
+from urllib.parse import parse_qs, urlparse
 from supabase import ClientOptions, create_client
 
 
@@ -23,15 +24,20 @@ def _public_key(key):
         return False
 
 
+def _credentials():
+    try:
+        url = st.secrets.get("SUPABASE_URL", "").strip()
+        key = st.secrets.get("SUPABASE_KEY", "").strip()
+    except (FileNotFoundError, AttributeError):
+        url, key = "", ""
+    if not url or "YOUR-" in url or not _public_key(key):
+        raise AuthConfigurationError("Set SUPABASE_URL and a Supabase publishable or anon SUPABASE_KEY in Streamlit secrets.")
+    return url, key
+
+
 def get_client():
     if "_account_client" not in st.session_state:
-        try:
-            url = st.secrets.get("SUPABASE_URL", "").strip()
-            key = st.secrets.get("SUPABASE_KEY", "").strip()
-        except (FileNotFoundError, AttributeError):
-            url, key = "", ""
-        if not url or "YOUR-" in url or not _public_key(key):
-            raise AuthConfigurationError("Set SUPABASE_URL and a Supabase publishable or anon SUPABASE_KEY in Streamlit secrets.")
+        url, key = _credentials()
         try:
             # Refresh during a rerun. Each client owns its in-memory credential store.
             options = ClientOptions(auto_refresh_token=False)
@@ -70,7 +76,81 @@ def sign_out():
     except Exception:
         pass
     finally:
-        st.session_state.clear()
+        _end_session()
+
+
+def _end_session():
+    """Clear this tab and ask the browser to forget the saved sign-in."""
+    st.session_state.clear()
+    st.session_state["_forget"] = True
+
+
+def restore_session(refresh_token):
+    """Sign back in after a page refresh, using the token kept by this browser."""
+    try:
+        result = get_client().auth.refresh_session(refresh_token)
+        return _remember(result.session)
+    except Exception as exc:
+        if getattr(exc, "status", None) in (400, 401, 403):
+            st.session_state["_forget"] = True
+        return None
+
+
+def delete_account():
+    """Delete the signed-in user; the database removes their household with it."""
+    get_client().rpc("kw_delete_account", {}).execute()
+    _end_session()
+
+
+# ---------- password reset ----------
+def _recovery_client():
+    # Separate from the signed-in client, so a reset code never opens the app by itself.
+    url, key = _credentials()
+    return create_client(url, key, options=ClientOptions(auto_refresh_token=False, flow_type="implicit"))
+
+
+def send_reset_email(email):
+    _recovery_client().auth.reset_password_for_email(email.strip())
+
+
+def reset_password(email, code_or_link, new_password):
+    """Accept either the emailed code or the copied reset link."""
+    value = code_or_link.strip()
+    client = _recovery_client()
+    if value.lower().startswith("http"):
+        query = parse_qs(urlparse(value).query)
+        token = (query.get("token_hash") or query.get("token") or [""])[0]
+        client.auth.verify_otp({"token_hash": token, "type": "recovery"})
+    else:
+        client.auth.verify_otp({"email": email.strip(), "token": value, "type": "recovery"})
+    client.auth.update_user({"password": new_password})
+    client.auth.sign_out({"scope": "local"})
+
+
+def forgot_password_form():
+    with st.expander("Forgot password?"):
+        st.caption("1. Enter your email and send the reset email. 2. In that email, right-click the reset link and copy its "
+                   "address (do not open it), or copy the code if there is one. 3. Paste it here with a new password.")
+        email = st.text_input("Account email", key="reset_email")
+        if st.button("Send reset email", key="reset_send"):
+            try:
+                send_reset_email(email)
+                st.success("If that account exists, a reset email is on its way. It can take a minute.")
+            except Exception as exc:
+                st.error(_auth_error(exc))
+        value = st.text_input("Reset link or code", key="reset_value")
+        password = st.text_input("New password", type="password", key="reset_new")
+        if st.button("Change password", key="reset_apply"):
+            if len(password) < 8:
+                st.error("Enter a password with at least 8 characters.")
+            elif not value.strip():
+                st.error("Paste the reset link or code from the email.")
+            else:
+                try:
+                    reset_password(email, value, password)
+                    st.success("Password changed. Log in with your new password.")
+                except Exception:
+                    st.error("That link or code did not work. It may be used or expired, so send a new email.")
 
 
 def get_current_user():
@@ -80,14 +160,14 @@ def get_current_user():
         session = get_client().auth.get_session()
     except Exception as exc:
         if getattr(exc, "status", None) in (400, 401, 403):
-            st.session_state.clear()
+            _end_session()
             return None
         st.error("We couldn’t check your session. Your changes are still in this tab.")
         st.button("Retry")
         st.button("Log out", on_click=sign_out)
         st.stop()
     if session is None or str(session.user.id) != st.session_state.get("user_id"):
-        st.session_state.clear()
+        _end_session()
         return None
     return _remember(session)
 
@@ -120,7 +200,11 @@ def _account_form(register):
         email = st.text_input("Email", autocomplete="email")
         password = st.text_input("Password", type="password", autocomplete="new-password" if register else "current-password")
         confirmation = st.text_input("Confirm password", type="password", autocomplete="new-password") if register else ""
+        if register:
+            st.caption("We store your name, email, appliances and bills only to run your account. You can delete them any time from the Account menu.")
         submitted = st.form_submit_button(action, type="primary", width="stretch")
+    if not register:
+        forgot_password_form()
     if not submitted:
         return
     if register and not name.strip():
@@ -135,7 +219,6 @@ def _account_form(register):
         try:
             user = sign_up(email, password, name) if register else sign_in(email, password)
         except Exception as exc:
-            st.code(repr(exc))  # TEMP debug - remove after fixing
             st.error(_auth_error(exc))
             return
         if user:
