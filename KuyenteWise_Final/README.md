@@ -10,7 +10,7 @@ Track: Web Development + AI
 
 - Live URL: `https://kuryentewise-ulwakjb2pmvxxytgrdfqxx.streamlit.app/`
 - Demo account: `oponangelie9@gmail.com`
-- Demo password: `161418`
+- Demo password: `Angelie.789`
 
 Replace these placeholders after deployment. The repository alone cannot supply a working hosted URL or account; deploy the app and configure Supabase before sharing it.
 
