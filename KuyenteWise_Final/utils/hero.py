@@ -21,7 +21,7 @@ _CSS = """<style>
 .st-key-hero_wrap .st-key-hero_cta{position:absolute;left:calc(50% + 224px);bottom:26px;z-index:6;width:auto !important}
 
 /* ---- card ---- */
-.kw-arch{--overlap:0px;position:relative;overflow:hidden;border-radius:24px;background:#fff;box-shadow:0 20px 50px #0a2d5c1f;text-align:center;color:#0b2f57}
+.kw-arch{--overlap:26px;position:relative;overflow:hidden;border-radius:24px;background:#fff;box-shadow:0 20px 50px #0a2d5c1f;text-align:center;color:#0b2f57}
 .kw-arch:before{content:"";position:absolute;left:-110px;bottom:-130px;width:340px;height:340px;border-radius:50%;background:#e6f1fd;z-index:0}
 .kw-arch:after{content:"";position:absolute;left:70px;bottom:150px;width:110px;height:110px;border-radius:50%;background:#eef5fe;z-index:0}
 
@@ -67,7 +67,7 @@ def hero_stage(bill, kwh, rate, label, title="No More Bill Shock", logo_svg=""):
     photo = ""
     if _PHOTO.exists():
         data = base64.b64encode(_PHOTO.read_bytes()).decode()
-        photo = f'<img src="data:image/webp;base64,{data}" alt="A woman surprised by her electricity bill">'
+        photo = f'<img src="data:image/webp;base64,{data}" alt="A happy woman celebrating her savings">'
     logo = ""
     if logo_svg:
         svg = base64.b64encode(logo_svg.encode("utf-8")).decode()
