@@ -36,7 +36,6 @@ CSS = """
 .kw-ap h4 { margin:.6rem 0 .1rem; font-size:1rem; }
 .kw-ap small { color:#4a5878; }
 .kw-ap .price { font-weight:800; color:#0b4a8b; font-size:1.1rem; margin-top:.1rem; }
-.kw-title-c { text-align:center; color:#1a6cc0; font-size:1.8rem; font-weight:700; margin:1.2rem 0 .8rem; letter-spacing:-.4px; }
 .kw-empty { background:#fff; border:1px dashed #b9d6ff; border-radius:22px; padding:1.6rem 1rem; text-align:center; color:#4a5878; margin:.6rem 0 1rem; }
 </style>
 """
@@ -75,7 +74,7 @@ def render_estimator(open_auth) -> None:
     st.markdown(CSS, unsafe_allow_html=True)
     items = st.session_state.setdefault("public_items", [])
 
-    st.markdown('<div class="kw-title-c">Try it now — no account needed</div>', unsafe_allow_html=True)
+    st.markdown("### Try it now — no account needed")
     columns = st.columns([2, 1, 1, 1])
     name = columns[0].selectbox("Choose an appliance", list(COMMON_APPLIANCES), key="public_appliance")
     quantity = columns[1].number_input("How many?", min_value=1, max_value=20, value=1, key="public_quantity")

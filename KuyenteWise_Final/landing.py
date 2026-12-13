@@ -28,13 +28,6 @@ CSS = """
 .kw-mock-row b { display:block; font-size:1.1rem; }
 .kw-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin:.5rem 0 1.2rem; }
 .kw-card { background:white; border-radius:20px; padding:1.2rem 1.3rem; box-shadow:0 10px 28px #143c8c14; }
-.kw-center-title { text-align:center; color:#1a6cc0; font-size:1.8rem; font-weight:700; margin:1.8rem 0 .8rem; letter-spacing:-.4px; }
-.kw-center-text { text-align:center; color:#4a5878; }
-/* alternating section bands: blue, plain, blue, plain */
-.st-key-sec_try, .st-key-sec_plan { background:linear-gradient(180deg,#d3e6ff,#bcd8ff); border-radius:28px; padding:.4rem 1.6rem 1.6rem; margin:1.6rem 0; }
-.st-key-sec_help, .st-key-sec_ai { padding:.2rem 1.6rem 1rem; margin:1.6rem 0; }
-@media(max-width:700px) { .st-key-sec_try, .st-key-sec_plan, .st-key-sec_help, .st-key-sec_ai { padding-left:.8rem; padding-right:.8rem; } }
-.kw-card { text-align:center; }
 .kw-card .ic { font-size:1.8rem; }.kw-card h3 { margin:.3rem 0 .2rem; }.kw-card p { margin:0; color:#4a5878; }
 .kw-mini { background:white; border-radius:20px; padding:1rem 1.2rem; box-shadow:0 10px 28px #143c8c14; }
 .kw-mini .bars { display:flex; align-items:flex-end; gap:6px; height:60px; margin-bottom:.6rem; }
@@ -221,42 +214,38 @@ def render():
                    logo_svg=LOGO.read_text(encoding="utf-8"))
         _open_auth("Get started", "top_cta", "signup")
         _open_auth("Generate the bill", "hero_cta", "signup")
-    st.markdown('<p class="kw-center-text">Play with the estimator first. Make an account only when you want to keep your numbers.</p>', unsafe_allow_html=True)
+    st.caption("Play with the estimator first. Make an account only when you want to keep your numbers.")
 
-    with st.container(key="sec_try"):
-        render_estimator(_open_auth)
+    render_estimator(_open_auth)
 
-    with st.container(key="sec_help"):
-        st.markdown('<div class="kw-center-title">It will take a load off your mind</div>', unsafe_allow_html=True)
-        st.markdown(
-            """
-            <div class="kw-grid">
-              <div class="kw-card"><div class="ic">🧮</div><h3>Find the culprit</h3><p>Add your appliances and see which one is quietly eating your pesos.</p></div>
-              <div class="kw-card"><div class="ic">🔮</div><h3>Read your bills</h3><p>Enter past bills and see where next month is heading.</p></div>
-              <div class="kw-card"><div class="ic">💡</div><h3>Cut smart</h3><p>Get habit changes ranked by how many pesos each one saves.</p></div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+    st.markdown("### Three ways it helps")
+    st.markdown(
+        """
+        <div class="kw-grid">
+          <div class="kw-card"><div class="ic">🧮</div><h3>Find the culprit</h3><p>Add your appliances and see which one is quietly eating your pesos.</p></div>
+          <div class="kw-card"><div class="ic">🔮</div><h3>Read your bills</h3><p>Enter past bills and see where next month is heading.</p></div>
+          <div class="kw-card"><div class="ic">💡</div><h3>Cut smart</h3><p>Get habit changes ranked by how many pesos each one saves.</p></div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
-    with st.container(key="sec_plan"):
-        st.markdown('<div class="kw-center-title">Free to try. Account to keep.</div>', unsafe_allow_html=True)
-        st.dataframe(
-            [
-                {"Feature": "Try the estimator", "Without account": "Yes", "With account": "Yes"},
-                {"Feature": "Save appliances and bills", "Without account": "No", "With account": "Yes"},
-                {"Feature": "Household forecast and history", "Without account": "No", "With account": "Yes"},
-                {"Feature": "Download a household report", "Without account": "No", "With account": "Yes"},
-            ],
-            hide_index=True,
-            width="stretch",
-        )
+    st.markdown("### Poke around")
+    st.markdown(
+        """
+        <div class="kw-grid">
+          <div class="kw-mini"><div class="bars"><span style="height:70%"></span><span style="height:62%"></span><span style="height:55%"></span><span class="on" style="height:46%"></span></div><h4>Bill history</h4><p>See your bills in order and check where the forecast data comes from.</p></div>
+          <div class="kw-mini"><div class="bars"><span style="height:70%"></span><span style="height:62%"></span><span style="height:55%"></span><span class="on" style="height:38%"></span></div><h4>What-if simulator</h4><p>Run the aircon one hour less and watch the estimate change.</p></div>
+          <div class="kw-mini"><div class="tip">Shorten use · see estimated PHP savings</div><div class="tip">Check alerts against your bills</div><h4>Household insights</h4><p>Spot cost shares, unusual usage, and the easiest ways to save.</p></div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
-    with st.container(key="sec_ai"):
-        st.markdown('<div class="kw-center-title">Need more advice &amp; Tips?</div>', unsafe_allow_html=True)
-        st.markdown('<p class="kw-center-text">' + "Local machine-learning models compare bill patterns and classify supported questions. Saving tips and anomaly checks use clear calculations on the household data you enter. Nothing is sent to a generative AI service." + '</p>', unsafe_allow_html=True)
-        with st.expander("Quick questions"):
-            st.markdown("""**Do I need to log in?** No. The estimator works without an account. Sign in only to save appliances and bills.
+    st.markdown("### Is there AI? Sort of, and it stays local.")
+    st.write("Local machine-learning models compare bill patterns and classify supported questions. Saving tips and anomaly checks use clear calculations on the household data you enter. Nothing is sent to a generative AI service.")
+    with st.expander("Quick questions"):
+        st.markdown("""**Do I need to log in?** No. The estimator works without an account. Sign in only to save appliances and bills.
 
 **Nganong mag-log in man ko nga wala pa ko kabalo unsa ni nga app?** You can explore this page and try an estimate first. The account forms open only when you choose a button.
 
@@ -264,8 +253,8 @@ def render():
 
 **Are forecasts guaranteed?** No. They are estimates based on available bill history, and the app shows the training source.""")
 
-        with st.expander("Privacy notice"):
-            st.markdown(PRIVACY)
+    with st.expander("Privacy notice"):
+        st.markdown(PRIVACY)
 
     st.markdown("""
     <div class="kw-banner"><h2>Know your bill before it knows you.</h2><p>Save your household once, and come back whenever the kuryente feels high.</p></div>
