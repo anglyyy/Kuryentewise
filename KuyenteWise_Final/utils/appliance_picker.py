@@ -16,8 +16,7 @@ _CSS = """<style>
   position: absolute; inset: 0; z-index: 2; width: 100% !important; height: 100%; opacity: 0; }
 [class*="st-key-kwtile_"] .stButton, [class*="st-key-kwtile_"] .stButton > button {
   width: 100% !important; height: 100% !important; cursor: pointer; }
-[class*="st-key-kwtile_sel_"] .kw-tile { outline: 4px solid #e5484d; outline-offset: 1px; }
-[class*="st-key-kwtile_"]:focus-within .kw-tile { box-shadow: 0 0 0 3px #7FB2FF; }
+[class*="st-key-kwtile_"]:has(button:focus-visible) .kw-tile { box-shadow: 0 0 0 3px #7FB2FF; }
 </style>"""
 
 
@@ -54,18 +53,16 @@ def heading_with_remove():
 
 
 def appliance_picker(table):
-    """Draw one clickable card per appliance; the biggest consumer is highlighted in blue."""
+    """Draw one clickable card per appliance; the selected card is highlighted in blue."""
     st.markdown(_CSS, unsafe_allow_html=True)
     st.caption("Click an appliance to select it, then press Remove.")
-    costs = table["Cost (PHP)"].astype(float).tolist()
-    top = costs.index(max(costs))
     selected = _selected_index()
     with st.container(key="kw_tilegrid"):
         for i, (_, r) in enumerate(table.iterrows()):
             name = str(r["Appliance"])
             uri = _image_uri(name)
             pic = f'<img src="{uri}" alt="">' if uri else "<span>⚡</span>"
-            cls = "kw-tile top1" if i == top else "kw-tile"
+            cls = "kw-tile top1" if i == selected else "kw-tile"
             key = f"kwtile_sel_{i}" if i == selected else f"kwtile_{i}"
             with st.container(key=key):
                 st.markdown(
