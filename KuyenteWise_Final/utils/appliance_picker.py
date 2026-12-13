@@ -6,6 +6,9 @@ import streamlit as st
 from utils.estimator_ui import _image_uri
 
 _CSS = """<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap');
+.stApp .kw-apps-title { font-family: 'Playfair Display', serif !important;
+  font-size: 2rem; font-weight: 700; margin: 0; }
 .st-key-kw_tilegrid { display: grid !important; gap: 14px;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); margin: 8px 0 18px; }
 .st-key-kw_tilegrid > * { width: auto !important; min-width: 0; }
@@ -17,14 +20,16 @@ _CSS = """<style>
 [class*="st-key-kwtile_"] .stButton, [class*="st-key-kwtile_"] .stButton > button {
   width: 100% !important; height: 100% !important; cursor: pointer; }
 [class*="st-key-kwtile_"]:has(button:focus-visible) .kw-tile { box-shadow: 0 0 0 3px #7FB2FF; }
-/* glossy blue pill for the Edit and Remove buttons */
-.st-key-edit_selected button, .st-key-remove_selected button {
-  background: linear-gradient(180deg, #06183f 0%, #0b2f7a 55%, #1d63d8 100%) !important;
-  border: 2px solid #4fa8ff !important; border-radius: 999px !important;
-  box-shadow: inset 0 4px 10px rgba(0,0,0,.45), 0 6px 14px rgba(11,47,122,.35) !important; }
-.st-key-edit_selected button *, .st-key-remove_selected button * { color: #fff !important; }
-.st-key-edit_selected button:hover:enabled, .st-key-remove_selected button:hover:enabled { filter: brightness(1.2); }
-.st-key-edit_selected button:disabled, .st-key-remove_selected button:disabled { opacity: .5; }
+/* Edit and Remove: same look as the Get started button */
+.stApp .st-key-edit_selected button, .stApp .st-key-remove_selected button {
+  background: linear-gradient(180deg, #4da3ef, #1a6cc0 52%, #0a4688) !important;
+  border: 1px solid #ffffffa0 !important; border-radius: 999px !important;
+  padding: .55rem 1.5rem !important; font-weight: 700 !important; opacity: 1 !important;
+  box-shadow: inset 0 2px 3px #ffffffa0, 0 8px 20px #1a6cc030 !important; }
+.stApp .st-key-edit_selected .stButton > button *, .stApp .st-key-remove_selected .stButton > button * {
+  color: #fff !important; }
+.stApp .st-key-edit_selected button:hover:enabled, .stApp .st-key-remove_selected button:hover:enabled {
+  filter: brightness(1.08); }
 </style>"""
 
 
@@ -73,7 +78,7 @@ def _edit_dialog(index):
 def heading_with_remove():
     """The "Your appliances" title with the Edit and Remove buttons beside it."""
     left, middle, right = st.columns([4, 1, 1], vertical_alignment="bottom")
-    left.subheader("Your appliances")
+    left.markdown('<div class="kw-apps-title">Your appliances</div>', unsafe_allow_html=True)
     if st.session_state["appliances"]:
         index = _selected_index()
         if middle.button("Edit", icon=":material/edit:", key="edit_selected",
@@ -100,6 +105,6 @@ def appliance_picker(table):
                     f'<div class="{cls}"><div class="pic">{pic}</div><div class="nm">{escape(name)}</div>'
                     f'<div class="kw">{float(r["kWh/month"]):,.1f} <small>kWh/mo</small></div>'
                     f'<div class="ft">PHP {float(r["Cost (PHP)"]):,.0f} a month</div>'
-                    f'<div class="ft">{r["Watts"]} W x {r["Qty"]}, {float(r["Hours/day"]):g} h/day</div></div>',
+                    f'<div class="ft">{float(r["Watts"]):g} W x {r["Qty"]}, {float(r["Hours/day"]):g} h/day</div></div>',
                     unsafe_allow_html=True)
                 st.button(f"Select {name}", key=f"kwpick_{i}", on_click=_toggle, args=(i,))
