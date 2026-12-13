@@ -34,7 +34,7 @@ _CSS = """<style>
 
 /* ---- headline ---- */
 .kw-arch .kick{margin-top:18px;color:#1a6cc0;font-weight:700;letter-spacing:.14em;font-size:.85rem;position:relative;z-index:2}
-.kw-arch .title{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(2rem,4.8vw,3.9rem);line-height:1.05;position:relative;z-index:1;padding:0 12px}
+.kw-arch .title{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(2.3rem,6vw,4.9rem);line-height:1.05;position:relative;z-index:1;padding:0 12px}
 
 /* ---- three columns: note | photo | note ---- */
 .kw-arch .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px) minmax(0,1fr);gap:18px;height:430px;margin-top:calc(var(--overlap) * -1);position:relative}
@@ -43,7 +43,7 @@ _CSS = """<style>
 .kw-arch .fig img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:100%;max-width:none}
 .kw-arch .note{position:relative;z-index:2;text-align:left;color:#5d6b80;font-size:.95rem;padding:0 26px}
 .kw-arch .note.l{align-self:start;margin-top:72px}
-.kw-arch .note.r{align-self:end;padding-bottom:84px}
+.kw-arch .note.r{align-self:end;padding-bottom:120px}
 .kw-arch .card{display:inline-block;margin-top:14px;background:#f3f8ff;border-radius:16px;padding:12px 18px;font-size:.78rem}
 .kw-arch .card b{display:block;font-size:1.6rem;color:#0b4a8b}
 
@@ -63,7 +63,7 @@ _CSS = """<style>
 </style>"""
 
 
-def hero_stage(bill, kwh, rate, label, title="Alamin ang bill bago ang bill.", logo_svg=""):
+def hero_stage(bill, kwh, rate, label, title="No More Bill Shock", logo_svg=""):
     photo = ""
     if _PHOTO.exists():
         data = base64.b64encode(_PHOTO.read_bytes()).decode()

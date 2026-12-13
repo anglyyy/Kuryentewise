@@ -213,7 +213,7 @@ def render():
         hero_stage("PHP 4,488", "340", "13.20", "Next month, if nothing changes",
                    logo_svg=LOGO.read_text(encoding="utf-8"))
         _open_auth("Get started", "top_cta", "signup")
-        _open_auth("Save my results", "hero_cta", "signup")
+        _open_auth("Generate the bill", "hero_cta", "signup")
     st.caption("Play with the estimator first. Make an account only when you want to keep your numbers.")
 
     render_estimator(_open_auth)
