@@ -5,11 +5,11 @@ from utils.theme import STRETCH
 
 MENU = (
     ("home.py", "Home", "Home", "home"),
-    ("pages/1_Bill_History_and_Prediction.py", "Bill History & Prediction", "History", "history"),
-    ("pages/2_Dashboard.py", "Dashboard", "Dashboard", "dashboard"),
-    ("pages/3_AI_Advisor.py", "AI Advisor", "Advisor", "lightbulb"),
-    ("pages/4_What_If_Simulator.py", "What If Simulator", "What-If", "tune"),
-    ("pages/5_Report.py", "Report", "Report", "description"),
+    ("views/1_Bill_History_and_Prediction.py", "Bill History & Prediction", "History", "history"),
+    ("views/2_Dashboard.py", "Dashboard", "Dashboard", "dashboard"),
+    ("views/3_AI_Advisor.py", "AI Advisor", "Advisor", "lightbulb"),
+    ("views/4_What_If_Simulator.py", "What If Simulator", "What-If", "tune"),
+    ("views/5_Report.py", "Report", "Report", "description"),
 )
 
 
