@@ -42,8 +42,7 @@ CSS = """
 [data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"] { background:linear-gradient(180deg,#4da3ef,#1a6cc0 52%,#0a4688) !important; border:1px solid #ffffffa0 !important; color:white !important; }
 [data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-secondaryFormSubmit"] { background:linear-gradient(180deg,#fff,#e4f0ff) !important; border:1px solid #b9d6ff !important; color:#0b4fb8 !important; }
 /* button placement: short pills instead of stretched bars */
-.st-key-top_cta { display:flex; justify-content:flex-end; }
-.st-key-hero_cta, .st-key-final_cta { display:flex; justify-content:center; }
+.st-key-final_cta { display:flex; justify-content:center; }
 @media(max-width:700px) { .kw-mock { margin-top:1rem; }.kw-mock-row { flex-wrap:wrap; }.kw-mock-row div { min-width:28%; } }
 </style>
 """
@@ -209,14 +208,12 @@ def _open_auth(label, key, mode, primary=True, full=False):
 def render():
     st.markdown(CSS + AUTH_CSS, unsafe_allow_html=True)
 
-    logo_col, cta_col = st.columns([5, 1], vertical_alignment="center")
-    with logo_col:
-        st.image(LOGO.read_text(encoding="utf-8"), width=230)
-    with cta_col:
+    # the buttons are pinned onto the hero card by the CSS in utils/hero.py
+    with st.container(key="hero_wrap"):
+        hero_stage("PHP 4,488", "340", "13.20", "Next month, if nothing changes",
+                   logo_svg=LOGO.read_text(encoding="utf-8"))
         _open_auth("Get started", "top_cta", "signup")
-
-    hero_stage("PHP 4,488", "340", "13.20", "Next month, if nothing changes")
-    _open_auth("Save my results", "hero_cta", "signup")
+        _open_auth("Save my results", "hero_cta", "signup")
     st.caption("Play with the estimator first. Make an account only when you want to keep your numbers.")
 
     render_estimator(_open_auth)
