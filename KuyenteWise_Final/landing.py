@@ -220,7 +220,6 @@ def render():
                    logo_svg=LOGO.read_text(encoding="utf-8"))
         _open_auth("Get started", "top_cta", "signup")
         _open_auth("Generate the bill", "hero_cta", "signup")
-    st.caption("Play with the estimator first. Make an account only when you want to keep your numbers.")
 
     render_estimator(_open_auth)
 
