@@ -41,6 +41,9 @@ CSS = """
 [data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"], [data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-secondaryFormSubmit"] { border-radius:999px !important; padding:.55rem 1.5rem !important; font-weight:700 !important; box-shadow:inset 0 2px 3px #ffffffa0, 0 8px 20px #1a6cc030 !important; }
 [data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"] { background:linear-gradient(180deg,#4da3ef,#1a6cc0 52%,#0a4688) !important; border:1px solid #ffffffa0 !important; color:white !important; }
 [data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-secondaryFormSubmit"] { background:linear-gradient(180deg,#fff,#e4f0ff) !important; border:1px solid #b9d6ff !important; color:#0b4fb8 !important; }
+/* button placement: short pills instead of stretched bars */
+.st-key-top_cta { display:flex; justify-content:flex-end; }
+.st-key-hero_cta, .st-key-final_cta { display:flex; justify-content:center; }
 @media(max-width:700px) { .kw-mock { margin-top:1rem; }.kw-mock-row { flex-wrap:wrap; }.kw-mock-row div { min-width:28%; } }
 </style>
 """
@@ -206,43 +209,43 @@ def _open_auth(label, key, mode, primary=True, full=False):
 def render():
     st.markdown(CSS + AUTH_CSS, unsafe_allow_html=True)
 
-    logo_col, cta_col = st.columns([5, 1.6], vertical_alignment="center")
+    logo_col, cta_col = st.columns([5, 1], vertical_alignment="center")
     with logo_col:
         st.image(LOGO.read_text(encoding="utf-8"), width=230)
     with cta_col:
-        _open_auth("Get started", "top_cta", "signup", full=True)
+        _open_auth("Get started", "top_cta", "signup")
 
-    hero_stage("PHP 4,488", "340", "13.20", "Sample forecast · example only")
-    _open_auth("Create a free account", "hero_cta", "signup")
-    st.caption("Try the estimator below first. Sign in only when you want to save your household.")
+    hero_stage("PHP 4,488", "340", "13.20", "Next month, if nothing changes")
+    _open_auth("Save my results", "hero_cta", "signup")
+    st.caption("Play with the estimator first. Make an account only when you want to keep your numbers.")
 
     render_estimator(_open_auth)
 
-    st.markdown("### How KuryenteWise helps")
+    st.markdown("### Three ways it helps")
     st.markdown(
         """
         <div class="kw-grid">
-          <div class="kw-card"><div class="ic">🧮</div><h3>Estimate</h3><p>Add appliances and see a monthly usage and cost estimate.</p></div>
-          <div class="kw-card"><div class="ic">🔮</div><h3>Understand</h3><p>Enter past bills to see a forecast and usage changes.</p></div>
-          <div class="kw-card"><div class="ic">💡</div><h3>Save</h3><p>Compare actions ranked by estimated peso savings.</p></div>
+          <div class="kw-card"><div class="ic">🧮</div><h3>Find the culprit</h3><p>Add your appliances and see which one is quietly eating your pesos.</p></div>
+          <div class="kw-card"><div class="ic">🔮</div><h3>Read your bills</h3><p>Enter past bills and see where next month is heading.</p></div>
+          <div class="kw-card"><div class="ic">💡</div><h3>Cut smart</h3><p>Get habit changes ranked by how many pesos each one saves.</p></div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    st.markdown("### What you can explore")
+    st.markdown("### Poke around")
     st.markdown(
         """
         <div class="kw-grid">
-          <div class="kw-mini"><div class="bars"><span style="height:70%"></span><span style="height:62%"></span><span style="height:55%"></span><span class="on" style="height:46%"></span></div><h4>Bill history</h4><p>See bills in order and review the forecast data source.</p></div>
-          <div class="kw-mini"><div class="bars"><span style="height:70%"></span><span style="height:62%"></span><span style="height:55%"></span><span class="on" style="height:38%"></span></div><h4>What-if simulator</h4><p>Change appliance hours and compare a new estimate.</p></div>
-          <div class="kw-mini"><div class="tip">Shorten use · see estimated PHP savings</div><div class="tip">Check alerts against your bills</div><h4>Household insights</h4><p>Understand cost shares, unusual usage, and saving options.</p></div>
+          <div class="kw-mini"><div class="bars"><span style="height:70%"></span><span style="height:62%"></span><span style="height:55%"></span><span class="on" style="height:46%"></span></div><h4>Bill history</h4><p>See your bills in order and check where the forecast data comes from.</p></div>
+          <div class="kw-mini"><div class="bars"><span style="height:70%"></span><span style="height:62%"></span><span style="height:55%"></span><span class="on" style="height:38%"></span></div><h4>What-if simulator</h4><p>Run the aircon one hour less and watch the estimate change.</p></div>
+          <div class="kw-mini"><div class="tip">Shorten use · see estimated PHP savings</div><div class="tip">Check alerts against your bills</div><h4>Household insights</h4><p>Spot cost shares, unusual usage, and the easiest ways to save.</p></div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    st.markdown("### What do I get with an account?")
+    st.markdown("### Free to try. Account to keep.")
     st.dataframe(
         [
             {"Feature": "Try the estimator", "Without account": "Yes", "With account": "Yes"},
@@ -254,7 +257,7 @@ def render():
         width="stretch",
     )
 
-    st.markdown("### How does the AI work?")
+    st.markdown("### Is there AI? Sort of, and it stays local.")
     st.write("Local machine-learning models compare bill patterns and classify supported questions. Saving tips and anomaly checks use clear calculations on the household data you enter. Nothing is sent to a generative AI service.")
     with st.expander("Quick questions"):
         st.markdown("""**Do I need to log in?** No. The estimator works without an account. Sign in only to save appliances and bills.
@@ -269,9 +272,7 @@ def render():
         st.markdown(PRIVACY)
 
     st.markdown("""
-    <div class="kw-banner"><h2>Ready to understand your bill?</h2><p>Create an account when you want to save your household and return later.</p></div>
+    <div class="kw-banner"><h2>Know your bill before it knows you.</h2><p>Save your household once, and come back whenever the kuryente feels high.</p></div>
     """, unsafe_allow_html=True)
-    _, middle, _ = st.columns([1, 1, 1])
-    with middle:
-        _open_auth("Create account", "final_cta", "signup", full=True)
+    _open_auth("Start saving", "final_cta", "signup")
     st.markdown('<div class="kw-footer">KuryenteWise · BSIT-3B · Applications Development and Emerging Technologies</div>', unsafe_allow_html=True)
