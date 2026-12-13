@@ -42,7 +42,10 @@ CSS = """
 [data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"] { background:linear-gradient(180deg,#4da3ef,#1a6cc0 52%,#0a4688) !important; border:1px solid #ffffffa0 !important; color:white !important; }
 [data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-secondaryFormSubmit"] { background:linear-gradient(180deg,#fff,#e4f0ff) !important; border:1px solid #b9d6ff !important; color:#0b4fb8 !important; }
 /* button placement: short pills instead of stretched bars */
-.st-key-final_cta { display:flex; justify-content:center; }
+.st-key-final_cta { display:flex; justify-content:center; align-items:center; }
+.st-key-final_cta [data-testid="stButton"] { display:flex; justify-content:center; }
+.stApp .kw-card p, .stApp .kw-mini p { color:#3d4a66; font-weight:400; }
+.kw-footer { padding-bottom:0; }
 @media(max-width:700px) { .kw-mock { margin-top:1rem; }.kw-mock-row { flex-wrap:wrap; }.kw-mock-row div { min-width:28%; } }
 </style>
 """
@@ -208,11 +211,15 @@ def _open_auth(label, key, mode, primary=True, full=False):
 def render():
     st.markdown(CSS + AUTH_CSS, unsafe_allow_html=True)
 
-    # the buttons are pinned onto the hero card by the CSS in utils/hero.py
+    # same header as the signed-in pages, with Log in where Account will be
+    top = st.container(key="kw_top", horizontal=True, horizontal_alignment="distribute", vertical_alignment="center")
+    top.image(LOGO.read_text(encoding="utf-8"), width=190)
+    with top:
+        _open_auth("Log in", "top_cta", "login")
+
+    # the hero button is pinned onto the card by the CSS in utils/hero.py
     with st.container(key="hero_wrap"):
-        hero_stage("PHP 4,488", "340", "13.20", "Next month, if nothing changes",
-                   logo_svg=LOGO.read_text(encoding="utf-8"))
-        _open_auth("Get started", "top_cta", "signup")
+        hero_stage("PHP 4,488", "340", "13.20", "Next month, if nothing changes")
         _open_auth("Generate the bill", "hero_cta", "signup")
     st.caption("Play with the estimator first. Make an account only when you want to keep your numbers.")
 
@@ -271,5 +278,6 @@ def render():
     st.markdown("""
     <div class="kw-banner"><h2>Know your bill before it knows you.</h2><p>Save your household once, and come back whenever the kuryente feels high.</p></div>
     """, unsafe_allow_html=True)
-    _open_auth("Start saving", "final_cta", "signup")
+    with st.container(horizontal=True, horizontal_alignment="center"):
+        _open_auth("Start saving", "final_cta", "signup")
     st.markdown('<div class="kw-footer">KuryenteWise · BSIT-3B · Applications Development and Emerging Technologies</div>', unsafe_allow_html=True)

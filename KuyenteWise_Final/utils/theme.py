@@ -4,11 +4,11 @@ import base64
 from datetime import date
 from html import escape
 from inspect import signature
+from pathlib import Path
 
 import streamlit as st
 
 from utils.estimator_ui import _image_uri
-from utils.hero import hero_stage
 
 # Plotly charts gained the width argument after buttons and dataframes.
 STRETCH = {"width": "stretch"} if "width" in signature(st.plotly_chart).parameters else {"use_container_width": True}
@@ -92,9 +92,10 @@ html, body, [class*="css"], .stApp { font-family: 'Sora', 'Segoe UI', sans-serif
 .kw-card.blue small { color: #DCEBFF; } .kw-card.blue .ic { background: rgba(255,255,255,.25); box-shadow: none; }
 
 /* appliance "device" tiles */
-.kw-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin: 8px 0 18px; }
+.kw-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; margin: 8px 0 18px; }
 .kw-tile { background: #fff; border-radius: 22px; padding: 16px 18px; box-shadow: 0 10px 28px rgba(20,60,140,.10); }
-.kw-tile .top { display: flex; justify-content: space-between; align-items: center; }
+.kw-tile .pic { height: 92px; display: grid; place-items: center; margin-bottom: 10px; border-radius: 14px; background: #eef5ff; font-size: 2rem; }
+.kw-tile .pic img { max-height: 80px; max-width: 80%; object-fit: contain; }
 .kw-tile .nm { font-weight: 700; font-size: .98rem; color: #05070D; }
 .kw-tile .on { font-size: .66rem; letter-spacing: .1em; font-weight: 700; color: #fff; background: #1a6cc0; padding: 3px 10px; border-radius: 999px; }
 .kw-tile .kw { font-size: 1.7rem; font-weight: 800; color: #1a6cc0; letter-spacing: -1px; margin-top: 10px; }
@@ -164,6 +165,40 @@ h2, h3 { font-weight: 700; color: #05070D; letter-spacing: -.5px; }
 .stDownloadButton > button:not([kind="primary"]), .stDownloadButton > button:not([kind="primary"]) *,
 .stFormSubmitButton > button:not([kind="primary"]), .stFormSubmitButton > button:not([kind="primary"]) * { color: #05070D !important; }
 .stButton > button[kind="primary"] *, .stDownloadButton > button[kind="primary"] *, .stFormSubmitButton > button[kind="primary"] * { color: #FFFFFF !important; }
+
+/* ---------- spacing and layout ---------- */
+.stApp .block-container, .stApp .stMainBlockContainer, .stApp [data-testid="stMainBlockContainer"] {
+  margin: 4.4rem auto 1rem !important; max-width: min(1180px, calc(100% - 32px)) !important;
+  width: calc(100% - 32px) !important; padding: 1.4rem 2rem 2.5rem !important; }
+/* the hidden sign-in helper must not leave an empty gap */
+.stApp [data-testid="stElementContainer"]:has(iframe[title*="kw_token_store"]) { position: absolute; height: 0; opacity: 0; }
+[data-testid="stHeaderActionElements"] { display: none; }
+.stApp h3 { padding-top: 1.4rem; font-size: 1.35rem; }
+.stApp [data-testid="stForm"] { padding: 1.2rem 1.3rem; }
+.stApp .kw-page h1 { margin: 0; padding: 0; font-weight: 700; font-size: clamp(1.7rem, 4vw, 2.3rem); }
+.stApp .kw-page p { margin: 4px 0 0; color: #3d4a66; font-weight: 400; }
+.stApp .kw-page .kw-line { display: none; }
+.stApp [data-testid="stBaseButton-primaryFormSubmit"] { background: linear-gradient(135deg, #1a6cc0, #3d96e8); border: none; }
+.stApp [data-testid="stBaseButton-primaryFormSubmit"], .stApp [data-testid="stBaseButton-primaryFormSubmit"] * { color: #fff !important; }
+.st-key-kw_top { padding-bottom: .4rem; border-bottom: 1px solid #dce8fa; }
+
+/* ---------- home summary card ---------- */
+.kw-summary { position: relative; overflow: hidden; display: flex; min-height: 220px; border-radius: 26px; color: #fff;
+  background: linear-gradient(120deg, #0B3C8F 0%, #1a6cc0 60%, #4FB3FF 100%); box-shadow: 0 20px 40px #1a6cc040; }
+.kw-summary .txt { padding: 1.6rem 1.8rem; flex: 1; min-width: 0; position: relative; z-index: 1; }
+.kw-summary .lbl { font-size: .95rem; opacity: .9; }
+.kw-summary .amt { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 800; line-height: 1.15; letter-spacing: -1px; }
+.kw-summary .facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1rem; }
+.kw-summary .facts div { background: #ffffff24; border-radius: 14px; padding: .55rem .9rem; font-size: .8rem; }
+.kw-summary .facts b { display: block; font-size: 1.05rem; }
+.kw-summary .pic { width: 260px; position: relative; flex: none; }
+.kw-summary .pic::before { content: ""; position: absolute; inset: 24px 24px 0; border-radius: 999px 999px 0 0; background: #cfe4fd; }
+.kw-summary .pic img { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 96%; max-width: none; }
+@media (max-width: 700px) {
+  .stApp .block-container, .stApp .stMainBlockContainer, .stApp [data-testid="stMainBlockContainer"] {
+    width: calc(100% - 16px) !important; max-width: calc(100% - 16px) !important; padding: 1rem .9rem 2rem !important; }
+  .kw-summary .pic { display: none; } .kw-summary .txt { padding: 1.2rem; }
+}
 </style>
 """
 
@@ -172,20 +207,17 @@ def inject_css():
     st.markdown(_CSS, unsafe_allow_html=True)
 
 
-def landing_hero(kwh=None, bill=None, rate=None, n_apps=0):
-    """Hero with the account's real numbers, or the demo sample before any appliances exist."""
-    live = kwh is not None and bill is not None
-    hero_stage(f"PHP {bill:,.2f}" if live else "PHP 3,750.91", f"{kwh:,.1f}" if live else "284.2",
-               f"{rate:,.2f}" if live else "13.20", f"Your estimate · {n_apps} appliances" if live else "Sample estimate")
-
-
-def feature_cards():
+def summary_card(kwh, rate, n_apps, biggest):
+    """The signed-in home page's answer first: this month's estimated bill."""
+    photo = Path(__file__).resolve().parents[1] / "assets" / "hero.webp"
+    pic = ""
+    if photo.exists():
+        pic = f'<div class="pic"><img src="data:image/webp;base64,{base64.b64encode(photo.read_bytes()).decode()}" alt=""></div>'
     st.markdown(
-        '<div class="kw-cards">'
-        '<div class="kw-card"><div class="ic">🧮</div><small>STEP 01</small><h3>Estimate</h3><p>Add your appliances and get an instant monthly bill.</p></div>'
-        '<div class="kw-card blue"><div class="ic">🔮</div><small>STEP 02</small><h3>Predict</h3><p>ML forecast of next month from your bill history.</p></div>'
-        '<div class="kw-card dark"><div class="ic">💡</div><small>STEP 03</small><h3>Save</h3><p>AI tips and a what-if simulator, in peso savings.</p></div>'
-        '</div>', unsafe_allow_html=True)
+        '<div class="kw-summary"><div class="txt"><div class="lbl">Your estimated monthly bill</div>'
+        f'<div class="amt">PHP {kwh * rate:,.2f}</div><div class="facts">'
+        f'<div>Usage<b>{kwh:,.1f} kWh</b></div><div>Appliances<b>{n_apps}</b></div>'
+        f'<div>Biggest consumer<b>{escape(biggest)}</b></div></div></div>{pic}</div>', unsafe_allow_html=True)
 
 
 def appliance_tiles(table):
@@ -197,16 +229,17 @@ def appliance_tiles(table):
     for i, r in table.iterrows():
         cls = "kw-tile top1" if i == top_i else "kw-tile"
         uri = _image_uri(str(r["Appliance"]))
-        pic = (f'<img src="{uri}" alt="" style="position:absolute;right:14px;top:46px;height:56px;max-width:84px;object-fit:contain">' if uri else "")
-        out.append(f'<div class="{cls}" style="position:relative"><div class="top"><span class="nm">{escape(str(r["Appliance"]))}</span><span class="on">ON</span></div>'
-                   f'{pic}<div class="kw">{float(r["kWh/month"]):,.1f} <small>kWh/mo</small></div>'
-                   f'<div class="ft">{r["Watts"]} W x {r["Qty"]} &middot; {float(r["Hours/day"]):g} h/day &middot; PHP {float(r["Cost (PHP)"]):,.0f}</div></div>')
+        pic = f'<img src="{uri}" alt="">' if uri else "<span>⚡</span>"
+        out.append(f'<div class="{cls}"><div class="pic">{pic}</div><div class="nm">{escape(str(r["Appliance"]))}</div>'
+                   f'<div class="kw">{float(r["kWh/month"]):,.1f} <small>kWh/mo</small></div>'
+                   f'<div class="ft">PHP {float(r["Cost (PHP)"]):,.0f} a month</div>'
+                   f'<div class="ft">{r["Watts"]} W x {r["Qty"]}, {float(r["Hours/day"]):g} h/day</div></div>')
     out.append("</div>")
     st.markdown("".join(out), unsafe_allow_html=True)
 
 
 def hero(title: str, subtitle: str = "", bolt: bool = True):
-    st.markdown(f'<div class="kw-page"><span class="kw-eyebrow">KURYENTEWISE</span><h1>{title}</h1>'
+    st.markdown(f'<div class="kw-page"><h1>{title}</h1>'
                 f'<p>{subtitle}</p><div class="kw-line"></div></div>', unsafe_allow_html=True)
 
 

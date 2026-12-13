@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import streamlit as st
 
 from landing import render as render_landing
@@ -37,7 +39,10 @@ if not user:
     render_landing()
     st.stop()
 
-with st.popover("Account", icon=":material/person:"):
+logo = (Path(__file__).parent / "assets" / "logo.svg").read_text(encoding="utf-8")
+top = st.container(key="kw_top", horizontal=True, horizontal_alignment="distribute", vertical_alignment="center")
+top.image(logo, width=190)
+with top.popover("Account", icon=":material/person:"):
     st.text(user.email)
     st.button("Log out", on_click=sign_out)
     with st.expander("Privacy and account"):
