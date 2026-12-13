@@ -95,7 +95,7 @@ python -m pip install -r requirements.txt
 Copy-Item .streamlit/secrets.toml.example .streamlit/secrets.toml
 git init
 git add .
-git commit -m "KuryenteWise 0.2.0"
+git commit -m "KuryenteWise 0.3.0"
 streamlit run app.py
 ```
 
