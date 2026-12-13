@@ -12,7 +12,6 @@ Track: Web Development + AI
 - Demo account: `oponangelie9@gmail.com`
 - Demo password: `Angelie.789`
 
-Replace these placeholders after deployment. The repository alone cannot supply a working hosted URL or account; deploy the app and configure Supabase before sharing it.
 
 ## Try it without signing in
 
@@ -80,7 +79,7 @@ flowchart TD
 | Supabase PostgreSQL | User-scoped storage protected by row-level security |
 | pytest | Unit tests |
 
-Exact dependency versions are pinned in `requirements.txt`. Release label: `0.2.0` (`VERSION`). Keep team changes in Git commits and summarize releases in `CHANGELOG.md`.
+Exact dependency versions are pinned in `requirements.txt`. Release label: `0.3.0` (`VERSION`). Keep team changes in Git commits and summarize releases in `CHANGELOG.md`.
 
 ## Setup
 
@@ -104,7 +103,7 @@ Edit the copied secrets before signing up. The public estimator is usable withou
 
 ## Tests
 
-Run `pytest -q` from the project root (35 tests). `tests/test_ai_and_forecast.py` covers 30-day normalization, consecutive-month feature building, ranking/savings math, multilingual intent routing and off-topic replies. `tests/test_v030_fixes.py` covers the 0.3.0 fixes: the synthetic appliance estimate and optional `appliance_est` column, per-household trends, a falling history staying within the forecast margin, the synthetic-data flag, cached classifier training, the confidence threshold, unknown-appliance and empty-list replies, latest-bill questions, ac/fridge aliases, zero-MAD anomalies and month-name messages, aircon tips for "AC", and Streamlit AppTest checks of the custom-wattage error, the 25–35 billing-days input, the synthetic-data warning and the HTML report's range and source.
+Run `pytest -q` from the project root (34 tests). `tests/test_ai_and_forecast.py` covers 30-day normalization, consecutive-month feature building, ranking/savings math, multilingual intent routing and off-topic replies. `ttest_fixes_1_to_9.py` covers the 0.3.0 fixes: the synthetic appliance estimate and optional `appliance_est` column, per-household trends, a falling history staying within the forecast margin, the synthetic-data flag, cached classifier training, the confidence threshold, unknown-appliance and empty-list replies, latest-bill questions, ac/fridge aliases, zero-MAD anomalies and month-name messages, aircon tips for "AC", and Streamlit AppTest checks of the custom-wattage error, the 25–35 billing-days input, the synthetic-data warning and the HTML report's range and source.
 
 ## Deploy to Streamlit Community Cloud
 
