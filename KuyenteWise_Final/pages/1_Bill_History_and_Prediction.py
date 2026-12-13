@@ -8,9 +8,13 @@ hero("Bill History & Prediction","Log bills with their billing days and review t
 with st.form("add_hist",clear_on_submit=True):
  c=st.columns(5); year=c[0].number_input("Year",min_value=2000,max_value=2100,value=2026); month=c[1].selectbox("Month",range(1,13),format_func=lambda i:MONTHS[i-1]); days=c[2].number_input("Billing days",25,35,30); kwh=c[3].number_input("kWh used",min_value=.1,max_value=100000.0,value=200.0); bill=c[4].number_input("Bill PHP",min_value=0.0,max_value=10000000.0,value=2600.0)
  if st.form_submit_button("Add or update bill",**STRETCH):
+  replaced=any((int(x.get("year",year)),int(x["month"]))==(int(year),int(month)) for x in st.session_state["history"])
+  st.session_state["bill_notice"]=f"{MONTHS[int(month)-1]} {int(year)} bill {'updated' if replaced else 'added'}: {float(kwh):,.1f} kWh, PHP {float(bill):,.2f}. See the table below."
   hist=st.session_state["history"]; hist=[x for x in hist if (int(x.get("year",year)),int(x["month"]))!=(int(year),int(month))]
   hist.append({"year":int(year),"month":int(month),"days":int(days),"kwh":float(kwh),"bill":float(bill)})
   st.session_state["history"]=sorted(hist,key=lambda x:(x["year"],x["month"])); st.rerun()
+notice=st.session_state.pop("bill_notice",None)
+if notice: st.success(notice,icon=":material/check_circle:")
 hist=sorted(st.session_state["history"],key=lambda x:(int(x.get("year",2026)),int(x["month"])))
 if not hist: st.info("Add bills to see forecasts."); st.stop()
 st.dataframe([{"Year":x.get("year",2026),"Month":MONTHS[x["month"]-1],"Days":x.get("days",30),"kWh":x["kwh"],"Bill (PHP)":x["bill"]} for x in hist],hide_index=True,**STRETCH)
