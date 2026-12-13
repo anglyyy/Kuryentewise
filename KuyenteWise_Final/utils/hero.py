@@ -78,9 +78,7 @@ def hero_stage(bill, kwh, rate, label, title="No More Bill Shock", logo_svg=""):
     st.markdown(
         '<div class="kw-arch">'
         f'<div class="nav"><div>{logo}</div>'
-        '<div class="links"><a href="#three-ways-it-helps">How it helps</a>'
-        '<a href="#poke-around">Poke around</a>'
-        '<a href="#free-to-try-account-to-keep">Account</a></div><div></div></div>'
+        '<div></div><div></div></div>'
         '<div class="kick">YOUR HOME, YOUR KURYENTE</div>'
         f'<div class="title">{title}</div>'
         '<div class="body">'
