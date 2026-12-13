@@ -1,9 +1,10 @@
 import streamlit as st
 
+from utils.appliance_picker import appliance_picker, heading_with_remove
 from utils.appliances import COMMON_APPLIANCES
 from utils.estimator import build_table, total_kwh
 from utils.state import load_demo
-from utils.theme import STRETCH, appliance_tiles, summary_card
+from utils.theme import STRETCH, summary_card
 
 # Filled at the end of the page, so it always shows the latest rate and appliances.
 summary = st.empty()
@@ -32,17 +33,11 @@ with st.form("add_appliance", clear_on_submit=True):
             st.rerun()
 
 apps = st.session_state["appliances"]
-st.subheader("Your appliances")
+heading_with_remove()
 if not apps:
     st.info("No appliances yet. Add one above, or load the demo data below.")
 else:
     tiles = st.container()
-    labels = [f"{index + 1}. {appliance['name']}" for index, appliance in enumerate(apps)]
-    remove = st.selectbox("Remove an appliance", ["—"] + labels)
-    if remove != "—":
-        index = int(remove.split(".", 1)[0]) - 1
-        del st.session_state["appliances"][index]
-        st.rerun()
 
 st.subheader("Rate and data")
 controls = st.columns([2, 1, 1], vertical_alignment="bottom")
@@ -117,7 +112,7 @@ if not apps:
 
 table = build_table(apps, st.session_state["rate"])
 with tiles:
-    appliance_tiles(table)
+    appliance_picker(table)
 with st.expander("See full table"):
     st.dataframe(table, hide_index=True, **STRETCH)
 with summary:
