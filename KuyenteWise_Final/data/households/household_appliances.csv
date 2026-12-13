@@ -1,0 +1,179 @@
+household_id,appliance,watts,qty,hours_per_day,duty_cycle,kwh_month_est
+Main household,Aircon #1 (non-inverter),900.0,1.0,8.0,1.0,216.0
+Main household,Aircon #2 (non-inverter),900.0,1.0,5.0,1.0,135.0
+Main household,Ceiling fan #1,75.0,1.0,18.0,1.0,40.5
+Main household,Ceiling fan #2,75.0,1.0,19.0,1.0,42.75
+Main household,Ceiling fan #3,75.0,1.0,17.0,1.0,38.25
+Main household,Ceiling fan #4,75.0,1.0,2.0,1.0,4.5
+Main household,Ceiling fan #5,75.0,1.0,1.0,1.0,2.25
+Main household,Ceiling fan #6,75.0,1.0,0.0,1.0,0.0
+Main household,LED TV (64 in),120.0,1.0,5.0,1.0,18.0
+Main household,LED light,9.0,8.0,3.5,1.0,7.56
+Main household,Cellphone charger,10.0,8.0,4.0,1.0,9.6
+Main household,Laptop charger,65.0,2.0,4.0,1.0,15.6
+Main household,Actual avg kWh (Sep-Nov),309.666666666667,,,,
+Main household,Rate (PHP/kWh) from bills,15.3894833153929,,,,
+Main household,Estimate - actual (kWh),220.343333333333,,,,
+Main household,Estimate - actual (%),0.711550053821313,,,,
+Main household,Aircon kWh at 100% duty,351.0,,,,
+Main household,All other appliances (kWh),179.01,,,,
+Main household,Aircon kWh needed to match bill,130.656666666667,,,,
+Main household,Fitted aircon duty cycle,0.372241215574549,,,,
+Household 1,Refrigerator,150.0,1.0,24.0,0.42,45.36
+Household 1,"Aircon (window type, 1 HP)",900.0,1.0,8.0,1.0,216.0
+Household 1,Electric fan,60.0,2.0,8.0,1.0,28.8
+Household 1,Rice cooker,650.0,1.0,1.0,1.0,19.5
+Household 1,Induction cooker,1800.0,1.0,1.0,1.0,54.0
+Household 1,Electric kettle,1500.0,1.0,0.5,1.0,22.5
+Household 1,Laptop,60.0,1.0,6.0,1.0,10.8
+Household 1,Desktop PC (with monitor),200.0,1.0,6.0,1.0,36.0
+Household 1,Cellphone charger,15.0,2.0,3.0,1.0,2.7
+Household 1,LED bulb,10.0,3.0,6.0,1.0,5.4
+Household 2,Refrigerator,150.0,1.0,24.0,0.42,45.36
+Household 2,"Aircon (window type, 1 HP)",900.0,1.0,8.0,1.0,216.0
+Household 2,Electric fan,60.0,4.0,8.0,1.0,57.6
+Household 2,Rice cooker,650.0,1.0,1.0,1.0,19.5
+Household 2,Induction cooker,1800.0,1.0,1.0,1.0,54.0
+Household 2,Electric kettle,1500.0,1.0,0.5,1.0,22.5
+Household 2,Washing machine,450.0,1.0,1.0,1.0,13.5
+Household 2,Laptop,60.0,3.0,6.0,1.0,32.4
+Household 2,Desktop PC (with monitor),200.0,6.0,6.0,1.0,216.0
+Household 2,TV (LED),100.0,1.0,5.0,1.0,15.0
+Household 2,Cellphone charger,15.0,6.0,3.0,1.0,8.1
+Household 2,LED bulb,10.0,6.0,6.0,1.0,10.8
+Household 3,Refrigerator,150.0,1.0,24.0,0.42,45.36
+Household 3,Electric fan,60.0,2.0,8.0,1.0,28.8
+Household 3,Rice cooker,650.0,1.0,1.0,1.0,19.5
+Household 3,Electric kettle,1500.0,1.0,0.5,1.0,22.5
+Household 3,Washing machine,450.0,1.0,1.0,1.0,13.5
+Household 3,Laptop,60.0,1.0,6.0,1.0,10.8
+Household 3,Cellphone charger,15.0,1.0,3.0,1.0,1.35
+Household 3,LED bulb,10.0,3.0,6.0,1.0,5.4
+Household 4,Refrigerator,150.0,1.0,24.0,0.42,45.36
+Household 4,Electric fan,60.0,8.0,8.0,1.0,115.2
+Household 4,Rice cooker,650.0,1.0,1.0,1.0,19.5
+Household 4,Electric kettle,1500.0,1.0,0.5,1.0,22.5
+Household 4,Induction cooker,1800.0,1.0,1.0,1.0,54.0
+Household 4,Washing machine,450.0,1.0,1.0,1.0,13.5
+Household 4,Laptop,60.0,5.0,6.0,1.0,54.0
+Household 4,Desktop PC (with monitor),200.0,3.0,6.0,1.0,108.0
+Household 4,Cellphone charger,15.0,10.0,3.0,1.0,13.5
+Household 4,LED bulb,10.0,15.0,6.0,1.0,27.0
+Household 4,TV (LED),100.0,2.0,5.0,1.0,30.0
+Household 4,Fish tank (pump and light),50.0,1.0,24.0,1.0,36.0
+Household 5,Refrigerator,150.0,1.0,24.0,0.42,45.36
+Household 5,Electric fan,60.0,5.0,8.0,1.0,72.0
+Household 5,Rice cooker,650.0,1.0,1.0,1.0,19.5
+Household 5,"Aircon (window, 1 HP)",900.0,1.0,8.0,1.0,216.0
+Household 5,"Aircon (inverter, 1 HP)",600.0,1.0,8.0,1.0,144.0
+Household 5,Electric kettle,1500.0,1.0,0.5,1.0,22.5
+Household 5,Washing machine,450.0,1.0,1.0,1.0,13.5
+Household 5,Laptop,60.0,3.0,6.0,1.0,32.4
+Household 5,Desktop PC (with monitor),200.0,4.0,6.0,1.0,144.0
+Household 5,TV (LED),100.0,1.0,5.0,1.0,15.0
+Household 5,Cellphone charger,15.0,7.0,3.0,1.0,9.45
+Household 5,LED bulb,10.0,8.0,6.0,1.0,14.4
+Household 6,Refrigerator (non-inverter),150.0,1.0,24.0,0.42,45.36
+Household 6,Ceiling fan #1,75.0,1.0,5.0,1.0,11.25
+Household 6,Ceiling fan #2,75.0,1.0,8.0,1.0,18.0
+Household 6,Ceiling fan #3,75.0,1.0,16.0,1.0,36.0
+Household 6,LED light #1,9.0,1.0,3.0,1.0,0.81
+Household 6,LED light #2,9.0,1.0,1.0,1.0,0.27
+Household 6,LED light #3,9.0,1.0,2.0,1.0,0.54
+Household 6,"TV (LED, 32 in)",60.0,1.0,4.0,1.0,7.2
+Household 6,Cellphone charger,10.0,3.0,4.0,1.0,3.6
+Household 6,Rice cooker,600.0,1.0,1.0,1.0,18.0
+Household 6,Speaker,20.0,1.0,1.0,1.0,0.6
+Household 7,Ceiling fan,75.0,1.0,12.0,1.0,27.0
+Household 7,LED light,9.0,1.0,1.0,1.0,0.27
+Household 7,Rice cooker,600.0,1.0,0.666666666666667,1.0,12.0
+Household 7,Cellphone charger,10.0,2.0,2.0,1.0,1.2
+Household 8,Ceiling fan,75.0,1.0,14.0,1.0,31.5
+Household 8,LED light,9.0,1.0,1.5,1.0,0.4
+Household 8,Rice cooker,600.0,1.0,0.666666666666667,1.0,12.0
+Household 8,Cellphone charger,10.0,3.0,2.0,1.0,1.8
+Household 8,Mini refrigerator,80.0,1.0,24.0,0.42,24.19
+Household 8,Electric heater,1500.0,1.0,0.5,1.0,22.5
+Household 9,Ceiling fan,75.0,1.0,14.0,1.0,31.5
+Household 9,LED light,9.0,1.0,2.0,1.0,0.54
+Household 9,Cellphone charger,10.0,1.0,2.0,1.0,0.6
+Household 9,Electric heater,1500.0,1.0,0.5,1.0,22.5
+Household 10,Ceiling fan,75.0,1.0,16.0,1.0,36.0
+Household 10,LED light,9.0,1.0,2.0,1.0,0.54
+Household 10,Cellphone charger,10.0,1.0,2.0,1.0,0.6
+Household 10,Laptop charger,65.0,1.0,2.0,1.0,3.9
+Household 10,Mini refrigerator (inverter),60.0,1.0,24.0,0.42,18.14
+Household 11,Ceiling fan,75.0,1.0,12.0,1.0,27.0
+Household 11,LED light,9.0,1.0,1.5,1.0,0.4
+Household 11,Rice cooker,600.0,1.0,0.666666666666667,1.0,12.0
+Household 11,Cellphone charger,10.0,2.0,2.0,1.0,1.2
+Household 11,iPad charger,20.0,1.0,1.0,1.0,0.6
+Household 11,Laptop charger,65.0,1.0,2.0,1.0,3.9
+Household 12,Electric fan,60.0,2.0,10.0,1.0,36.0
+Household 12,LED light,10.0,3.0,5.0,1.0,4.5
+Household 12,Television,100.0,1.0,4.0,1.0,12.0
+Household 12,Cellphone charger,10.0,2.0,2.0,1.0,1.2
+Household 12,Rice cooker,650.0,1.0,1.0,1.0,19.5
+Household 12,Refrigerator,150.0,1.0,24.0,0.42,45.36
+Household 13,Electric fan,60.0,1.0,12.0,1.0,21.6
+Household 13,LED light,10.0,4.0,5.0,1.0,6.0
+Household 13,Television,100.0,1.0,5.0,1.0,15.0
+Household 13,Cellphone charger,10.0,3.0,2.0,1.0,1.8
+Household 13,Rice cooker,650.0,1.0,1.0,1.0,19.5
+Household 13,Electric kettle,1500.0,1.0,0.25,1.0,11.25
+Household 14,Electric fan,60.0,2.0,12.0,1.0,43.2
+Household 14,LED light,10.0,5.0,6.0,1.0,9.0
+Household 14,Television,100.0,1.0,5.0,1.0,15.0
+Household 14,Cellphone charger,10.0,2.0,2.0,1.0,1.2
+Household 14,Refrigerator,150.0,1.0,24.0,0.42,45.36
+Household 14,Rice cooker,650.0,1.0,1.5,1.0,29.25
+Household 14,Washing machine,450.0,1.0,0.285714285714286,1.0,3.86
+Household 15,Electric fan,60.0,1.0,14.0,1.0,25.2
+Household 15,LED light,10.0,3.0,4.0,1.0,3.6
+Household 15,Television,100.0,1.0,3.0,1.0,9.0
+Household 15,Cellphone charger,10.0,2.0,2.0,1.0,1.2
+Household 15,Rice cooker,650.0,1.0,1.0,1.0,19.5
+Household 15,Electric heater,1500.0,1.0,0.5,1.0,22.5
+Household 16,Electric fan,60.0,2.0,12.0,1.0,43.2
+Household 16,LED light,10.0,5.0,5.0,1.0,7.5
+Household 16,Television,100.0,1.0,6.0,1.0,18.0
+Household 16,Cellphone charger,10.0,3.0,2.0,1.0,1.8
+Household 16,Refrigerator,150.0,1.0,24.0,0.42,45.36
+Household 16,Rice cooker,650.0,1.0,1.5,1.0,29.25
+Household 16,Washing machine,450.0,1.0,0.428571428571429,1.0,5.79
+Household 17,Electric fan,60.0,1.0,15.0,1.0,27.0
+Household 17,LED light,10.0,4.0,5.0,1.0,6.0
+Household 17,Television,100.0,1.0,4.0,1.0,12.0
+Household 17,Cellphone charger,10.0,2.0,2.0,1.0,1.2
+Household 17,Laptop,60.0,1.0,5.0,1.0,9.0
+Household 17,Rice cooker,650.0,1.0,1.0,1.0,19.5
+Household 17,Electric kettle,1500.0,1.0,0.333333333333333,1.0,15.0
+Household 18,Electric fan,60.0,3.0,10.0,1.0,54.0
+Household 18,LED light,10.0,5.0,6.0,1.0,9.0
+Household 18,Television,100.0,1.0,5.0,1.0,15.0
+Household 18,Cellphone charger,10.0,4.0,2.0,1.0,2.4
+Household 18,Refrigerator,150.0,1.0,24.0,0.42,45.36
+Household 18,Rice cooker,650.0,1.0,1.5,1.0,29.25
+Household 18,Washing machine,450.0,1.0,0.428571428571429,1.0,5.79
+Household 19,Electric fan,60.0,1.0,12.0,1.0,21.6
+Household 19,LED light,10.0,3.0,5.0,1.0,4.5
+Household 19,Television,100.0,1.0,4.0,1.0,12.0
+Household 19,Cellphone charger,10.0,2.0,2.0,1.0,1.2
+Household 19,Rice cooker,650.0,1.0,1.0,1.0,19.5
+Household 19,Electric heater,1500.0,1.0,0.5,1.0,22.5
+Household 20,Electric fan,60.0,3.0,12.0,1.0,64.8
+Household 20,LED light,10.0,6.0,6.0,1.0,10.8
+Household 20,Television,100.0,1.0,6.0,1.0,18.0
+Household 20,Cellphone charger,10.0,4.0,2.0,1.0,2.4
+Household 20,Refrigerator,150.0,1.0,24.0,0.42,45.36
+Household 20,Rice cooker,650.0,1.0,2.0,1.0,39.0
+Household 20,Washing machine,450.0,1.0,0.428571428571429,1.0,5.79
+Household 20,Electric kettle,1500.0,1.0,0.5,1.0,22.5
+Household 21,Electric fan,60.0,2.0,14.0,1.0,50.4
+Household 21,LED light,10.0,5.0,6.0,1.0,9.0
+Household 21,Television,100.0,1.0,5.0,1.0,15.0
+Household 21,Cellphone charger,10.0,3.0,2.0,1.0,1.8
+Household 21,Refrigerator,150.0,1.0,24.0,0.42,45.36
+Household 21,Rice cooker,650.0,1.0,1.5,1.0,29.25
+Household 21,Laptop,60.0,1.0,5.0,1.0,9.0
+Household 21,Washing machine,450.0,1.0,0.285714285714286,1.0,3.86

@@ -1,3 +1,14 @@
+## 0.4.0
+
+- Added DOE energy-label catalog (`data/catalog/`, built from the five PDF lists) and `utils/catalog.py`.
+- AI Advisor: new "upgrade" intent (English/Tagalog/Cebuano) and an "Upgrade options" table citing DOE label numbers.
+- Added surveyed-household dataset (`data/households/`, 22 households) and a peer comparison on the Advisor page.
+- Added `scripts/build_catalog.py` and `scripts/build_households.py` so the data can be rebuilt.
+- Forecast model now trains on the simulated households plus 59 real rows from the 22 surveyed households (`models/predictor.py`). Because those households are now trained on, the Bill History check became leave-one-household-out. Result: model 16.2 kWh vs 16.4 kWh for repeating the last bill, i.e. no measurable gain yet.
+- Home page: load any surveyed household as sample data, or add an aircon, refrigerator or fan from the DOE label list.
+- Finding: per-category correction factors learned from the 22 households did not beat the plain watts x hours estimate
+  in leave-one-out testing, so none were added to the estimator.
+
 # Changelog
 
 ## Unreleased

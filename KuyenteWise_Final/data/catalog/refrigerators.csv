@@ -1,0 +1,874 @@
+category,control_no,company,brand,model,product_name,monthly_kwh,watts,capacity,capacity_unit,efficiency,star_rating,subtype,data_flag,source
+refrigerator,REF-0011-001029,TRADEMASTER RESOURCES CORPORATION,EVEREST,ET2RN267IVB,Two-Door-Inverter- Frost Free,22.2,77.0,251.0,L,415.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000018,Beko Pilipinas Corporation,Beko,RDNT271I50VZWB,Two-door Top Mount Freezer,35.1,105.0,250.0,L,260.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001103,"LG Electronics Philippines, Inc.",LG,RVT-B083PS,Refrigerator - Freezer,27.0,80.0,217.0,L,290.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001104,"LG Electronics Philippines, Inc.",LG,RVT-B083MC,Refrigerator - Freezer,27.0,80.0,217.0,L,290.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-001502,AHAM CORPORATION,AMERICA N HOME,AHR-4DM2520G,Refrigerator,43.8,250.0,515.0,L,507.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001500,"TCL SUN, INC.",TCL,TRF-259INV/N,2D INVERTER NO FROST Rev. 2,27.3,120.0,249.0,L,331.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001501,"TCL SUN, INC.",TCL,TRF-259INV/NB,2D INVERTER NO FROST Rev. 1,27.3,120.0,249.0,L,331.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0209-001493,Branded World Technologies Inc.,Electrolux,EHE5224B-A,Two Door/No frost/Inverter,45.3,192.0,491.0,L,405.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0209-001494,Branded World Technologies Inc.,Electrolux,ETB5400B-A,Two Door/No frost/Inverter,36.3,206.0,503.0,L,496.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0209-001495,Branded World Technologies Inc.,Electrolux,ETB4600B-A,Two Door/No frost/Inverter,31.8,166.0,431.0,L,477.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0209-001496,Branded World Technologies Inc.,Electrolux,EBB3762K-H,Two Door/No frost/Inverter,33.0,125.0,335.0,L,370.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0209-001497,Branded World Technologies Inc.,Electrolux,ETB3740K-A,Two Door/No frost/Inverter,27.3,125.0,341.0,L,435.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0209-001498,Branded World Technologies Inc.,Electrolux,ETB3760K-H,Two Door/No frost/Inverter,35.1,125.0,341.0,L,337.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001340,"LG Electronics Philippines, Inc.",LG,RVT-L149MC,Refrigerator - Freezer,36.0,85.0,394.0,L,385.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001342,"LG Electronics Philippines, Inc.",LG,RVB-A127BM,Refrigerator - Freezer,32.4,90.0,335.0,L,377.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001343,"LG Electronics Philippines, Inc.",LG,RVB-A127PS,Refrigerator - Freezer,32.4,90.0,335.0,L,377.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001344,"LG Electronics Philippines, Inc.",LG,RJB-V127BG,Refrigerator - Freezer,33.0,100.0,340.0,L,373.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001345,"LG Electronics Philippines, Inc.",LG,RVT-A119MC,Refrigerator - Freezer,33.9,85.0,315.0,L,337.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001346,"LG Electronics Philippines, Inc.",LG,RVT-A127MC,Refrigerator - Freezer,37.8,85.0,335.0,L,314.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000006,Beko Pilipinas Corporation,Beko,RDNT202I20VS,Two-door Top Mount Freezer,24.0,120.0,188.0,L,270.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000007,Beko Pilipinas Corporation,Beko,RDNT232I50VS,Two-door Top Mount Freezer,30.6,105.0,210.0,L,257.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000008,Beko Pilipinas Corporation,Beko,RDNT252I50VS,Two-door Top Mount Freezer,32.7,105.0,230.0,L,260.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000009,Beko Pilipinas Corporation,Beko,RDNT252I50VZK,Two-door Top Mount Freezer,32.7,105.0,230.0,L,260.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000010,Beko Pilipinas Corporation,Beko,RDNT371E50VZK,Two-door Top Mount Freezer,30.9,127.0,340.0,L,404.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000011,Beko Pilipinas Corporation,Beko,RDNT272I50VZK,Two-door Top Mount Freezer,27.9,105.0,250.0,L,327.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000012,Beko Pilipinas Corporation,Beko,RDNT200I20VS,Two-door Top Mount Freezer,28.5,120.0,188.0,L,226.0,1.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000013,Beko Pilipinas Corporation,Beko,RDNT251I50VS,Two-door Top Mount Freezer,32.61,105.0,230.0,L,260.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000017,Beko Pilipinas Corporation,Beko,RDNT251I50VZP,Two-door Top Mount Freezer,32.61,105.0,230.0,L,260.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000024,Beko Pilipinas Corporation,Beko,RCNT415E50VZK,Two-door Bottom Mount Freezer,44.4,150.0,396.0,L,327.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000025,Beko Pilipinas Corporation,Beko,RCNT415E50VZW B,Two-door Bottom Mount Freezer,44.4,150.0,396.0,L,327.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000026,Beko Pilipinas Corporation,Beko,RDNT371I50VS,Two-door Top Mount Freezer,30.9,127.0,340.0,L,404.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000027,Beko Pilipinas Corporation,Beko,RDNT371I50VZK,Two-door Top Mount Freezer,30.9,127.0,340.0,L,404.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000028,Beko Pilipinas Corporation,Beko,RDNT401E50VZK,Two-door Top Mount Freezer,30.0,127.0,375.0,L,450.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000029,Beko Pilipinas Corporation,Beko,RDNT401E50VZG B,Two-door Top Mount Freezer,30.0,127.0,375.0,L,450.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000032,Beko Pilipinas Corporation,Beko,RCNT340E50VZP,Two-door Bottom Mount Freezer,32.7,150.0,323.0,L,353.3,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000033,Beko Pilipinas Corporation,Beko,RDNT231I50VS,Two-door Top Mount Freezer,25.2,105.0,210.0,L,309.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000046,Beko Pilipinas Corporation,Beko,GNO4331XPPH,Two-door Side by Side Refrigerator,42.9,150.0,442.0,L,389.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000047,Beko Pilipinas Corporation,Beko,GNO5231XPPH,Two-door Side by side Refrigerator,44.1,150.0,532.0,L,461.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000048,Beko Pilipinas Corporation,Beko,GNO4031GBPH,Multi-door Side by side Refrigerator,40.5,180.0,421.0,L,400.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000049,Beko Pilipinas Corporation,Beko,RDSO308K30PPH,Two-door Top Mount Freezer,20.4,130.0,304.0,L,529.0,5.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000050,Beko Pilipinas Corporation,Beko,RDSO249K30PPH,Two-door Top Mount Freezer,24.6,130.0,248.0,L,348.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000051,Beko Pilipinas Corporation,Beko,GNO472E40XPPH,Two-door Side by Side Refrigerator,43.2,150.0,442.0,L,389.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000052,Beko Pilipinas Corporation,Beko,GNO480E40HFGB PH,Multi-door Side by Side Refrigerator,40.5,180.0,421.0,L,400.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000053,Beko Pilipinas Corporation,Beko,GNO563E50HFKP H,Two-door Side by Side Refrigerator,43.8,150.0,532.0,L,461.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000054,Beko Pilipinas Corporation,Beko,GNO563E55HFXP H,Two-door Side by Side Refrigerator,43.8,150.0,532.0,L,461.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000151,Beko Pilipinas Corporation,Beko,RDNT470E50VZP,Two-door Top Mount Freezer,36.0,147.0,422.0,L,423.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000152,Beko Pilipinas Corporation,Beko,RDNT470E50VZK,Two-door Top Mount Freezer,36.0,147.0,422.0,L,423.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000889,Beko Pilipinas Corporation,Hitachi,R-V540PG7-1 BSL,Big 2 Stylish Two Door Top Mount Refrigerator Freezer,32.4,120.0,450.0,L,484.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000890,Beko Pilipinas Corporation,Hitachi,R-V540PG7-1 BBK,Big 2 Stylish Two Door Top Mount Refrigerator Freezer,32.4,120.0,450.0,L,484.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001452,Concepcion Midea Inc.,Midea,MDRF550FIE28,14.4cu.ft Multidoor Inverter Ref Jazzy Black,40.5,200.0,407.0,L,371.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001461,Concepcion Midea Inc.,Midea,MDRT307MTE28,7.2cu.ft Top Mount Freezer Inverter Jazzy Black,30.0,120.0,203.0,L,251.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001463,Concepcion Midea Inc.,Toshiba,GR-RT310WE- PMH(68),8.3cu.ft Top Mount Freezer Inverter Matte Black,27.0,180.0,240.0,L,321.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001464,Concepcion Midea Inc.,Toshiba,GR-RT349WE- PMH(68),9.4cu.ft Top Mount Freezer Inverter Matte Black,28.2,180.0,271.0,L,340.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001465,Concepcion Midea Inc.,Toshiba,GR-RT268WE- PMH(68),7.2cu.ft Top Mount Freezer Inverter Matte Black,25.8,180.0,207.0,L,297.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001466,Concepcion Midea Inc.,Toshiba,GR-RT236WE- PMH(68),6.3cu.ft Top Mount Freezer Inverter Matte Black,23.4,180.0,182.0,L,290.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000300,"LG Electronics Philippines, Inc.",LG,RVT-B083PZ,Refrigerator - Freezer,27.0,80.0,217.0,L,290.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000302,"LG Electronics Philippines, Inc.",LG,RVT-B083WB,Refrigerator - Freezer,27.0,80.0,217.0,L,290.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000303,"LG Electronics Philippines, Inc.",LG,RVT-B083BS,Refrigerator - Freezer,27.0,80.0,217.0,L,290.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000304,"LG Electronics Philippines, Inc.",LG,RVT-B083DG,Refrigerator - Freezer,27.0,80.0,217.0,L,290.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000305,"LG Electronics Philippines, Inc.",LG,RVT-B101PZ,Refrigerator - Freezer,28.8,80.0,266.0,L,324.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000306,"LG Electronics Philippines, Inc.",LG,RVT-B101WB,Refrigerator - Freezer,28.8,80.0,266.0,L,324.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000307,"LG Electronics Philippines, Inc.",LG,RVT-B101DG,Refrigerator - Freezer,28.8,80.0,266.0,L,324.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000922,"LG Electronics Philippines, Inc.",LG,RVT-B093BS,Refrigerator - Freezer,27.9,80.0,243.0,L,309.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000924,"LG Electronics Philippines, Inc.",LG,RVT-B093WB,Refrigerator - Freezer,27.9,80.0,243.0,L,309.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001074,"LG Electronics Philippines, Inc.",LG,RJT-B101BG,Refrigerator - Freezer,28.8,80.0,266.0,L,324.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001075,"LG Electronics Philippines, Inc.",LG,RJT-B101CM,Refrigerator - Freezer,28.8,80.0,266.0,L,324.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001076,"LG Electronics Philippines, Inc.",LG,RJT-B101CP,Refrigerator - Freezer,28.8,80.0,266.0,L,324.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001102,"LG Electronics Philippines, Inc.",LG,RVT-B093PS,Refrigerator - Freezer,27.9,80.0,243.0,L,309.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-001080,"MONDO CUCINA, INC.",SMEG,BMR347,REFRIGERATOR - FREEZER,27.3,140.0,347.0,L,475.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-001137,"MONDO CUCINA, INC.",SMEG,FA3905RX5,REFRIGERATOR - FREEZER,39.0,103.0,481.0,L,457.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-001159,"MONDO CUCINA, INC.",SMEG,FAB10RCR5KR,Refrigerator - Freezer,12.6,47.5,121.0,L,320.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-001160,"MONDO CUCINA, INC.",SMEG,FAB10RBL5KR,Refrigerator - Freezer,12.6,47.5,121.0,L,320.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-001161,"MONDO CUCINA, INC.",SMEG,FAB10RRD5KR,Refrigerator - Freezer,12.6,47.5,121.0,L,320.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-001162,"MONDO CUCINA, INC.",SMEG,FAB10RPK5KR,Refrigerator - Freezer,12.6,47.5,121.0,L,320.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-001163,"MONDO CUCINA, INC.",SMEG,FAB10RPG5KR,Refrigerator - Freezer,12.6,47.5,121.0,L,320.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-001164,"MONDO CUCINA, INC.",SMEG,FAB10RPB5KR,Refrigerator - Freezer,12.6,47.5,121.0,L,320.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-001165,"MONDO CUCINA, INC.",SMEG,FAB10ROR5KR,Refrigerator - Freezer,12.6,47.5,121.0,L,320.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-001166,"MONDO CUCINA, INC.",SMEG,FAB10RDUJ5KR,Refrigerator - Freezer,12.6,47.5,121.0,L,320.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-001181,"MONDO CUCINA, INC.",SMEG,SS360XLPH,Refrigerator - Freezer,39.6,120.7,587.0,L,571.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000090,Concepcion Durables Inc,KELVINAT OR,KTD207MN,"Kelvinator 7.3 cu ft, Two Door, Manual Defrost, Direct Cool, Silver",27.0,150.0,205.0,L,272.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000113,Concepcion Durables Inc,KELVINAT OR,KSD157SA,"Kelvinator 5.6 cu ft, One Door, Manual Defrost, Direct Cool, Silver",18.6,75.0,150.0,L,251.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000114,Concepcion Durables Inc,KELVINAT OR,KSD185SA,"Kelvinator 6.5 cu ft, One Door, Manual Defrost, Direct Cool, Silver",23.4,75.0,176.0,L,237.0,2.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001205,Concepcion Durables Inc,CONDURA,CTF88i,CON NF 8.2 TFZ AT INV MIDNIGHT SLATEGRAY,25.5,85.0,231.0,L,322.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001206,Concepcion Durables Inc,CONDURA,CTF98i,CON NF 9.2 TFZ AT INV MIDNIGHT SLATEGRAY,27.3,85.0,260.0,L,333.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001292,Concepcion Durables Inc,CONDURA,CTF88iBP,CON NF 8.2 TFZ AT INV BEIGE/POWDER BLUE,25.5,85.0,231.0,L,322.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001293,Concepcion Durables Inc,CONDURA,CTF98iBT,CON NF 9.2 TFZ AT INV BEIGE/ TAUPE,27.3,85.0,260.0,L,333.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001298,Concepcion Durables Inc,CONDURA,CTF77i,CON NF 7.1 TFZ AT INV MIDNIGHT SLATEGRAY,24.3,75.0,201.0,L,295.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001364,Concepcion Durables Inc,CONDURA,CTF94iCG,CON NF 9.4 TF AT INV CLOUD GRAY,24.3,140.0,266.0,L,388.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001365,Concepcion Durables Inc,CONDURA,CTF83iCG,CON NF 8.3 TF AT INV CLOUD GRAY,26.4,120.0,236.0,L,323.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001323,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVF220FB,Refrigerator,24.3,77.0,211.0,L,317.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001325,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVF270FB,Refrigerator,24.9,80.0,236.0,L,341.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001327,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVF290FB,Refrigerator,25.8,87.0,283.0,L,390.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001097,"TCL SUN, INC.",TCL,TR-210INV/D,Inverter Single Door Fresh Cooling+,15.6,34.0,194.0,L,387.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000005,Concepcion Durables Inc,CONDURA,CTD700MNi-a,"Condura 7.5 cu ft Two Door, Manual, Direct Cool Inverter, Iron Gray",30.0,71.0,211.0,L,254.0,2.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000022,Concepcion Durables Inc,CONDURA,CSD500MN,"Condura 5.8 cu ft, Single Door, Manual Defrost, Direct Cool, Silver",19.5,70.0,156.0,L,259.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000023,Concepcion Durables Inc,CONDURA,CSD510MN,"Condura 5.3 cu ft, Single Door, Manual Defrost,Direct Cool, Silver",17.7,56.0,144.0,L,260.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000034,Concepcion Durables Inc,CONDURA,CFD-404i,"Condura Inverter No Frost French Door 14.3 cu ft., Silver",33.3,180.0,362.0,L,415.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000036,Concepcion Durables Inc,CONDURA,CTD800MNi-a,"Condura 8.5 cu ft Two Door, Manual, Direct Cool Inverter, Iron Gray",27.9,71.0,238.0,L,318.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000043,Concepcion Durables Inc,CONDURA,CSD510MNi,"Condura 5.3 cu ft, Single Door, Manual Defrost,Direct Cool, Inverter,",13.5,55.0,144.0,L,342.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000044,Concepcion Durables Inc,CONDURA,CSD610MNi,"Condura 6.3 cu ft Single Door, Manual Defrost, Direct Cool, Inverter, Steel",14.1,55.0,173.0,L,391.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000045,Concepcion Durables Inc,CONDURA,CSD700SAi,"Condura 7.3 cu ft Single Door, Semi- Auto Defrost, Direct Cool Inverter,",15.3,55.0,205.0,L,431.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000059,Concepcion Durables Inc,CONDURA,CNF-201i,"Condura No Frost Inverter 7.1 cu ft, Auto Defrost, Metallic Gray",24.0,95.0,188.0,L,270.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000060,Concepcion Durables Inc,CONDURA,CNF-251i,"Condura No Frost Inverter 8.8 cu ft, Auto Defrost, Metallic Gray",32.7,85.0,230.0,L,260.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000061,Concepcion Durables Inc,CONDURA,CNF-271i,"Condura No Frost Inverter 9.5 cu ft, Auto Defrost, Metallic Gray",27.9,84.0,250.0,L,327.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000062,Concepcion Durables Inc,CONDURA,CNF-372i,"Condura No Frost Inverter 13.1 cu ft, Auto Defrost, Metallic Gray",37.2,108.0,340.0,L,336.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000067,Concepcion Durables Inc,CONDURA,CSS-631i,"Condura No Frost Inverter , Side by Side 22.3 cu ft., Black Glass",31.8,180.0,595.0,L,497.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000068,Concepcion Durables Inc,CONDURA,CBF-356i,"Condura No Frost Inverter, Bottom Freezer 12.6 cu ft, Dark Inox",28.5,96.0,323.0,L,424.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000069,Concepcion Durables Inc,CONDURA,CFD-472i,"Condura No Frost Inverter , French Door 16.7 cu ft., Black Glass",40.5,103.0,421.0,L,400.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000084,Concepcion Durables Inc,CONDURA,CSD610MN,"Condura 6.3 cu ft, Single Door, Manual Defrost,Direct Cool, Silver",20.1,58.0,173.0,L,277.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000085,Concepcion Durables Inc,CONDURA,CBF-276i,CON NF 9.1 BFZ AT INV BLACK MATTE,29.1,180.0,258.0,L,328.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000101,Concepcion Durables Inc,CONDURA,CSD600MN,"Condura 6.7 cu ft, Single Door, Manual Defrost, Direct Cool, Silver",22.2,70.0,184.0,L,266.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000110,Concepcion Durables Inc,CONDURA,CSS-566i,"Condura No Frost Inverter , Side by Side 20 cu ft., Silver",51.3,220.0,516.0,L,377.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000111,Concepcion Durables Inc,CONDURA,CSS-468i,"Condura No Frost Inverter , Side by Side 16.5 cu ft., Silver",47.1,200.0,428.0,L,377.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000130,Concepcion Durables Inc,CONDURA,CNF-252i,"Condura No Frost Inverter 8.8 cu ft, Auto Defrost, Silver",26.1,63.0,227.0,L,303.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000131,Concepcion Durables Inc,CONDURA,CBF-253i,"Condura No Frost Inverter, Bottom Freezer 9 cu ft, Dark Inox",23.1,63.0,230.0,L,384.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000132,Concepcion Durables Inc,CONDURA,CBF-254i,CON NF 8.1 BFZ AT INV BLACK GLASS,23.1,63.0,230.0,L,384.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000157,Concepcion Durables Inc,CONDURA,CTD207MNi Blk,"Condura 7.3 cu ft Two Door, Manual, Direct Cool Inverter, Black",21.0,84.0,205.0,L,348.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000187,Concepcion Durables Inc,CONDURA,CBF-312i,CON NF 10.3 BFZ AT INV BLACK MATTE,25.8,220.0,292.0,L,415.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000188,Concepcion Durables Inc,CONDURA,CNF-267i,"Condura No Frost Inverter 9.4 cu ft, Auto Defrost, Silver",23.7,180.0,251.0,L,355.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000189,Concepcion Durables Inc,CONDURA,CNF-222i,"Condura No Frost Inverter 7.8 cu ft, Auto Defrost, Silver",19.8,68.0,205.0,L,353.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000212,Concepcion Durables Inc,CONDURA,CSS-469i,"Condura No Frost Inverter , Side by Side 16.5 cu ft., Black Matte",47.1,200.0,441.0,L,373.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000213,Concepcion Durables Inc,CONDURA,CSS-567i,"Condura No Frost Inverter , Side by Side 20 cu ft., Black Matte",48.0,220.0,521.0,L,414.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000242,Concepcion Durables Inc,CONDURA,CSD500SAi,"Condura 5.8 cu ft, Single Door, Semi- Auto Defrost, Direct Cool Inverter,",14.4,55.0,156.0,L,354.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000243,Concepcion Durables Inc,CONDURA,CSD600SAi,"Condura 6.7 cu ft, Single Door, Semi- Auto Defrost, Direct Cool Inverter,",15.3,55.0,184.0,L,389.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000244,Concepcion Durables Inc,CONDURA,CTD800MNi,"Condura 8.5 cu ft Two Door, Manual, Direct Cool Inverter, Millennium Gray",27.9,71.0,238.0,L,318.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000393,Concepcion Durables Inc,CONDURA,CNF-269i,"Condura No Frost Inverter 9.5 cu ft, Auto Defrost, Silver",28.8,90.0,251.0,L,303.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000396,Concepcion Durables Inc,CONDURA,CTD251MNi,"Condura 7.8 cu ft Two Door, Manual, Direct Cool Inverter, Steel Gray",33.6,104.0,223.0,L,246.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000397,Concepcion Durables Inc,CONDURA,CTD271MNi,"Condura 8.7 cu ft Two Door, Manual, Direct Cool Inverter, Steel Gray",33.3,101.0,248.0,L,278.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000399,Concepcion Durables Inc,CONDURA,CTD311MNi,"Condura 9.8 cu ft Two Door, Manual, Direct Cool Inverter, Steel Gray",34.8,104.0,278.0,L,288.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000449,Concepcion Durables Inc,CONDURA,CSD231SAi,"Condura 7.7 cu ft, Single Door, Semi- Auto Defrost, Direct Cool Inverter, Steel",15.0,73.0,201.0,L,424.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000450,Concepcion Durables Inc,CONDURA,CNF-198i,CON NF 6.4 TFZ AT INV DARK INOX,23.4,130.0,181.0,L,282.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000465,Concepcion Durables Inc,CONDURA,CSS-562i,"Condura No Frost Inverter , Side by Side 20 cu ft., Black Glass",43.8,118.0,532.0,L,461.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000705,Concepcion Durables Inc,CONDURA,CNF-223i,CON NF 7.2 TFZ AT INV BRUSHED GRAY,19.8,68.0,205.0,L,353.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000706,Concepcion Durables Inc,CONDURA,CNF-181i,CON NF 6.0 TFZ AT INV BRUSHED GRAY,17.7,130.0,168.0,L,323.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000707,Concepcion Durables Inc,CONDURA,CBF-255i,CON NF 8.1 BFZ AT INV DARK INOX,23.1,63.0,230.0,L,384.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000708,Concepcion Durables Inc,CONDURA,CSS-563i,"Condura No Frost Inverter , Side by Side 20 cu ft., Black Glass",43.8,118.0,532.0,L,461.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000730,Concepcion Durables Inc,CONDURA,CNF-217i,CON NF 7.0 TFZ AT INV DARK INOX,24.3,140.0,197.0,L,293.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000731,Concepcion Durables Inc,CONDURA,CNF-268i,CON NF 8.7 TFZ AT INV DARK INOX,26.4,140.0,247.0,L,326.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000800,Concepcion Durables Inc,CONDURA,CSD63MNi,CON DC 6.1 SD MN INV MIDNIGHT SAPPHIRE,14.1,55.0,173.0,L,391.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000803,Concepcion Durables Inc,CONDURA,CTD85MNi,CON DC 8.4 TD MN INV MIDNIGHT SAPPHIRE,27.9,71.0,238.0,L,318.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000819,Concepcion Durables Inc,CONDURA,CTD93MNi,CON DC 9.2 TD MN INV MIDNIGHT SAPPHIRE,31.8,92.0,261.0,L,310.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000820,Concepcion Durables Inc,CONDURA,CTD102MNi,CON DC 10.1 TD MN INV MIDNIGHT SAPPHIRE,32.7,95.0,287.0,L,321.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000821,Concepcion Durables Inc,CONDURA,CSS-564i,CON NF 18.8 SBS AT INV BLACK GLASS,43.8,180.0,532.0,L,461.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000822,Concepcion Durables Inc,CONDURA,CFD-406i,CON NF 12.8 MDR AT INV BLACK GLASS,33.3,180.0,362.0,L,415.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000824,Concepcion Durables Inc,CONDURA,CSS-472i,CON NF 15.6 SBS AT INV BLACK GLASS,37.8,150.0,442.0,L,440.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000825,Concepcion Durables Inc,CONDURA,CSS-632i,CON NF 21.0 SBS AT INV BLACK GLASS,46.5,180.0,595.0,L,497.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000826,Concepcion Durables Inc,CONDURA,CFD-522i,CON NF 16.5 MDR AT INV BLACK GLASS,45.9,180.0,466.0,L,393.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001119,Concepcion Durables Inc,CONDURA,CSD53MN,CON DC 5.1 NON- INV MIDNIGHT SAPPHIRE,17.1,56.0,144.0,L,268.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001252,Concepcion Durables Inc,CONDURA,CTF650i,CON NF 6.3 TF AT INV CLOUD GRAY,25.8,120.0,179.0,L,260.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001253,Concepcion Durables Inc,CONDURA,CSS170i,CON NF 16.2 SBS AT INV TITANIUM STEEL,46.5,200.0,460.0,L,393.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001254,Concepcion Durables Inc,CONDURA,CSS207i,CON NF 19.4 SBS AT INV BLACK GLASS,47.4,200.0,548.0,L,453.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001255,Concepcion Durables Inc,CONDURA,CMD183iB,CON NF 16.7 MD AT INV BLACK GLASS,45.3,250.0,474.0,L,391.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001256,Concepcion Durables Inc,CONDURA,CMD183iW,CON NF 16.7 MD AT INV WHITE GLASS,45.3,250.0,474.0,L,391.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001265,Concepcion Durables Inc,CONDURA,CTF107i,CON NF 10.1TFZ AT INV MIDNIGHT SLATEGRAY (Rev 1),26.7,86.0,287.0,L,374.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001294,Concepcion Durables Inc,CONDURA,CTF107iT,CON NF 10.1 TFZ AT INV TAUPE,26.7,86.0,287.0,L,374.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001295,Concepcion Durables Inc,CONDURA,CTF107iPB,CON NF 10.1 TFZ AT INV POWDER BLUE,26.7,86.0,287.0,L,374.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001359,Concepcion Durables Inc,CONDURA,CMD144iTS,CON NF 14.4 MD AT INV TITANIUM STEEL,40.5,200.0,407.0,L,390.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001360,Concepcion Durables Inc,CONDURA,CBF93iCG,CON NF 9.3 3DR BF AT INV CLOUD GRAY,30.3,130.0,263.0,L,338.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001361,Concepcion Durables Inc,CONDURA,CBF93iBG,CON NF 9.3 3DR BF AT INV BLACK GLASS,30.3,130.0,263.0,L,338.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001362,Concepcion Durables Inc,CONDURA,CBF93iWG,CON NF 9.3 3DR BF AT INV WHITE GLASS,30.3,130.0,263.0,L,338.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001363,Concepcion Durables Inc,CONDURA,CTF119iCG,CON NF 11.9 TF AT INV CLOUD GRAY,26.7,170.0,338.0,L,454.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001366,Concepcion Durables Inc,CONDURA,CTF72iCG,CON NF 7.2 TF AT INV CLOUD GRAY,25.8,120.0,203.0,L,290.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000182,"LG Electronics Philippines, Inc.",LG,RVT-B149PZ,Refrigerator - Freezer,34.5,85.0,395.0,L,400.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000883,"LG Electronics Philippines, Inc.",LG,RVT-L149BS,Refrigerator - Freezer Rev.01,33.3,85.0,394.0,L,417.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001077,"LG Electronics Philippines, Inc.",LG,RVT-B149MC,Refrigerator - Freezer,34.5,85.0,395.0,L,401.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001081,"LG Electronics Philippines, Inc.",LG,RVT-B149PS,Refrigerator - Freezer,34.5,85.0,395.0,L,401.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001124,"LG Electronics Philippines, Inc.",LG,RVT-B174PS,Refrigerator - Freezer,35.1,85.0,461.0,L,460.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000471,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IV600MD,Refrigerator,46.2,120.0,546.0,L,453.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000484,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVT500G,Refrigerator,34.5,180.0,362.0,L,397.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000100,"LG Electronics Philippines, Inc.",LG,RVT-B127PZ,Refrigerator - Freezer,31.5,85.0,335.0,L,377.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000147,"LG Electronics Philippines, Inc.",LG,RVT-B119BS,Refrigerator - Freezer,30.0,85.0,315.0,L,377.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000148,"LG Electronics Philippines, Inc.",LG,RVT-B119DG,Refrigerator - Freezer,30.0,85.0,315.0,L,377.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000159,"LG Electronics Philippines, Inc.",LG,GR-C272SWCN,Refrigerator - Freezer,31.8,70.0,254.0,L,280.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000160,"LG Electronics Philippines, Inc.",LG,GR-C272SLCN,Refrigerator - Freezer,31.8,70.0,254.0,L,280.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000161,"LG Electronics Philippines, Inc.",LG,GR-B272SQCB,Refrigerator - Freezer,31.8,70.0,254.0,L,280.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000162,"LG Electronics Philippines, Inc.",LG,RVT-B145PZ,Refrigerator - Freezer,31.8,85.0,375.0,L,417.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000179,"LG Electronics Philippines, Inc.",LG,RVT-B149BS,Refrigerator - Freezer,30.6,85.0,395.0,L,453.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000207,"LG Electronics Philippines, Inc.",LG,GR-C222SLCN,Refrigerator - Freezer,29.1,65.0,209.0,L,252.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000208,"LG Electronics Philippines, Inc.",LG,GR-C222SWCN,Refrigerator - Freezer,29.1,65.0,209.0,L,252.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000209,"LG Electronics Philippines, Inc.",LG,GR-B202SQBB,Refrigerator - Freezer,26.1,65.0,187.0,L,253.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000210,"LG Electronics Philippines, Inc.",LG,GR-B222SQBB,Refrigerator - Freezer,29.1,65.0,209.0,L,252.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000211,"LG Electronics Philippines, Inc.",LG,GR-N222SQCN,Refrigerator - Freezer,29.1,65.0,209.0,L,252.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000321,"LG Electronics Philippines, Inc.",LG,GR-A702HLHU,Refrigerator - Freezer,48.3,110.0,512.0,L,382.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000440,"LG Electronics Philippines, Inc.",LG,GR-C201SLZB,Refrigerator,17.1,60.0,163.0,L,307.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000441,"LG Electronics Philippines, Inc.",LG,GR-Y331SLZB,Refrigerator,22.8,60.0,194.0,L,275.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000442,"LG Electronics Philippines, Inc.",LG,GR-C331SLZB,Refrigerator,22.8,60.0,194.0,L,275.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000497,"LG Electronics Philippines, Inc.",LG,GR-C422SGCN,Refrigerator - Freezer,37.2,85.0,384.0,L,379.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000777,"LG Electronics Philippines, Inc.",LG,RVT-B145DG,Refrigerator,31.8,85.0,375.0,L,417.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000895,"LG Electronics Philippines, Inc.",LG,RUO-B060DG,Refrigerator,20.4,60.0,163.0,L,258.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001032,"LG Electronics Philippines, Inc.",LG,RJT-B127CM,Refrigerator - Freezer,31.5,85.0,335.0,L,377.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001033,"LG Electronics Philippines, Inc.",LG,RJT-B127BG,Refrigerator - Freezer,31.5,85.0,335.0,L,377.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001034,"LG Electronics Philippines, Inc.",LG,RJT-B127CP,Refrigerator - Freezer,31.5,85.0,335.0,L,377.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001078,"LG Electronics Philippines, Inc.",LG,RUT-B194MC,Refrigerator - Freezer,45.6,125.0,506.0,L,401.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001100,"LG Electronics Philippines, Inc.",LG,RVT-B101MC,Refrigerator - Freezer,28.8,80.0,266.0,L,324.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001101,"LG Electronics Philippines, Inc.",LG,RVT-B101PS,Refrigerator - Freezer,28.8,80.0,266.0,L,324.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001105,"LG Electronics Philippines, Inc.",LG,RVT-B145PS,Refrigerator - Freezer,31.8,85.0,375.0,L,417.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001106,"LG Electronics Philippines, Inc.",LG,RVT-B119MC,Refrigerator - Freezer,30.0,85.0,315.0,L,377.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001297,"LG Electronics Philippines, Inc.",LG,RUO-B060DG,Refrigerator Rev. 01,20.4,60.0,163.0,L,258.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000264,"LG Electronics Philippines, Inc.",LG,GR-B529NLCM,Refrigerator - Freezer,42.3,95.0,421.0,L,373.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000265,"LG Electronics Philippines, Inc.",LG,RUB-B160MC,Refrigerator - Freezer,42.3,95.0,421.0,L,373.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000287,"LG Electronics Philippines, Inc.",LG,GR-B369NQRM,Refrigerator - Freezer,31.2,90.0,306.0,L,373.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000288,"LG Electronics Philippines, Inc.",LG,GR-B369NLRM,Refrigerator - Freezer,31.2,90.0,306.0,L,373.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000364,"LG Electronics Philippines, Inc.",LG,GR-B22FTQVB,Refrigerator - Freezer,46.2,150.0,530.0,L,450.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000448,"LG Electronics Philippines, Inc.",LG,GR-X22FTQLL,Refrigerator - Freezer,60.0,150.0,508.0,L,338.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000470,"LG Electronics Philippines, Inc.",LG,GR-A502HLHU,Refrigerator - Freezer,49.5,110.0,438.0,L,321.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000641,"LG Electronics Philippines, Inc.",LG,RVS-B200LS,Refrigerator - Freezer,43.2,170.0,519.0,L,462.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000823,"LG Electronics Philippines, Inc.",LG,GR-X22FTQLL,Refrigerator - Freezer,60.0,150.0,508.0,L,338.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000926,"LG Electronics Philippines, Inc.",LG,RVS-B200GL,Refrigerator - Freezer,43.2,170.0,519.0,L,462.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001054,"LG Electronics Philippines, Inc.",LG,RVF-B185DG,Refrigerator - Freezer,43.2,120.0,470.0,L,418.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001129,"LG Electronics Philippines, Inc.",LG,RVF-X208MC,Refrigerator - Freezer,62.7,170.0,508.0,L,322.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001138,"LG Electronics Philippines, Inc.",LG,RVF-L208PS,Refrigerator - Freezer,54.3,170.0,506.0,L,371.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001139,"LG Electronics Philippines, Inc.",LG,RJB-B132BM,Refrigerator - Freezer,34.8,90.0,344.0,L,374.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001257,"LG Electronics Philippines, Inc.",LG,RVF-B183BM,REFRIGERATOR- FREEZER,48.9,280.0,474.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-001067,"MONDO CUCINA, INC.",SMEG,FAB28RDPP5,Refrigerator,19.8,120.0,270.0,L,443.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-001068,"MONDO CUCINA, INC.",SMEG,FAB28RDRU5,Refrigerator,19.8,120.0,270.0,L,443.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-001069,"MONDO CUCINA, INC.",SMEG,FAB28RDBLM5,Refrigerator,19.8,120.0,270.0,L,443.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-001070,"MONDO CUCINA, INC.",SMEG,FAB28RDEG5,Refrigerator,19.8,120.0,270.0,L,443.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-001283,"MONDO CUCINA, INC.",SMEG,FAB28RDGME5,Refrigerator - Freezer,19.8,120.0,270.0,L,443.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-001308,"MONDO CUCINA, INC.",SMEG,FAB28RDSA5,REFRIGERATOR - FREEZER,19.8,120.0,270.0,L,443.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001058,"TCL SUN, INC.",TCL,TRF-207PH,7.3cu./ft DEFROST NON-INVERTER 2 DOOR,24.0,80.0,207.0,L,341.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001059,"TCL SUN, INC.",TCL,TRF-465PH,16.4cu./ft NO FROST INVERTER 2 DOOR,40.8,160.0,465.0,L,402.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001060,"TCL SUN, INC.",TCL,TRF-505PH,17.8cu./ft NO FROST SIDE-BY- SIDE,52.5,230.0,488.0,L,363.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001167,"TCL SUN, INC.",TCL,TRF-H260INV/N,2D INVERTER NO- FROST,27.0,150.0,247.0,L,320.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000275,Concepcion Midea Inc.,Midea,FP-20RDR179LEIV- T2,Two Door No Frost,26.1,120.0,179.0,L,280.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000276,Concepcion Midea Inc.,Midea,FP-20RDR236LEIV- T2,Two Door No Frost,26.4,120.0,236.0,L,322.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000278,Concepcion Midea Inc.,Midea,FP- 20RSR235LMNV- T1,One Door Direct Cool,23.4,95.0,190.0,L,250.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000279,Concepcion Midea Inc.,Toshiba,GR-RT416WE- PMH[37],Two Door No Frost,25.2,110.0,312.0,L,450.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000280,Concepcion Midea Inc.,Toshiba,GR-RT468WE- PMH[37],Two Door No Frost,27.0,110.0,338.0,L,450.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000281,Concepcion Midea Inc.,Toshiba,GR-RF610WE- PMH[06],Four Door No Frost,51.0,250.0,511.0,L,400.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000282,Concepcion Midea Inc.,Toshiba,GR-RS682WE- PMH[06],Side by Side No Frost,45.0,240.0,535.0,L,485.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000290,Concepcion Midea Inc.,Toshiba,GR-RT559WE- PMH,Two Door No Frost,30.9,140.0,411.0,L,485.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000291,Concepcion Midea Inc.,Toshiba,GR-RT624WE- PMH,Two Door No Frost,30.3,215.0,463.0,L,520.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000416,Concepcion Midea Inc.,Toshiba,GR-RS780WI-PGH,Side by Side Refrigerator,60.9,208.0,584.0,L,451.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000789,Concepcion Midea Inc.,Toshiba,GR-RS600WI-PMH,Side by Side Refrigerator,56.7,200.0,460.0,L,451.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000887,Concepcion Midea Inc.,Midea,MDRT294FGG28,Two Door Direct Cool,25.2,150.0,204.0,L,290.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001082,Concepcion Midea Inc.,Toshiba,GR-RT252WE- PMH,Two Door Refrigerator- Freezer,27.0,90.0,194.0,L,270.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001083,Concepcion Midea Inc.,Toshiba,GR-RT303WE- PMH,Two Door Refrigerator- Freezer,30.6,90.0,233.0,L,275.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001142,Concepcion Midea Inc.,Toshiba,GR-RS696WI- PMH(06),Side by Side Refrigerator,47.4,240.0,555.0,L,454.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001175,Concepcion Midea Inc.,Toshiba,GR-RT416WE- PMH(58),Top Mount Freezer,30.3,110.0,312.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001192,Concepcion Midea Inc.,Toshiba,GR-RF677WI- PGH(22),Multidoor Refrigerator,42.6,250.0,515.0,L,459.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001248,Concepcion Midea Inc.,Toshiba,GR-RT468WE- PMH(58),Top Mount Freezer,32.7,110.0,338.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001289,Concepcion Midea Inc.,Toshiba,GR-RF611WI- PGH(22),16.7cu.ft Multi Door Inverter Refrigerator,49.2,280.0,474.0,L,371.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001348,Concepcion Midea Inc.,Toshiba,GR-RF690WI- PGH(67),18.8cu.ft French Door Inverter Refrigerator,60.3,190.0,533.0,L,371.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001349,Concepcion Midea Inc.,Toshiba,GR-RF695WI- PGH(67),18.9cu.ft Multi Door Inverter Refrigerator,60.3,190.0,535.0,L,371.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001357,Concepcion Midea Inc.,Midea,MDRS712FIE61,19.6cu.ft Side by Side Refrigerator Tweed White,47.4,170.0,555.0,L,450.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001369,Concepcion Midea Inc.,Toshiba,GR-RT408WE- PMH(58),11cu.ft Top Mount Freezer Inverter Refrigerator No Frost,30.3,110.0,312.0,L,415.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001374,Concepcion Midea Inc.,Midea,MDRT385MTE28,9.4cu.ft Top Mount Freezer Inverter Refrigerator Jazz Black,25.2,140.0,266.0,L,371.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001393,Concepcion Midea Inc.,Midea,MDRT489MTE28,11.9cu.ft Top Mount Freezer Inverter Refrigerator Jazz Black,32.7,100.0,338.0,L,371.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001410,Concepcion Midea Inc.,Midea,MDRD229FGH28,5.6cu.ft Single Door Inverter Jazzy Black,15.3,95.0,158.0,L,321.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001424,Concepcion Midea Inc.,Midea,MDRT307MTE,7.2cu.ft Top Mount Freezer Inverter Jazzy Black,30.0,120.0,203.0,L,251.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001487,Haier Electrical Appliances Philippines Inc.,Haier,HR-IV168CI,Refrigerator,17.7,125.0,145.0,L,260.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001488,Haier Electrical Appliances Philippines Inc.,Haier,HR-IV168CM,Refrigerator,17.7,125.0,145.0,L,260.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001489,Haier Electrical Appliances Philippines Inc.,Haier,HR-IV168CP,Refrigerator,17.7,125.0,145.0,L,260.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001490,Haier Electrical Appliances Philippines Inc.,Haier,HR-IV198CI,Refrigerator,19.2,125.0,165.0,L,273.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001491,Haier Electrical Appliances Philippines Inc.,Haier,HR-IV198CP,Refrigerator,19.2,125.0,165.0,L,273.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001492,Haier Electrical Appliances Philippines Inc.,Haier,HR-IV218CI,Refrigerator,21.0,155.0,180.0,L,271.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000001,Concepcion Midea Inc.,Toshiba,GR-RB410WE- PMH(06),Frost-free Refrigerator- Freezer,31.98,110.0,325.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000030,Concepcion Midea Inc.,Toshiba,GR-AG58PA,Two Door Refrigerator- Freezer,45.3,126.0,555.0,L,455.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000057,Concepcion Midea Inc.,Toshiba,GR-A25PS,Two Door Refrigerator- Freezer,27.0,80.0,194.0,L,270.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000058,Concepcion Midea Inc.,Toshiba,GR-A28PS,Two Door Refrigerator- Freezer,30.6,80.0,233.0,L,275.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000098,Concepcion Midea Inc.,Midea,MDRT237FGG28,Two Door Direct Cool,26.7,90.0,173.0,L,230.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000099,Concepcion Midea Inc.,Midea,MDRM632FGG28,Multidoor Refrigerator,48.9,280.0,474.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000272,Concepcion Midea Inc.,Toshiba,GR-B22PU,Two Door Refrigerator- Freezer,24.6,95.0,180.0,L,280.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000273,Concepcion Midea Inc.,Toshiba,GR-RD208CM- DMH,One Door Direct Cool,24.0,95.0,160.0,L,235.0,2.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000274,Concepcion Midea Inc.,Toshiba,GR-RD247CM- DMH,One Door Direct Cool,25.2,95.0,190.0,L,270.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-001411,Concepcion Midea Inc.,Midea,MDRD268FGH28,6.7cu.ft Single Door Inverter Jazzy Black,18.3,95.0,190.0,L,352.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0029-000354,CH Meiling International Philippines Inc.,CHiQ,CTM05DI,CHiQ 5cu.ft. Two Door Direct Cool Refrigerator,19.5,65.0,138.0,L,251.0,2.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0029-000355,CH Meiling International Philippines Inc.,CHiQ,CTM06DI,CHiQ 5.9cu.ft. Two Door Direct Cool Refrigerator,22.5,70.0,168.0,L,259.0,2.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0029-000356,CH Meiling International Philippines Inc.,CHiQ,CTM07NII,CHiQ 7cu.ft. No Frost- Inverter Type Refrigerator,18.9,89.0,201.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0029-000363,CH Meiling International Philippines Inc.,CHiQ,CTM09NII,CHiQ 9cu.ft. No Frost- Inverter Type Refrigerator,23.4,77.0,251.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001475,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVF320CP,Refrigerator,32.7,87.0,318.0,L,358.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001472,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVF200CI,Refrigerator,22.5,75.0,189.0,L,311.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001473,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVF220CI,Refrigerator,23.4,80.0,211.0,L,329.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001474,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVF220CP,Refrigerator,23.4,80.0,211.0,L,329.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001476,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVF460CI,Refrigerator,35.7,130.0,455.0,L,449.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-001311,AHAM CORPORATION,AMERICA N HOME,AHR-BFML2408S,Refrigerator,26.7,93.0,231.0,L,398.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-001312,AHAM CORPORATION,AMERICA N HOME,AHR-BFML2411S,Refrigerator,31.5,81.0,308.0,L,438.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0086-001470,LINTON INCORPORATED,EZY,EZ-179INV DARK GRAY,EZY 2DOOR REF EZ-179INV MANUAL INVERTER,20.7,180.0,181.0,L,352.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0141-001449,Hisense Philippines Inc.,HISENSE,RS708N2PBU,Side by Side Inverter Refrigerator,54.6,200.0,544.0,L,410.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0141-001450,Hisense Philippines Inc.,HISENSE,RS708N2PBN,Side by Side Inverter Refrigerator,54.6,200.0,544.0,L,410.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0141-001451,Hisense Philippines Inc.,HISENSE,RS708N2PW-PU,Side by Side Inverter Refrigerator,54.6,200.0,544.0,L,410.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000891,Beko Pilipinas Corporation,Hitachi,R-VG540PG7-1 GBK,Big 2 Glass Two Door Top Mount Refrigerator Freezer,32.4,120.0,450.0,L,484.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000892,Beko Pilipinas Corporation,Hitachi,R-VG540PG7-1 GGR,Big 2 Glass Two Door Top Mount Refrigerator Freezer,32.4,120.0,450.0,L,484.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000938,Beko Pilipinas Corporation,Beko,GNO472E41XPPH,Two-Door Side by Side Refrigerator,43.2,150.0,442.0,L,389.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000939,Beko Pilipinas Corporation,Beko,RDSO206K30PPH,Two-Door Top Mount Freezer,18.3,130.0,206.0,L,390.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000940,Beko Pilipinas Corporation,Beko,GNO480E40HFKP H,Multi-door Side by side Refrigerator,40.5,180.0,421.0,L,400.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-000941,Beko Pilipinas Corporation,Beko,GNO563E50HFXP PH,Two-Door Side by Side Refrigerator,43.8,150.0,532.0,L,461.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-001084,Beko Pilipinas Corporation,HITACHI,R-W660PG7-1 GBK,Multi-door Top Mount,41.4,130.0,540.0,L,460.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-001085,Beko Pilipinas Corporation,HITACHI,R-W660PG7-1 GGR,Multi-door Top Mount,41.4,130.0,540.0,L,460.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-001113,Beko Pilipinas Corporation,HITACHI,R-S700PG0-1 GS,Side By Side,48.6,120.0,595.0,L,477.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-001114,Beko Pilipinas Corporation,HITACHI,R-S700PG0-1 GBK,Side By Side,48.6,120.0,595.0,L,477.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-001116,Beko Pilipinas Corporation,HITACHI,R-WB640VG0-1 GBK,French Bottom Freezer Deluxe,45.6,140.0,569.0,L,477.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-001117,Beko Pilipinas Corporation,HITACHI,R-WB640PG1-1 GCK,French Bottom Freezer Standard,44.7,140.0,569.0,L,487.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-001133,Beko Pilipinas Corporation,Beko,RDNT201I20VMG,Two Door Frost Free Top Mount Freezer,25.5,105.0,188.0,L,258.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-001134,Beko Pilipinas Corporation,Beko,RDNT251I20VMG,Two Door Frost Free Top Mount Freezer,33.3,105.0,230.0,L,256.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-001135,Beko Pilipinas Corporation,Beko,RDNT271I30VMG,Two Door Frost Free Top Mount Freezer,28.5,105.0,250.0,L,319.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-001136,Beko Pilipinas Corporation,Beko,RDNT372I30VMG,Two Door Frost Free Top Mount Freezer,35.7,127.0,340.0,L,351.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-001226,Beko Pilipinas Corporation,Beko,RDNT401E50VZD HFSK,Two Door Frost Free Top Mount Freezer,30.9,127.0,375.0,L,434.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-001227,Beko Pilipinas Corporation,Beko,RDNT401E50VZH FSGB,Two Door Frost Free Top Mount Freezer,32.1,127.0,375.0,L,419.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-001230,Beko Pilipinas Corporation,Beko,RDNT371E40VZH FSUBL,Two Door Frost Free Top Mount Freezer,30.6,127.0,340.0,L,411.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-001231,Beko Pilipinas Corporation,Beko,RDNT371I40VHFS,Two Door Frost Free Top Mount Freezer,30.6,127.0,340.0,L,411.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-001259,Beko Pilipinas Corporation,Beko,RDNT445E40VZH FSGB,Two-door Top Mount Freezer,35.1,125.0,406.0,L,420.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0029-001303,CH Meiling International Philippines Inc.,CHiQ,CTM05DB,CHiQ 5cu.Ft. Two Door Direct Cool Refrigerator,19.5,65.0,138.0,L,231.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0141-001189,Hisense Philippines Inc.,Hisense,RD-26WR,Two Door No Frost Inverter Refrigerator,18.9,63.0,205.0,L,364.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0141-001190,Hisense Philippines Inc.,Hisense,RS688N2PW-PU,Side By Side No Frost Inverter Refrigerator,41.4,170.0,519.0,L,482.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0141-001199,Hisense Philippines Inc.,Hisense,RT469N2PBU,Two Door No Frost Inverter Refrigerator,27.6,140.0,326.0,L,416.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0141-001241,Hisense Philippines Inc.,Hisense,RC-65WS,Side by Side Inverter Refrigerator,44.1,170.0,519.0,L,451.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0141-001273,Hisense Philippines Inc.,Hisense,RR239D2PBN,Single Door Direct Cool Inverter Refrigerator,22.8,70.0,179.0,L,246.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0141-001274,Hisense Philippines Inc.,Hisense,RR198D2PSN,Single Door Direct Cool Inverter Refrigerator,19.5,70.0,151.0,L,246.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0141-001304,Hisense Philippines Inc.,HISENSE,RT549N2PBU,Two Door No Frost Inverter Refrigerator,40.2,160.0,418.0,L,371.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0141-001305,Hisense Philippines Inc.,HISENSE,RT549N2PW-MBU,Two Door No Frost Inverter Refrigerator,40.2,160.0,418.0,L,371.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0141-001378,Hisense Philippines Inc.,HISENSE,RQ556N2PBU,Four Door No Frost Inverter Refrigerator,44.1,190.0,427.0,L,371.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0141-001429,Hisense Philippines Inc.,HISENSE,RT266N2PS2N,Two Door No Frost Inverter Refrigerator,21.6,130.0,205.0,L,321.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0141-001430,Hisense Philippines Inc.,HISENSE,RT328N2PS2N,Two Door No Frost Inverter Refrigerator,26.1,130.0,251.0,L,322.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0141-001443,Hisense Philippines Inc.,HISENSE,RT469N2PWU,Two Door No Frost Inverter Refrigerator,27.6,140.0,326.0,L,416.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0141-001445,Hisense Philippines Inc.,HISENSE,RT469N2PW-BU,Two Door No Frost Inverter Refrigerator,27.6,140.0,326.0,L,416.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-001047,TRADEMASTER RESOURCES CORPORATION,EVEREST,ET2R213IV/C,Two-Door-Inverter- Direct Cooling,18.3,84.0,200.0,L,386.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-001291,Beko Pilipinas Corporation,Beko,RDNO200I30VK,Two Door Frost Free Top Mount Freezer,26.7,130.0,181.0,L,253.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-001456,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,Samsung,RT20K300AS8,Refrigerator- Freezer rev. 2,29.4,100.0,208.0,L,253.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-001457,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,Samsung,RT20FARVDSA,Refrigerator- Freezer rev. 1,29.4,100.0,208.0,L,253.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-001458,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,Samsung,RT22M4033UT,Refrigerator- Freezer rev. 1,33.0,100.0,236.0,L,251.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-001459,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,Samsung,RT22FARBDS9,Refrigerator- Freezer rev. 1,33.0,100.0,236.0,L,251.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-001460,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,Samsung,RT25FARBDUT,Refrigerator- Freezer rev. 1,34.8,100.0,256.0,L,255.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001284,Excellence Appliance Technologies Inc.,FUJIDENZ O,IFR-19HB,INVERTER MULTI DOOR REFRIGERATOR,40.2,180.0,466.0,L,451.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-000315,TRADEMASTER RESOURCES CORPORATION,Everest,ET2R-138L,Two Door Refrigerator,19.5,65.0,138.0,L,251.0,2.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-000316,TRADEMASTER RESOURCES CORPORATION,Everest,ET2R178L/C,Two Door Refrigerator,22.5,70.0,168.0,L,259.0,2.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-000322,TRADEMASTER RESOURCES CORPORATION,Everest,ET2R-213L,Two Door Refrigerator,25.8,97.0,200.0,L,273.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-000323,TRADEMASTER RESOURCES CORPORATION,Everest,ET2RN219IV/C,Two Door Refrigerator,18.9,89.0,201.0,L,372.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-000365,TRADEMASTER RESOURCES CORPORATION,Everest,ET2RN268IV/C,Frost Free,22.2,77.0,251.0,L,391.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-000392,TRADEMASTER RESOURCES CORPORATION,Everest,ET4D165NI,Frost Free,36.9,190.0,434.0,L,451.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-000424,TRADEMASTER RESOURCES CORPORATION,Everest,ET2R319IV/H,Two Door Refrigerator,20.4,130.0,304.0,L,529.0,5.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-001130,TRADEMASTER RESOURCES CORPORATION,EVEREST,ET2RN362IV/C,Frost Free- Refrigerator,26.1,84.0,348.0,L,467.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-001131,TRADEMASTER RESOURCES CORPORATION,EVEREST,ET2R178IV/C,Two-Door-Inverter- Direct Cooling,15.6,70.0,168.0,L,362.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-000338,AHAM CORPORATION,AMERICA N HOME,AHR-4D19INV,Refrigerator,39.3,100.0,479.0,L,478.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000329,Haier Electrical Appliances Philippines Inc.,Haier,HR-IV158SBP,Refrigerator,14.4,80.0,126.0,L,272.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000330,Haier Electrical Appliances Philippines Inc.,Haier,HR-IV188SBP,Refrigerator,18.3,85.0,154.0,L,266.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000331,Haier Electrical Appliances Philippines Inc.,Haier,HR-IV208SBP,Refrigerator,19.5,70.0,179.0,L,290.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000333,Haier Electrical Appliances Philippines Inc.,Haier,HR-S188SBP,Refrigerator,24.6,65.0,154.0,L,200.0,1.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000334,Haier Electrical Appliances Philippines Inc.,Haier,HR-S208SBP,Refrigerator,27.9,70.0,179.0,L,205.0,1.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001057,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVF200,Refrigerator,22.2,83.0,189.0,L,313.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001061,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVB299VNFB,Refrigerator,30.6,90.0,260.0,L,350.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001062,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVB379VNFB,Refrigerator,32.4,121.0,324.0,L,385.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001040,Excellence Appliance Technologies Inc.,WHIRLPO OL,6WBI85 USS,NO FROST REFRIGERATOR,27.3,180.0,220.0,L,269.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001041,Excellence Appliance Technologies Inc.,WHIRLPO OL,6WBI95 USS,NO FROST REFRIGERATOR,26.4,180.0,239.0,L,302.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001042,Excellence Appliance Technologies Inc.,WHIRLPO OL,6WIN130 UBS,INVERTER NO FROST REFRIGERATOR,27.6,180.0,310.0,L,387.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001055,Excellence Appliance Technologies Inc.,WHIRLPO OL,6WIN105 UBS,INVERTER NO FROST REFRIGERATOR,30.0,180.0,263.0,L,304.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-001122,AHAM CORPORATION,AMERICA N HOME,ARSD- HINV6523SNW,Refrigerator,16.8,95.0,179.0,L,337.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-001123,AHAM CORPORATION,AMERICA N HOME,ARSD- HINV5523SNW,Refrigerator,13.5,70.0,151.0,L,355.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-001279,AHAM CORPORATION,AMERICA N HOME,ARSD- M24INV056S,Refrigerator,21.6,95.0,158.0,L,239.0,2.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-001280,AHAM CORPORATION,AMERICA N HOME,ARSD- M24INV067S,Refrigerator,17.1,95.0,190.0,L,360.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001247,Excellence Appliance Technologies Inc.,FUJIDENZ O,ISR-20DS,INVERTER SIDE BY SIDE REFRIGERATOR,47.4,170.0,555.0,L,454.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-001045,FORTUNE BUDDIES CORPORATION,HANABISH I,HAMDDREF-45SS,4.5 CUFT MINI DOUBLE DOOR REFRIGERATOR,18.3,125.0,116.2,L,237.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-001046,FORTUNE BUDDIES CORPORATION,HANABISH I,HASREF-60HMSS,6 CUFT SINGLE DOOR REFRIGERATOR,16.2,100.0,155.7,L,300.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-001066,FORTUNE BUDDIES CORPORATION,HANABISH I,HAMDDREF-48,4.8 CUFT DOUBLE DOOR REFRIGERATOR,21.6,140.0,135.0,L,232.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000173,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BW530X,Refrigerator- Freezer,32.4,92.0,500.0,L,595.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000174,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-CW530X,Refrigerator- Freezer,36.6,92.0,495.0,L,518.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000215,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-DZ601W,Refrigerator- Freezer,39.0,110.0,550.0,L,512.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000217,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-TL351,Frost Free Refrigerator,32.1,80.0,326.0,L,373.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000224,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BX471C,Refrigerator- Freezer,31.8,83.0,420.0,L,479.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000225,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-TL381,Frost Free Refrigerator,32.7,80.0,366.0,L,409.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000232,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BX421G,Frost Free Refrigerator,27.6,83.0,377.0,L,505.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000233,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BX421B,Refrigerator- Freezer,27.6,83.0,380.0,L,509.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000248,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BP242VD,Refrigerator- Freezer,22.2,65.0,244.0,L,404.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000249,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BP272VD,Refrigerator- Freezer,21.3,65.0,271.0,L,452.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000250,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BP292VD,Refrigerator- Freezer,23.1,65.0,295.0,L,452.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000251,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-YW590Y,Refrigerator- Freezer,37.8,109.0,540.0,L,544.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000254,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BV320X,Frost Free Refrigerator,28.2,90.0,290.0,L,373.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000255,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BV320G,Frost Free Refrigerator,28.2,90.0,290.0,L,373.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000256,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BC360X,Frost Free Refrigerator,30.6,90.0,322.0,L,375.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000257,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD APPLIANCES,Panasonic,NR-BV360G,Frost Free Refrigerator,30.3,90.0,322.0,L,375.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000258,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BV28CQ,Frost Free Refrigerator,27.9,90.0,255.0,L,341.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000259,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD APPLIANCES,Panasonic,NR-BV280X,Frost Free Refrigerator,27.9,90.0,255.0,L,341.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000266,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-TX461,Refrigerator- Freezer,31.8,75.0,405.0,L,466.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000289,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-DZ601V,Refrigerator- Freezer,39.0,110.0,550.0,L,512.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000389,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BQ211NS,Refrigerator,36.0,95.0,223.0,L,233.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000390,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BQ241NS,Refrigerator,36.0,95.0,256.0,L,261.0,2.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000425,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-AQ151NS,Refrigerator,15.0,60.0,148.0,L,312.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000426,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-AQ211NS,Refrigerator,21.0,60.0,214.0,L,320.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000427,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-AQ241NS,Refrigerator,21.3,60.0,244.0,L,359.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000428,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-AQ211VS,Refrigerator,15.6,60.0,214.0,L,432.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000452,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BQ211VS,Refrigerator,22.2,65.0,223.0,L,380.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000975,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BP242VS,Refrigerator- Freezer,26.4,75.0,244.0,L,338.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000976,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BP272VS,Refrigerator- Freezer,27.0,75.0,271.0,L,371.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000977,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BP292VS,Refrigerator- Freezer,28.5,75.0,295.0,L,398.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-001318,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-S621BB-PH,Frost Free Refrigerator- Freezer,42.0,150.0,570.0,L,550.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-001328,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BP243VE,Refrigerator- Freezer,22.2,65.0,244.0,L,404.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-001329,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BP273VE,Refrigerator- Freezer,21.3,65.0,271.0,L,452.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-001336,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BQ222VB,Refrigerator,23.1,70.0,226.0,L,388.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-001337,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BQ252VB,Refrigerator,21.6,75.0,258.0,L,448.0,5.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-001338,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BQ282VB,Refrigerator,23.1,70.0,284.0,L,478.0,5.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-001409,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BP293VM,Refrigerator- Freezer,28.5,75.0,295.0,L,398.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-001028,TRADEMASTER RESOURCES CORPORATION,EVEREST,ET2RN218IVB,Two-Door-Inverter- Frost Free,18.9,89.0,201.0,L,382.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001288,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVT560GW,Refrigerator,40.2,135.0,469.0,L,436.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0059-001287,VCY Sales Corporation,KAISER,FC2-24,DOUBLE DOOR INVERTER REFRIGERATOR,23.1,130.0,181.0,L,284.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-001454,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BX421H,Refrigerator- Freezer,25.5,99.0,376.0,L,539.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-001455,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BX471H,Refrigerator- Freezer,27.6,99.0,416.0,L,545.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-001453,SHARP (PHILS.) CORPORATION,SHARP,SJ-DL53DXS-RG,Refrigerator,15.9,90.0,151.0,L,298.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0091-001246,CAMEL APPLIANCES MANUFACTURING CORPORATION,Camel Appliances,CRF-BNF952V-SS,CRF-BNF952V-SS,22.2,77.0,251.0,L,411.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0091-001245,CAMEL APPLIANCES MANUFACTURING CORPORATION,Camel Appliances,CRF-BNF751V-SS,CRF-BNF751V-SS,18.9,89.0,201.0,L,378.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0039-001261,GTC-Aldis Philippines Inc.,HYUNDAI,HREF- MSBSMD183DG,Four Door Refrigerator,39.0,280.0,474.0,L,459.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-001412,AHAM CORPORATION,AMERICA N HOME,ARSBS- M25INV17BS,Refrigerator,48.3,200.0,460.0,L,393.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0029-000149,CH Meiling International Philippines Inc.,CHiQ,CSS20NII,CHiQ 20cu.ft. Side- by-Side Refrigerator,42.6,145.0,569.0,L,517.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001013,"TCL SUN, INC.",TCL,TRF-296INV/N,10.1cu./ft NO FROST INVERTER 2 DOOR,26.1,121.01,286.0,L,393.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001014,"TCL SUN, INC.",TCL,TRF-259INV/N,8.9cu./ft NO FROST INVERTER 2 DOOR,26.1,105.12,249.0,L,346.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001015,"TCL SUN, INC.",TCL,TRF-210INV/N,7.1cu./ft NO FROST INVERTER 2 DOOR,24.0,121.23,200.0,L,313.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001260,"TCL SUN, INC.",TCL,TR-190INV/DB,Inverter Single Door Fresh Pro,12.6,0.8,156.0,L,391.0,4.0,One-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-000037,TRADEMASTER RESOURCES CORPORATION,Everest,ETRSN608IV/C,ETRSN608IV/C,43.2,145.0,569.0,L,502.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-000981,FORTUNE BUDDIES CORPORATION,HANABISH I,HADDREF- 128SSINV,12.8 CUFT DOUBLE DOOR NO FROST INVERTER REFRIGERATOR,27.0,140.0,300.0,L,393.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-000988,FORTUNE BUDDIES CORPORATION,HANABISH I,HAMDDREF- 48BLK,4.8 CUFT DOUBLE DOOR REFRIGERATOR,21.6,140.0,135.9,L,230.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-001001,FORTUNE BUDDIES CORPORATION,HANABISH I,HADDREF-75,7.5 CUFT DOUBLE DOOR REFRIGERATOR,33.0,93.0,211.8,L,232.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-001030,FORTUNE BUDDIES CORPORATION,HANABISH I,HASREF-70S,7 CU FT SINGLE DOOR REFRIGERATOR,28.2,154.0,198.2,L,281.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-001031,FORTUNE BUDDIES CORPORATION,HANABISH I,HADDREF- 12INVBTM,12 CUFT NO FROST INVERTER DOUBLE DOOR REFRIGERATOR,30.6,110.0,280.0,L,358.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-001281,FORTUNE BUDDIES CORPORATION,HANABISH I,HADDREF- 70SSINV,7 CU FT INVERTER DOUBLE DOOR REFRIGERATOR,27.6,170.0,179.0,L,245.0,1.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000918,Excellence Appliance Technologies Inc.,FUJIDENZ O,INR-82S,INVERTER 2 DOOR NO FROST REFRIGERATOR REV.1,22.5,140.0,198.0,L,322.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0039-001244,GTC-Aldis Philippines Inc.,HYUNDAI,HREF- MTD9TMFDG,Two-Door Refrigerator,33.6,120.0,251.0,L,362.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001434,"TCL SUN, INC.",TCL,TRF-259INV/N,2D INVERTER NO FROST Rev. 01,27.3,120.0,249.0,L,331.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001435,"TCL SUN, INC.",TCL,TRF-259INV/NB,2D INVERTER NO FROST,27.3,120.0,249.0,L,331.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0066-000466,SUNTOUCH TECHNOLOGY CORPORATION,XTREME COOL,XCOOL-DD210ME,7.4 cu.ft Two Door Direct Cooling Refrigerator,25.8,97.0,200.0,L,273.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0066-000467,SUNTOUCH TECHNOLOGY CORPORATION,XTREME COOL,XCOOL- DD256NF07I,7.0 Cu. Ft No Frost Inverter Refrigerator,18.9,89.0,201.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0066-000468,SUNTOUCH TECHNOLOGY CORPORATION,XTREME COOL,XCOOL- DD256NF09I,9.0 Cu. Ft No Frost Inverter Refrigerator,23.4,77.0,251.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0066-000469,SUNTOUCH TECHNOLOGY CORPORATION,XTREME COOL,XCOOL- DD256NF12I,12.0 Cu. Ft No Frost Inverter Refrigerator,27.0,84.0,348.0,L,451.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000116,SHARP (PHILS.) CORPORATION,SHARP,SJ-FTS08AVS-SL,Refrigerator (Inverter),21.0,140.0,224.0,L,376.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000117,SHARP (PHILS.) CORPORATION,SHARP,SJ-FTS09AVS-SL,Refrigerator (Inverter),26.4,140.0,253.0,L,331.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000178,SHARP (PHILS.) CORPORATION,SHARP,SJ-FTS07AVS-SL,Refrigerator (Inverter),26.4,140.0,182.0,L,245.0,1.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000204,SHARP (PHILS.) CORPORATION,SHARP,SJ-UL217BS-SL,Refrigerator,24.9,140.0,206.0,L,290.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000260,SHARP (PHILS.) CORPORATION,SHARP,SJ-FLG16AVP-BK,Refrigerator (Inverter),37.2,220.0,401.0,L,405.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000294,SHARP (PHILS.) CORPORATION,SHARP,SJ-FTG15BVP-BK,Two Door Refrigerator ( No frost),30.6,144.0,394.0,L,451.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000308,SHARP (PHILS.) CORPORATION,SHARP,SJ-UL11AS-SL,"Refrigerator (Two Door, Direct cool)",33.0,130.0,311.0,L,345.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000324,SHARP (PHILS.) CORPORATION,SHARP,SJ-FTF525BVP-DS,"Refrigerator Inverter (No frost, Four Door)",42.6,190.0,525.0,L,490.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000325,SHARP (PHILS.) CORPORATION,SHARP,SJ-BLS20AVP-SL,Refrigerator(inverte r),43.2,240.0,521.0,L,464.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000357,SHARP (PHILS.) CORPORATION,SHARP,SJ-FTG18CVP-BK,Refrigerator Inverter No frost (Two door),32.4,162.0,516.0,L,596.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000472,SHARP (PHILS.) CORPORATION,SHARP,SJ-ND180BS-SH,Refrigerator ( Single Door),27.9,100.0,180.0,L,205.0,1.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000716,SHARP (PHILS.) CORPORATION,SHARP,SJ-ML70AS-SL,"Refrigerator (Two Door, Direct cool)",21.3,65.0,165.0,L,279.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000717,SHARP (PHILS.) CORPORATION,SHARP,SJ-ML80AS-SL,"Refrigerator (Two Door, Direct cool)",21.3,97.0,200.0,L,319.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000718,SHARP (PHILS.) CORPORATION,SHARP,SJ-ML200BS-SH,"Refrigerator (Two Door, Direct cool)",23.4,97.0,200.0,L,294.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000807,SHARP (PHILS.) CORPORATION,SHARP,SJ-VL80BP-SL,"Refrigerator Inverter, Two Door Direct Cooling",23.7,130.0,212.0,L,315.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000964,SHARP (PHILS.) CORPORATION,SHARP,SJ-ND160BS-SH,Refrigerator ( Single Door),25.5,100.0,162.0,L,200.0,1.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000969,SHARP (PHILS.) CORPORATION,SHARP,SJ-UL90AS-SL,"Refrigerator (Two Door, Direct cool)",35.4,130.0,252.0,L,251.0,2.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000989,SHARP (PHILS.) CORPORATION,SHARP,SJ-FTS08BVS-DS,Two Door Refrigerator ( No Frost Inverter),24.3,142.0,224.0,L,338.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000990,SHARP (PHILS.) CORPORATION,SHARP,SJ-FTS09BVS-DS,Two Door Refrigerator ( No Frost Inverter),27.9,142.0,253.0,L,333.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000991,SHARP (PHILS.) CORPORATION,SHARP,SJ-DL55BS-DS,Refrigerator ( Single Door),16.2,120.0,147.0,L,290.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000998,SHARP (PHILS.) CORPORATION,SHARP,SJ-VL70BP-SL,"Refrigerator (Two Door, Direct cool)Inverter",17.4,130.0,182.0,L,368.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000999,SHARP (PHILS.) CORPORATION,SHARP,SJ-VL217CP-SL,"Refrigerator (Two Door, Direct cool)Inverter",18.6,130.0,206.0,L,383.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-001019,SHARP (PHILS.) CORPORATION,SHARP,SJ-FTS11BVS-DS,Two Door Refrigerator ( No Frost Inverter),22.5,132.0,300.0,L,495.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-001020,SHARP (PHILS.) CORPORATION,SHARP,SJ-FTS13BVS-DS,Two Door Refrigerator ( No Frost Inverter),24.9,132.0,360.0,L,531.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-001021,SHARP (PHILS.) CORPORATION,SHARP,SJ-FTS07BVS-DS,Two Door Refrigerator ( No Frost Inverter),25.2,140.0,182.0,L,256.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-001022,SHARP (PHILS.) CORPORATION,SHARP,SJ-BLS20BVP-DS,Two Door Refrigerator Inverter No Frost (side by side),39.0,240.0,532.0,L,536.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-001038,SHARP (PHILS.) CORPORATION,SHARP,SJ-BLS24BVP-DS,Refrigerator- Freezer Inverter two door (side by side),54.6,180.0,600.0,L,451.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-001300,SHARP (PHILS.) CORPORATION,SHARP,SJ-FLS08CVP-NG,Two Door Inverter Refrigerator ( No Frost Bottom Freezer),20.1,140.0,230.0,L,445.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-001301,SHARP (PHILS.) CORPORATION,SHARP,SJ-FLS10CVP-NG,"Two Door Inverter Refrigerator ( No Frost, Bottom Freezer) )",25.5,140.0,293.0,L,426.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-001302,SHARP (PHILS.) CORPORATION,SHARP,SJ-FLS11CVP-NG,Two Door Inverter Refrigerator ( No Frost Bottom Freezer) ),25.8,140.0,323.0,L,478.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0113-001249,CARIAN PHILIPPINES INC,BRIKK,BH2D253LCR,REFRIGERATOR,27.3,150.0,228.0,L,294.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0113-001250,CARIAN PHILIPPINES INC,BRIKK,BH2D253LRD,REFRIGERATOR,27.3,150.0,228.0,L,294.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0113-001251,CARIAN PHILIPPINES INC,BRIKK,BH2D253LGN,REFRIGERATOR,27.3,150.0,228.0,L,294.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001432,"TCL SUN, INC.",TCL,TRF-210INV/N,2D INVERTER NO FROST Rev. 01,24.6,120.0,200.0,L,307.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001433,"TCL SUN, INC.",TCL,TRF-210INV/NB,2D INVERTER NO FROST,24.6,120.0,200.0,L,307.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001436,"TCL SUN, INC.",TCL,TRF-296INV/N,2D INVERTER NO FROST Rev. 01,30.3,120.0,286.0,L,344.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001437,"TCL SUN, INC.",TCL,TRF-296INV/NB,2D INVERTER NO FROST,30.3,120.0,286.0,L,344.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001439,Excellence Appliance Technologies Inc.,FUJIDENZ O,INR-65HS,INVERTER TWO DOOR NO FROST REFRIGERATOR,16.8,130.0,181.0,L,373.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001440,Excellence Appliance Technologies Inc.,FUJIDENZ O,IRD-90MS,INVERTER TWO DOOR DRIECT COOL REFRIGERATOR,24.3,87.0,231.0,L,365.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001243,Excellence Appliance Technologies Inc.,FUJIDENZ O,IRS-68PGD,INVERTER DIRECT COOL REFRIGERATOR,22.2,60.0,177.3,L,258.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-001263,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RS57DG4000M9,Refrigerator- Freezer,49.5,150.0,583.0,L,451.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-001264,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RS57DG4000B4,Refrigerator- Freezer,49.5,150.0,583.0,L,451.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0050-000942,CYA INDUSTRIES INC.,FABRIANO,FBFG12SL-I,Refrigerator,29.7,170.0,335.0,L,413.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0050-000950,CYA INDUSTRIES INC.,FABRIANO,FMDG17BL-I,Refrigerator,51.3,220.0,485.0,L,354.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0050-001215,CYA INDUSTRIES INC.,FABRIANO,FDCH11SL-I,Refrigerator,20.1,130.0,304.0,L,548.0,5.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0050-001216,CYA INDUSTRIES INC.,FABRIANO,FDCH07SL-I,Refrigerator,18.3,130.0,206.0,L,389.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0050-001233,CYA INDUSTRIES INC.,FABRIANO,FNFH06SL-I,Refrigerator,22.2,130.0,181.0,L,219.0,1.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0050-001234,CYA INDUSTRIES INC.,FABRIANO,FSSH15SL-I,Refrigerator,33.3,150.0,442.0,L,506.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0050-001235,CYA INDUSTRIES INC.,FABRIANO,FSSH19SL-I,Refrigerator,38.4,118.0,532.0,L,535.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0050-001236,CYA INDUSTRIES INC.,FABRIANO,FNFH07SL-I,Refrigerator,22.2,140.0,197.0,L,329.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0050-001237,CYA INDUSTRIES INC.,FABRIANO,FNFH09SL-I,Refrigerator,24.0,140.0,247.0,L,362.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0050-001238,CYA INDUSTRIES INC.,FABRIANO,FBFH10SL-I,Refrigerator,26.4,140.0,293.0,L,411.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0050-001239,CYA INDUSTRIES INC.,FABRIANO,FBFH12SL-I,Refrigerator,26.4,140.0,347.0,L,496.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001438,"TCL SUN, INC.",TCL,TRF-INV436BMSB,TRF-INV436BMSB,32.4,190.0,416.0,L,465.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-001121,FORTUNE BUDDIES CORPORATION,HANABISH I,HASREF-70S-37L,7 CUFT SINGLE DOOR REFRIGERATOR,17.1,64.0,198.0,L,370.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001023,Haier Electrical Appliances Philippines Inc.,Haier,HR-168,Refrigerator Rev 1,21.6,125.0,145.0,L,215.0,1.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001024,Haier Electrical Appliances Philippines Inc.,Haier,HR-198,Refrigerator Rev 1,23.7,125.0,165.0,L,220.0,1.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001025,Haier Electrical Appliances Philippines Inc.,Haier,HR-IV168,Refrigerator Rev 1,17.7,125.0,145.0,L,260.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001026,Haier Electrical Appliances Philippines Inc.,Haier,HR-IV198,Refrigerator Rev 1,19.2,125.0,165.0,L,273.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001027,Haier Electrical Appliances Philippines Inc.,Haier,HR-IV218,Refrigerator Rev 1,21.0,155.0,180.0,L,271.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001258,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVT560MG,Refrigerator,40.2,135.0,469.0,L,436.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001262,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVF320MG,Refrigerator,28.5,98.0,318.0,L,411.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000317,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT25M4033DX,Refrigerator- Freezer,34.8,100.0,256.0,L,255.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000318,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT25FARBDUT,Refrigerator- Freezer,34.8,100.0,256.0,L,255.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000319,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT20K300AS8,Refrigerator- Freezer,29.4,100.0,208.0,L,253.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000320,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT20FARVDSA,Refrigerator- Freezer,29.4,100.0,208.0,L,253.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000335,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT22FARBDS9,Refrigerator- Freezer,33.0,100.0,236.0,L,251.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000336,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT22M4033UT,Refrigerator- Freezer,33.0,100.0,236.0,L,251.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000337,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT22FARBDUT,Refrigerator- Freezer,33.0,100.0,236.0,L,251.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000482,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RS52B3000M9/TC,Refrigerator- freezer,48.9,170.0,516.0,L,404.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000483,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RS52B3000B4/TC,Refrigerator- freezer,48.9,170.0,516.0,L,404.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000901,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT31CB564422,Refrigerator- freezer,28.8,120.0,305.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-001056,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RF48A4010B4/TC,RF48A4010B4/TC,43.2,110.0,488.0,L,425.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000920,Excellence Appliance Technologies Inc.,FUJIDENZ O,INR-128S,INVERTER 2 DOOR NO FROST REFRIGERATOR REV.1,26.1,140.0,334.0,L,452.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000968,Excellence Appliance Technologies Inc.,WHIRLPO OL,6WBN958 SV,NO FROST REFRIGERATOR,24.9,180.0,239.0,L,325.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000970,Excellence Appliance Technologies Inc.,WHIRLPO OL,6WBN858 SV,NO FROST REFRIGERATOR,27.0,180.0,220.0,L,281.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000070,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVD340H,Refrigerator,24.6,130.0,248.0,L,348.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000071,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVD450H,Refrigerator,20.7,130.0,304.0,L,529.0,5.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000107,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVD280H,Refrigerator,18.3,130.0,206.0,L,385.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000139,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IV220VNF,Refrigerator,23.4,77.0,211.0,L,330.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000140,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IV230VN,Refrigerator,25.8,125.0,235.0,L,327.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000141,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IV230VNF,Refrigerator,25.5,73.8,235.0,L,329.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000142,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IV260VN,Refrigerator,27.6,125.0,270.0,L,348.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000143,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IV260VNF,Refrigerator,27.6,73.8,270.0,L,350.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000144,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVB298VN,Refrigerator,27.3,120.0,260.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000145,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVB338VN,Refrigerator,28.5,120.0,292.0,L,393.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000146,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVB378VN,Refrigerator,30.3,120.0,324.0,L,400.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000169,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IV300T,Refrigerator,31.5,130.0,291.0,L,338.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000171,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IV330T,Refrigerator,32.7,130.0,312.0,L,342.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000175,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IV320T,Refrigerator,27.6,100.0,333.0,L,437.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000176,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IV360T,Refrigerator,28.5,100.0,357.0,L,448.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000971,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IV600SBS (MB),Refrigerator,51.9,200.0,528.0,L,390.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000102,Haier Electrical Appliances Philippines Inc.,Haier,HRF-D280H,Refrigerator,21.9,100.0,206.0,L,324.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000103,Haier Electrical Appliances Philippines Inc.,Haier,HRF-D340H,Refrigerator,29.7,80.0,248.0,L,291.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000104,Haier Electrical Appliances Philippines Inc.,Haier,HRF-D450H,Refrigerator,30.9,105.0,304.0,L,354.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000105,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVD200H,Refrigerator,18.9,130.0,151.0,L,290.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000106,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVD230H,Refrigerator,20.4,130.0,181.0,L,319.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001431,Excellence Appliance Technologies Inc.,FUJIDENZ O,ISR-17WSS,INVERTER SIDE BY SIDE REFRIGERATOR WITH WATER DISPENSER,40.2,150.0,450.0,L,428.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000943,Excellence Appliance Technologies Inc.,FUJIDENZ O,IRD-80MS,INVERTER TWO DOOR DIRECT COOL REV.1,18.3,84.0,200.0,L,386.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000957,Excellence Appliance Technologies Inc.,FUJIDENZ O,INR-70MS,INVERTER NO FROST TWO DOOR REFRIGERATOR,17.1,89.0,201.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000958,Excellence Appliance Technologies Inc.,FUJIDENZ O,RDD-50S,TWO DOOR DIRECT COOL REFRIGERATOR REV.1,16.2,120.0,125.0,L,271.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000959,Excellence Appliance Technologies Inc.,FUJIDENZ O,RDD-60S,TWO DOOR DIRECT COOL REFRIGERATOR REV.1,21.9,125.0,134.0,L,251.0,2.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000963,Excellence Appliance Technologies Inc.,FUJIDENZ O,IRD-90HS,INVERTER TWO DOOR DIRECT COOL REFRIGERATOR,24.0,130.0,248.0,L,373.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001416,"LG Electronics Philippines, Inc.",LG,RVT-B093DG,Refrigerator- Freezer,27.9,80.0,243.0,L,309.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001417,"LG Electronics Philippines, Inc.",LG,RVT-B093MC,Refrigerator- Freezer,27.9,80.0,243.0,L,309.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001427,"LG Electronics Philippines, Inc.",LG,RVT-B083WBC,Refrigerator- Freezer,27.9,80.0,217.0,L,277.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0198-001425,Europrince Philippines Corporation,Eurotek,ER-502M,2 Door Direct Cool Non Inverter Refrigerator,21.6,75.0,138.0,L,241.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-001186,TRADEMASTER RESOURCES CORPORATION,EVEREST,ET4D151NI,Frost Free Refrigerator,42.9,123.0,415.0,L,399.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000949,Excellence Appliance Technologies Inc.,FUJIDENZ O,IBM-12SS2,Inverter Bottom Mount Refrigerator REV.1,26.7,140.0,323.0,L,452.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0030-001423,MULSONS TRADING CORPORATION,SUMMIT,SR-12NI,Refrigerator (Two Door/Inverter Frost- Free),27.0,84.0,348.0,L,452.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001220,"TCL SUN, INC.",TCL,TRF-248INV/N,8.8cu./ft NO FROST INVERTER 2 DOOR,26.4,140.0,248.0,L,336.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001225,"TCL SUN, INC.",TCL,TRF-334INV/N,11.8cu./ft NO FROST INVERTER 2 DOOR,32.1,140.0,334.0,L,365.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001419,Haier Electrical Appliances Philippines Inc.,Haier,HRF- IVT600GWIU1,Refrigerator,44.4,191.0,487.0,L,416.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0030-001421,MULSONS TRADING CORPORATION,SUMMIT,SR-07DI,Refrigerator (Two Door/Direct cool Inverter),18.0,88.0,200.0,L,373.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0030-001422,MULSONS TRADING CORPORATION,SUMMIT,SR-08DI,Refrigerator (Two Door/Direct cool Inverter),24.3,87.0,231.0,L,365.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0198-001418,Europrince Philippines Corporation,Eurotek,ER-236IR,2 Door Direct Cool Inverter Refrigerator,27.3,87.0,231.0,L,335.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000108,"MONDO CUCINA, INC.",SMEG,FAB28RDGC5,REFRIGERATOR,17.1,202.0,270.0,L,465.0,4.0,One-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001185,"TCL SUN, INC.",TCL,TRF-INV560CDSB,4D INVERTER NO- FROST,36.6,196.0,528.0,L,542.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001194,"TCL SUN, INC.",TCL,TRF-198INV/N,7.0cu./ft NO FROST INVERTER 2 DOOR,21.3,140.0,198.0,L,353.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0050-001396,CYA INDUSTRIES INC.,Frigidaire,FR-MD17HBBS,Multi Door Refrigerator,40.2,180.0,466.0,L,451.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0050-001397,CYA INDUSTRIES INC.,Frigidaire,FR-MD15HBBS,Multi Door Refrigerator,40.5,180.0,424.0,L,401.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0050-001398,CYA INDUSTRIES INC.,Frigidaire,FR-BI18HBBS,Slot In Refrigerator,36.6,150.0,505.0,L,544.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0050-001400,CYA INDUSTRIES INC.,Frigidaire,FR-SS16HBBS,Side By Side Refrigerator,40.2,150.0,442.0,L,413.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0050-001401,CYA INDUSTRIES INC.,Frigidaire,FR-NF15HBBS,No Frost Refrigerator,20.4,140.0,415.0,L,565.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0050-001402,CYA INDUSTRIES INC.,Frigidaire,FR-BF08HBBS,Bottom Freezer Refrigerator,23.1,63.0,230.0,L,384.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-001408,"MONDO CUCINA, INC.",SMEG,CB174DTNPH,REFRIGERATOR - FREEZER,28.2,180.0,237.0,L,307.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001173,Excellence Appliance Technologies Inc.,WHIRLPO OL,WF2B290,INVERTER NO FROST REFRIGERATOR BOTTOM MOUNT,27.6,120.0,292.0,L,386.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001174,Excellence Appliance Technologies Inc.,WHIRLPO OL,WF2T255,INVERTER NO FROST REFRIGERATOR,23.4,130.0,251.0,L,365.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-000980,FORTUNE BUDDIES CORPORATION,HANABISH I,HADDREF- 78SSINV,7.8 CUFT INVERTER DOUBLE DOOR NO FROST REFRIGERATOR,25.2,155.0,195.0,L,280.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-000985,FORTUNE BUDDIES CORPORATION,HANABISH I,HADDREF- 98SSINV,9.8CUFT DOUBLE DOOR NO FROST INVERTER REFRIGERATOR,27.0,90.0,229.0,L,300.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-000986,FORTUNE BUDDIES CORPORATION,HANABISH I,HADDREF- 80DCINV,8 CUFT DOUBLE DOOR INVERTER REFRIGERATOR,27.6,130.0,226.0,L,293.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-000992,FORTUNE BUDDIES CORPORATION,HANABISH I,HASBSREF- 18SSINV,18 CUFT NO FROST INVERTER SIDE BY SIDE REFRIGERATOR,40.2,150.0,410.0,L,385.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-001193,FORTUNE BUDDIES CORPORATION,HANABISH I,HADDREF- 70DCINV,7 CU FT INVERTER DOUBLE DOOR REFRIGERATOR,22.5,130.0,198.0,L,336.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-001204,FORTUNE BUDDIES CORPORATION,HANABISH I,HASREF- 60HMBLK,6 CU FT SINGLE DOOR REFRIGERATOR,18.6,100.0,156.0,L,279.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001413,"LG Electronics Philippines, Inc.",LG,RVT-B101PS,Refrigerator- Freezer,28.8,80.0,266.0,L,324.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001414,"LG Electronics Philippines, Inc.",LG,RVT-B101MC,Refrigerator- Freezer,28.8,80.0,266.0,L,324.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001415,"LG Electronics Philippines, Inc.",LG,RVT-B101DGC,Refrigerator- Freezer,28.8,80.0,266.0,L,324.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-001405,TRADEMASTER RESOURCES CORPORATION,EVEREST,ET2RN181DIV,Frost Free Refrigerator,20.4,130.0,181.0,L,327.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001341,"LG Electronics Philippines, Inc.",LG,RVT-L174MC,Refrigerator - Freezer,42.3,85.0,459.0,L,380.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000063,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IV550MD,Refrigerator,42.6,120.0,456.0,L,400.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000072,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IV250VNU (BS),Refrigerator,26.7,89.0,245.0,L,330.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000073,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IV290VNU (BS),Refrigerator,27.9,87.0,283.0,L,363.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000074,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVB298VNF (BS),Refrigerator,26.1,100.0,260.0,L,391.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000075,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVB338VNF (BS),Refrigerator,27.9,100.0,292.0,L,403.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000076,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVB378VNF (BS),Refrigerator,31.5,103.0,324.0,L,389.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001183,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVT560MC,Refrigerator,40.2,135.0,469.0,L,436.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001184,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVB299SL,Refrigerator,30.6,90.0,260.0,L,350.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000919,Excellence Appliance Technologies Inc.,FUJIDENZ O,INR-100S,INVERTER 2 DOOR NO FROST REFRIGERATOR REV.1,27.3,140.0,248.0,L,322.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001176,Excellence Appliance Technologies Inc.,WHIRLPO OL,WF2T203,INVERTER NO FORST REFRIGERATOR,19.8,130.0,205.0,L,354.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001177,Excellence Appliance Technologies Inc.,WHIRLPO OL,WF2T325,INVERTER NO FROST REFRIGERATOR,27.3,150.0,326.0,L,418.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001051,Excellence Appliance Technologies Inc.,FUJIDENZ O,INR-83HS,INVERTER TWO DOOR NO FROST REFRIGERATOR,19.2,140.0,197.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001052,Excellence Appliance Technologies Inc.,FUJIDENZ O,INR-103HS,INVERTER TWO DOOR NO FROST REFRIGERATOR,22.8,140.0,247.0,L,381.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0198-001386,Europrince Philippines Corporation,Eurotek,ER-851S,1 Door Direct Cool Refrigerator,20.1,125.0,227.0,L,361.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0198-001387,Europrince Philippines Corporation,Eurotek,ESS-222IN,2 Door Side By Side No Frost Inverter Refrigerator,40.2,160.0,587.0,L,485.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001154,"TCL SUN, INC.",TCL,TRF-230PH,2D NON- INVERTER DEFROST,27.6,195.5,211.0,L,297.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001155,"TCL SUN, INC.",TCL,TRF-230INV/D,2D INVERTER DEFROST,23.1,172.5,211.0,L,354.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001156,"TCL SUN, INC.",TCL,TRF-230INV/D-B,2D INVERTER DEFROST,23.1,172.5,211.0,L,354.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001158,"TCL SUN, INC.",TCL,TRF-H360INV/NB,2D INVERTER NO- FROST,30.3,150.0,334.0,L,394.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001168,"TCL SUN, INC.",TCL,TRF-H260INV/NB,2D INVERTER NO- FROST,27.0,150.0,247.0,L,320.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001170,"TCL SUN, INC.",TCL,TRF-H199INV/NB,2D INVERTER NO- FROST,19.5,150.0,182.0,L,338.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0198-001384,Europrince Philippines Corporation,Eurotek,ER-551S,1 Door Direct Cool Refrigerator,14.7,115.0,149.0,L,321.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0198-001385,Europrince Philippines Corporation,Eurotek,ER-701S,1 Door Direct Cool Refrigerator,19.8,120.0,185.0,L,303.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000898,Haier Electrical Appliances Philippines Inc.,Haier,HRF-D200H,Refrigerator,23.4,120.0,151.0,L,232.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000899,Haier Electrical Appliances Philippines Inc.,Haier,HRF-D230H,Refrigerator,27.3,120.0,181.0,L,237.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001219,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVT510GB,Refrigerator,44.7,165.0,405.0,L,340.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001149,"TCL SUN, INC.",TCL,TRF-INV430CDGL,4D INVERTER NO FROST,34.8,186.0,395.0,L,435.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001150,"TCL SUN, INC.",TCL,TRF-INV430CDSS,4D INVERTER NO FROST,34.8,186.0,395.0,L,435.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001157,"TCL SUN, INC.",TCL,TRF-H360INV/N,2D INVERTER NO- FROST,30.3,150.0,334.0,L,394.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001169,"TCL SUN, INC.",TCL,TRF-H199INV/N,2D INVERTER NO- FROST,19.5,150.0,182.0,L,338.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001171,"TCL SUN, INC.",TCL,TRF-H220INV/N,2D INVERTER NO- FROST,21.9,150.0,198.0,L,324.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001172,"TCL SUN, INC.",TCL,TRF-H220INV/NB,2D INVERTER NO- FROST,21.9,150.0,198.0,L,324.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-001373,TRADEMASTER RESOURCES CORPORATION,EVEREST,ET4D151IVN,Frost Free- Refrigerator,42.6,200.0,407.0,L,371.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0198-001382,Europrince Philippines Corporation,Eurotek,ER-265IN,2 Door No Frost Inverter Refrigerator,22.8,77.0,251.0,L,391.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0012-001389,Beko Pilipinas Corporation,BEKO,GNO52251HFSKP H,Multi-door Side by Side Refrigerator,36.9,180.0,522.0,L,542.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0198-001383,Europrince Philippines Corporation,Eurotek,ER-365IN,2 Door No Frost Inverter Refrigerator,27.0,84.0,348.0,L,451.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-001388,FORTUNE BUDDIES CORPORATION,HANABISH I,HHMBTFR-90INV,9 CU FT FROST FREE INVERTER DOUBLE DOOR REFRIGERATOR,20.1,160.0,230.0,L,452.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001390,"LG Electronics Philippines, Inc.",LG,RVT-B083MC,Refrigerator- Freezer,27.9,80.0,217.0,L,277.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001391,"LG Electronics Philippines, Inc.",LG,RVT-B083PS,Refrigerator- Freezer,27.9,80.0,217.0,L,277.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001392,"LG Electronics Philippines, Inc.",LG,RVT-B083DGC,Refrigerator- Freezer,27.9,80.0,217.0,L,277.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001375,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVS580MC,Refrigerator,36.9,150.0,569.0,L,596.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001376,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVT600GB,Refrigerator,43.2,140.0,529.0,L,441.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001377,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVT600GBIU1,Refrigerator,48.6,140.0,522.0,L,392.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001379,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVF460MC,Refrigerator,32.4,130.0,455.0,L,495.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001380,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVF490GBIU1,Refrigerator,33.6,130.0,480.0,L,500.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0198-001381,Europrince Philippines Corporation,Eurotek,ER-213IR,2 Door Inverter Refrigerator,18.3,84.0,200.0,L,386.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0198-001371,Europrince Philippines Corporation,Eurotek,ER-228IN,2 Door No Frost Inverter,20.1,89.0,201.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-001370,"LG Electronics Philippines, Inc.",LG,RVS-B200MC,Refrigerator- Freezer,43.2,170.0,519.0,L,462.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0074-001063,Collins International Trading Corporation,Dowell,INF-360BF,Dowell Inverter Refrigerator,25.5,160.0,327.0,L,475.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0074-001266,Collins International Trading Corporation,Dowell,TDR-206I,Dowell Refrigerator,18.6,130.0,206.0,L,381.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0074-001268,Collins International Trading Corporation,Dowell,TDR-311I,Dowell Refrigerator,20.4,130.0,304.0,L,527.0,5.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-001354,TRADEMASTER RESOURCES CORPORATION,EVEREST,ET2RX231IV,Two-Door Direct Cooling Refrigerator,24.3,87.0,231.0,L,367.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-001355,TRADEMASTER RESOURCES CORPORATION,EVEREST,ETR173IV,Single Door- Direct Cooling Refrigerator,17.7,100.0,173.0,L,322.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-001356,TRADEMASTER RESOURCES CORPORATION,EVEREST,ETRSNA472DIV,Frost Free- Refrigerator,40.2,150.0,442.0,L,413.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-001358,TRADEMASTER RESOURCES CORPORATION,EVEREST,ET2RXNB253DIV,Frost Free Refrigerator,27.3,140.0,253.0,L,342.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000804,Haier Electrical Appliances Philippines Inc.,Haier,HRF-D340H,Refrigerator,29.7,130.0,248.0,L,291.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000805,Haier Electrical Appliances Philippines Inc.,Haier,HRF-D450H,Refrigerator,30.9,130.0,304.0,L,354.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000868,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVF198,Refrigerator,23.4,130.0,181.0,L,282.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000869,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVF228,Refrigerator,24.3,170.0,197.0,L,292.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000870,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVF268,Refrigerator,27.9,170.0,247.0,L,311.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000245,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RL4013EBASL,Refrigerator- Freezer,36.9,210.0,427.0,L,427.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000247,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RL40A3SBAB1,Refrigerator- freezer,38.1,200.0,424.0,L,411.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000296,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RB27N4020S9,Refrigerator- Freezer,34.8,100.0,280.0,L,303.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000297,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RB30N4020S9,Refrigerator- freezer,33.6,100.0,310.0,L,341.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000298,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT29K503NB1,Refrigerator- Freezer,33.0,120.0,305.0,L,328.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000299,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT29K503NS9,Refrigerator- freezer,33.0,120.0,305.0,L,328.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000902,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT31CB56448C,Refrigerator- freezer,28.8,120.0,305.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-001140,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT20K300AS8,Refrigerator- Freezer rev. 1,29.4,100.0,208.0,L,253.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001090,Excellence Appliance Technologies Inc.,WHIRLPO OL,6WM16NIHGG,INVERTER FRENCH DOOR REFRIGERATOR REV.1,43.5,180.0,412.0,L,374.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000654,Excellence Appliance Technologies Inc.,WHIRLPO OL,6WFD16NIKGG,Inverter Multi-Door Refrigerator,44.1,200.0,416.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001132,Excellence Appliance Technologies Inc.,FUJIDENZ O,IBM-80MS,TWO DOOR DIRECT COOL INVERTER BOTTOM MOUNT REFRIGERATOR,19.2,90.0,227.0,L,446.0,5.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0091-000818,CAMEL APPLIANCES MANUFACTURING CORPORATION,CAMEL,CRF-BDC752-SS,Refrigerator,25.8,97.0,200.0,L,273.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001367,Concepcion Durables Inc,CONDURA,CSD67MNi,CON DC 6.7 SD MN INV CLOUD GRAY,18.3,95.0,190.0,L,321.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0033-000433,DAVAO CITIHARDWARE INC.,BOSTON BAY,RBH12.25-0321,RBH12.25-0321,28.5,140.0,347.0,L,450.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0033-000434,DAVAO CITIHARDWARE INC.,BOSTON BAY,RBH19.8-0320SBS,RBH19.8-0320SBS,45.3,118.0,532.0,L,450.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0033-000514,DAVAO CITIHARDWARE INC.,BOSTON BAY,RCRBH16.5- 0921MD,RCRBH16.5- 0921MD,46.2,180.0,466.0,L,393.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0033-000917,DAVAO CITIHARDWARE INC.,BOSTON BAY,RBH15.6-0321SBS,RBH15.6-0321SBS,45.3,150.0,442.0,L,371.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001141,Excellence Appliance Technologies Inc.,FUJIDENZ O,IRD-65MS,TWO DOOR DIRECT COOL INVERTER REFRIGERATOR,15.6,90.0,170.0,L,363.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0086-000759,LINTON INCORPORATED,EZY,EZ-127a BLACK,EZY 2DOOR REF EZ-127a,19.2,100.0,124.0,L,238.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0086-000760,LINTON INCORPORATED,EZY,EZ-127a WHITE,EZY 2DOOR REF EZ-127a,19.2,100.0,124.0,L,238.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0086-000761,LINTON INCORPORATED,EZY,EZ-127a GOLD,EZY 2DOOR REF EZ-127a,19.2,100.0,124.0,L,238.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0086-000762,LINTON INCORPORATED,EZY,EZ-127a BURGUNDY,EZY 2DOOR REF EZ-127a,19.2,100.0,124.0,L,238.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-000806,TRADEMASTER RESOURCES CORPORATION,EVEREST,ETR155L/H,Single- Door (Non- Inverter) REV 1,21.6,90.0,151.0,L,227.0,2.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000734,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IV600SBS (CG),Refrigerator,51.9,200.0,528.0,L,390.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000754,Haier Electrical Appliances Philippines Inc.,Haier,HRF-D340H,Refrigerator Rev 1,36.9,130.0,252.0,L,238.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000755,Haier Electrical Appliances Philippines Inc.,Haier,HRF-D450H,Refrigerator Rev 1,41.1,130.0,311.0,L,270.0,2.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001125,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVT560GB,Refrigerator,40.2,135.0,469.0,L,436.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001126,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVT560GC,Refrigerator,40.2,135.0,469.0,L,436.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001127,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IVB339MG,Refrigerator,28.2,100.0,292.0,L,401.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-000884,AHAM CORPORATION,AMERICA N HOME,ARTM-HINV7618B,Refrigerator,24.0,140.0,198.0,L,296.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-000885,AHAM CORPORATION,AMERICA N HOME,ARTM-HINV9518B,Refrigerator,26.7,140.0,248.0,L,333.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-001120,AHAM CORPORATION,AMERICA N HOME,ARTM-7505S,"Refrigerator ""rev.1""",25.2,150.0,204.0,L,280.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-001128,AHAM CORPORATION,AMERICA N HOME,AHR- MSBS20INV23,Refrigerator,51.9,170.0,510.0,L,423.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-001352,FORTUNE BUDDIES CORPORATION,HANABISH I,HASREF-70INV,7 CU FT INVERTER SINGLE DOOR REFRIGERATOR,15.6,95.0,190.0,L,386.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-001353,FORTUNE BUDDIES CORPORATION,HANABISH I,HAMDDREF-60,6 CU FT DOUBLE DOOR REFRIGERATOR,26.1,90.0,168.0,L,232.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0086-000726,LINTON INCORPORATED,EZY,EZ-178a BLACK,EZY 2DOOR REF EZ-178a,24.3,110.0,181.0,L,321.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0086-000757,LINTON INCORPORATED,EZY,EZ-178a WHITE,EZY 2DOOR REF EZ-178a,24.3,110.0,181.0,L,321.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0086-000758,LINTON INCORPORATED,EZY,EZ-178a GOLD,EZY 2DOOR REF EZ-178a,24.3,110.0,181.0,L,321.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000701,Excellence Appliance Technologies Inc.,FUJIDENZ O,RSD60PGDBT,SINGLE DOOR DIRECT COOL REFRIGERATOR,19.2,95.0,141.5,L,271.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000702,Excellence Appliance Technologies Inc.,FUJIDENZ O,RSD68PGDBT,SINGLE DOOR DIRECT COOL REFRIGERATOR,21.6,95.0,173.0,L,276.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000065,"MONDO CUCINA, INC.",SMEG,FAB32RCR5,REFRIGERATOR,21.6,275.0,331.0,L,425.0,4.0,Frost Free,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000091,"MONDO CUCINA, INC.",SMEG,FAB32RBL5,REFRIGERATOR,21.6,275.0,331.0,L,425.0,4.0,Two-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000093,"MONDO CUCINA, INC.",SMEG,FAB32RRD5,REFRIGERATOR,21.6,275.0,331.0,L,425.0,4.0,Two-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000094,"MONDO CUCINA, INC.",SMEG,FAB32RPK5,REFRIGERATOR,21.6,275.0,331.0,L,425.0,4.0,Two-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000095,"MONDO CUCINA, INC.",SMEG,FAB32RPB5,REFRIGERATOR,21.6,275.0,331.0,L,425.0,4.0,Two-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000096,"MONDO CUCINA, INC.",SMEG,FAB32RPG5,REFRIGERATOR,21.6,275.0,331.0,L,425.0,4.0,Two-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000097,"MONDO CUCINA, INC.",SMEG,FAB32RBE5,REFRIGERATOR,21.6,275.0,331.0,L,425.0,4.0,Two-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000271,"MONDO CUCINA, INC.",SMEG,FAB32ROR5,REFRIGERATOR,21.6,275.0,331.0,L,425.0,4.0,Two-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000078,"MONDO CUCINA, INC.",SMEG,FAB28ROR5,REFRIGERATOR,17.1,202.0,270.0,L,465.0,4.0,One-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000267,"MONDO CUCINA, INC.",SMEG,FAB28RYW5,REFRIGERATOR,17.1,202.0,270.0,L,465.0,4.0,One-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000064,"MONDO CUCINA, INC.",SMEG,FAB28RCR5,REFRIGERATOR,17.1,202.0,270.0,L,465.0,4.0,One-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000077,"MONDO CUCINA, INC.",SMEG,FAB28RBL5,REFRIGERATOR,17.1,202.0,270.0,L,465.0,4.0,One-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000079,"MONDO CUCINA, INC.",SMEG,FAB28RPK5,REFRIGERATOR,17.1,202.0,270.0,L,465.0,4.0,One-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000080,"MONDO CUCINA, INC.",SMEG,FAB28RPB5,REFRIGERATOR,17.1,202.0,270.0,L,465.0,4.0,One-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000081,"MONDO CUCINA, INC.",SMEG,FAB28RPG5,REFRIGERATOR,17.1,202.0,270.0,L,465.0,4.0,One-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000082,"MONDO CUCINA, INC.",SMEG,FAB28RRD5,REFRIGERATOR,17.1,202.0,270.0,L,465.0,4.0,One-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000164,"MONDO CUCINA, INC.",SMEG,FAB28RBE5,REFRIGERATOR,17.1,202.0,270.0,L,465.0,4.0,One-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000270,"MONDO CUCINA, INC.",SMEG,FAB28RDUJ5,REFRIGERATOR,17.1,202.0,270.0,L,465.0,4.0,One-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0091-000927,CAMEL APPLIANCES MANUFACTURING CORPORATION,CAMEL,CRF-BDC501-SS,REFRIGERATOR,19.5,65.0,138.0,L,256.0,2.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0091-000928,CAMEL APPLIANCES MANUFACTURING CORPORATION,CAMEL,CRF-BDC601-SS,REFRIGERATOR,22.5,70.0,168.0,L,259.0,2.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-001079,FORTUNE BUDDIES CORPORATION,HANABISH I,HAMDDREF-49SS,4.9 CUFT DOUBLE DOOR REFRIGERATOR,21.0,125.0,138.7,L,252.0,2.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001350,Haier Electrical Appliances Philippines Inc.,Haier,HR-168,Refrigerator Rev 2,18.6,125.0,145.0,L,250.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-001351,Haier Electrical Appliances Philippines Inc.,Haier,HR-198,Refrigerator Rev 2,18.6,125.0,165.0,L,281.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0033-000431,DAVAO CITIHARDWARE INC.,BOSTON BAY,RBH9.5-0320,RBH9.5-0320,34.8,140.0,248.0,L,251.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000180,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT46K6651BS,Refrigerator- Freezer,39.3,120.0,455.0,L,413.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000181,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT50K6351BS,Refrigerator- Freezer,39.9,120.0,504.0,L,452.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000185,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT50K6251B1,Refrigerator- Freezer,39.9,120.0,504.0,L,452.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000186,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT46K6651B1,Refrigerator- Freezer,39.3,120.0,455.0,L,413.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000214,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT38K5042UT,Refrigerator- Freezer,36.0,120.0,384.0,L,377.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000226,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT29K5132SL,Refrigerator- Freezer,28.5,120.0,299.0,L,373.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000227,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT29K5032UT,Refrigerator- Freezer,28.5,120.0,299.0,L,373.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000228,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT29K5032SL,Refrigerator- Freezer,28.5,120.0,299.0,L,373.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000229,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT35K5532SL,Refrigerator- Freezer,34.5,120.0,364.0,L,376.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000230,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT29K5032B1,Refrigerator- Freezer,28.5,120.0,299.0,L,373.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000234,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT32K5032SL,Refrigerator- Freezer,30.0,120.0,320.0,L,376.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000235,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT32K5032S9,Refrigerator- Freezer,30.0,120.0,320.0,L,376.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000876,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT35CG5444B1,Refrigerator- freezer,33.0,120.0,348.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000877,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT35CG5444S9,Refrigerator- freezer,33.0,120.0,348.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000878,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT38CB66228A,Refrigerator- freezer,37.8,120.0,393.0,L,371.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000879,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT38CB66228C,Refrigerator- freezer,37.8,120.0,393.0,L,371.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000880,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT42CG6442B1,Refrigerator- freezer,39.6,120.0,415.0,L,371.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000881,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT42CG6422S9,Refrigerator- freezer,39.6,120.0,415.0,L,371.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000893,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT47CB66448J,Refrigerator- freezer,36.3,120.0,465.0,L,453.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000894,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT47CB664422,Refrigerator- freezer,36.3,120.0,465.0,L,453.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000900,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT31CB5624C2,Refrigerator- freezer,28.8,120.0,305.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000903,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT31CG5424S9,Refrigerator- freezer,28.8,120.0,305.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000904,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT31CG5424B1,Refrigerator- freezer,28.8,120.0,305.0,L,372.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0086-000723,LINTON INCORPORATED,EZY,EZ-210a GOLD,EZY 2DOOR REF EZ-210a,35.1,110.0,205.0,L,232.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0086-000724,LINTON INCORPORATED,EZY,EZ-210a BURGUNDY,EZY 2DOOR REF EZ-210a,35.1,110.0,205.0,L,232.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0086-000725,LINTON INCORPORATED,EZY,EZ-210a DARK GRAY,EZY 2DOOR REF EZ-210a,35.1,110.0,205.0,L,232.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-001109,AHAM CORPORATION,AMERICA N HOME,ARTM- ML5023DCS,Refrigerator,19.5,65.0,138.0,L,256.0,2.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-001110,AHAM CORPORATION,AMERICA N HOME,ARTM- ML6023DCS,Refrigerator,22.2,70.0,168.0,L,266.0,2.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-001099,AHAM CORPORATION,AMERICA N HOME,ARTM-M6122BS,Refrigerator,27.0,90.0,173.0,L,230.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000136,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT43K6251BS,Refrigerator- Freezer,42.0,120.0,443.0,L,378.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000137,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT43K6251UT,Refrigerator- Freezer,42.0,120.0,443.0,L,378.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000138,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RT43K6251B1,Refrigerator- Freezer,42.0,120.0,443.0,L,378.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000165,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RS54N3103SL,Refrigerator- Freezer,46.5,280.0,552.0,L,452.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000166,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RS54N3103SA,Refrigerator- Freezer,46.5,280.0,552.0,L,452.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000167,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RS54N3003S8,Refrigerator- Freezer,46.5,280.0,552.0,L,452.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-000168,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RB33T307026,Refrigerator- Freezer,39.6,120.0,339.0,L,321.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0025-001107,SAMSUNG ELECTRONICS PHILIPPINES CORPORATION,SAMSUNG,RB45DG600ES9,Refrigerator- freezer,39.3,150.0,458.0,L,450.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0006-000003,"Ikano (Philippines), Inc.",IKEA,HD-332RWEN(PH) SUPERKALL,SUPERKALL frdge/frzr 180/68 No Frost/whi integr PH,36.0,85.0,248.0,L,281.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0006-000004,"Ikano (Philippines), Inc.",IKEA,HS-147RN(PH) LAGAN,LAGAN NNN frdg w frzr comp 97/16 l freest/whi PH,18.6,96.0,113.0,L,217.0,1.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0050-001098,CYA INDUSTRIES INC.,mabe,IWO19JSPFSS,Frost Free Refrigerator,38.7,271.0,527.0,L,499.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0030-000960,MULSONS TRADING CORPORATION,SUMMIT,SR-06D,Refrigerator (Two Door/Direct cool),21.6,65.0,165.0,L,275.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0030-000961,MULSONS TRADING CORPORATION,SUMMIT,SR-07D,Refrigerator (Two Door/Direct cool),25.8,97.0,200.0,L,274.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0030-000966,MULSONS TRADING CORPORATION,SUMMIT,SR-07NI,Refrigerator (Two Door/Inverter Frost- Free),18.9,89.0,201.0,L,378.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0030-000967,MULSONS TRADING CORPORATION,SUMMIT,SR-09NI,Refrigerator (Two Door/Inverter Frost- Free),21.3,77.0,251.0,L,411.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0030-000987,MULSONS TRADING CORPORATION,SUMMIT,SR-20NI,Refrigerator (Two Door/Inverter Frost- Free),42.6,145.0,569.0,L,510.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-001339,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BP293VM,Refrigerator- Freezer,28.5,75.0,295.0,L,398.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0049-001096,"TCL SUN, INC.",TCL,TR-190INV/D,Inverter Single Door Fresh Pro,14.4,61.99,156.0,L,337.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0078-001321,CONTINENTAL SALES INC,Markes,MR4DI-436SSG,15.4 CU FT SILVER GLASS DOOR,39.0,106.0,436.0,L,423.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0078-001322,CONTINENTAL SALES INC,Markes,MR4DI-436SBG,15.4 CU FT BLACK GLASS DOOR,39.0,106.0,436.0,L,423.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001330,Concepcion Durables Inc,CONDURA,CTF88iDR,CON NF 8.2 TFZ AT INV DUSTY ROSE,25.5,85.0,230.8,L,322.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001331,Concepcion Durables Inc,CONDURA,CTF98iFB,CON NF 9.2 AT INV FROSTED BLUE,27.3,85.0,260.3,L,333.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001332,Concepcion Durables Inc,CONDURA,CTF107iPG,CON NF 10.1TFZ AT INV PEBBLE GRAY,26.7,86.0,287.0,L,374.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0078-001324,CONTINENTAL SALES INC,Markes,MRSSI-460SGY,15.7 CU FT VCM GREY GLASS DOOR,37.2,100.0,444.0,L,460.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0078-001326,CONTINENTAL SALES INC,MARKES,MRSSI-460SBG,15.7 CU FT BLACK GLASS DOOR,37.2,100.0,444.0,L,460.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000177,"MONDO CUCINA, INC.",SMEG,FAB38RCR5,REFRIGERATOR,31.5,185.0,481.0,L,440.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000219,"MONDO CUCINA, INC.",SMEG,FAB38RBL5,REFRIGERATOR,31.5,185.0,481.0,L,440.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000220,"MONDO CUCINA, INC.",SMEG,FAB38RRD5,REFRIGERATOR,31.5,185.0,481.0,L,440.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000222,"MONDO CUCINA, INC.",SMEG,FAB38RPG5,REFRIGERATOR,31.5,185.0,481.0,L,440.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-000559,AHAM CORPORATION,AMERICA N HOME,ARTM-INV6322S,Refrigerator,27.0,120.0,179.0,L,279.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-000560,AHAM CORPORATION,AMERICA N HOME,ARTM-INV7222S,Refrigerator,25.2,120.0,203.0,L,298.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-000561,AHAM CORPORATION,AMERICA N HOME,ARTM-INV8322S,Refrigerator,28.2,120.0,236.0,L,306.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000435,Excellence Appliance Technologies Inc.,FUJIDENZ O,RDD-65S,RDD-65S,22.5,70.0,168.0,L,259.0,2.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000436,Excellence Appliance Technologies Inc.,FUJIDENZ O,RDD-80S,RDD-80S,25.8,97.0,200.0,L,273.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000516,Excellence Appliance Technologies Inc.,FUJIDENZ O,RDD-70S,TWO DOOR DIRECT COOL REFRIGERATOR,24.9,120.0,165.0,L,237.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000642,Excellence Appliance Technologies Inc.,FUJIDENZ O,ISR-17SS,INVERTER SIDE BY SIDE REFRIGERATOR,43.2,150.0,442.0,L,390.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001091,Excellence Appliance Technologies Inc.,FUJIDENZ O,IFR-12HB,Inverter Multi-door French Refrigerator,31.5,150.0,320.0,L,414.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000183,SHARP (PHILS.) CORPORATION,SHARP,SJ-VL70BP-SL,Refrigerator,17.4,130.0,182.0,L,368.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000451,Excellence Appliance Technologies Inc.,FUJIDENZ O,IFR-19GD,FOUR DOOR INVERTER NO FROST REFRIGERATOR,41.4,135.0,492.0,L,504.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000474,Excellence Appliance Technologies Inc.,FUJIDENZ O,IBM-90SS,Inverter No Frost Refrigerator Bottom Freezer,23.1,63.0,230.0,L,384.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000475,Excellence Appliance Technologies Inc.,FUJIDENZ O,IFR-15SS,Inverter Multi-Door Refrigerator,33.3,180.0,362.0,L,415.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000508,Excellence Appliance Technologies Inc.,FUJIDENZ O,ISR-20SS,INVERTER SIDE BY SIDE REFRIGERATOR,45.6,145.0,532.0,L,555.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000972,Excellence Appliance Technologies Inc.,WHIRLPO OL,6WS21NIHGG,INVERTER SIDE BY SIDE REFRIGERATOR REV.1,48.0,225.0,576.0,L,496.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001093,Excellence Appliance Technologies Inc.,WHIRLPO OL,6WM24NIHAS,Inverter French Door Refrigerator,42.9,255.0,594.0,L,518.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-000712,FORTUNE BUDDIES CORPORATION,HANABISH I,HASREF-60S,6 CU FT SINGLE DOOR REFRIGERATOR,22.5,154.0,154.4,L,204.0,1.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000973,SHARP (PHILS.) CORPORATION,SHARP,SJ-FTS07BVS-DS,Two Door Refrigerator ( No Frost Inverter),26.4,140.0,182.0,L,245.0,1.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0033-000429,DAVAO CITIHARDWARE INC.,BOSTON BAY,RBH6.9-0619,RBH6.9-0619,28.8,140.0,198.0,L,292.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0033-000430,DAVAO CITIHARDWARE INC.,BOSTON BAY,RBH8.3-0321,RBH8.3-0321,24.0,63.0,230.0,L,371.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0091-001319,CAMEL APPLIANCES MANUFACTURING CORPORATION,CAMEL,CRF-ADC701-SS,REFRIGERATOR,25.5,110.0,175.0,L,203.0,1.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0091-001320,CAMEL APPLIANCES MANUFACTURING CORPORATION,CAMEL,CRF-ADC601-SS,REFRIGERATOR,21.9,105.0,150.0,L,211.0,1.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0050-001065,CYA INDUSTRIES INC.,mabe,MTB516JKRSS0,Refrigerator - Inverter Frost Free,44.1,180.0,522.0,L,513.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0039-001316,GTC-Aldis Philippines Inc.,HYUNDAI,HREF- RTD8TMFDS,Refrigerator,24.9,150.0,196.0,L,272.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0039-001317,GTC-Aldis Philippines Inc.,HYUNDAI,HREF- RTD10TMFDS,Refrigerator,34.2,150.0,243.0,L,276.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000453,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BQ241VS,Refrigerator,21.3,65.0,256.0,L,445.0,5.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000454,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BQ261VB,Refrigerator,21.6,80.0,280.0,L,463.0,5.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0066-001309,SUNTOUCH TECHNOLOGY CORPORATION,XTREME COOL,XCOOL-DD210MEI,XTREME COOL 7.4 CUFT 2-DOOR REFRIGERATOR INVERTER,17.4,84.0,200.0,L,385.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-001310,Excellence Appliance Technologies Inc.,FUJIDENZ O,IFR-15HB,INVERTER MULTI DOOR REFRIGERATOR,40.5,180.0,424.0,L,401.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0039-001307,GTC-Aldis Philippines Inc.,HYUNDAI,HREF- RSBS183DS,Refrigerator,43.5,270.0,512.0,L,415.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000974,Excellence Appliance Technologies Inc.,WHIRLPO OL,6WSP21NIHPG,INVERTER SIDE BY SIDE REFRIGERATOR REV.1,48.0,225.0,576.0,L,496.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0066-001053,SUNTOUCH TECHNOLOGY CORPORATION,XTREME COOL,XCOOL- SD151MV2,5.4 cu.ft Single Door Refrigerator,24.6,95.0,158.0,L,225.0,1.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0039-001306,GTC-Aldis Philippines Inc.,HYUNDAI,HREF- RSBSMD153DS,Refrigerator,41.4,220.0,433.0,L,338.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-000339,AHAM CORPORATION,AMERICA N HOME,AHR-SBS20INV,Refrigerator,39.3,152.0,517.0,L,544.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-001048,AHAM CORPORATION,AMERICA N HOME,ARTM- HMINV19090SX,Refrigerator,17.1,130.0,252.0,L,409.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-001049,AHAM CORPORATION,AMERICA N HOME,ARTM- HMINV19110SX,Refrigerator,18.3,130.0,311.0,L,642.0,5.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0039-001299,GTC-Aldis Philippines Inc.,HYUNDAI,HREF-MSBS17DG,Side by Side Refrigerator,46.5,200.0,460.0,L,389.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-001180,AHAM CORPORATION,AMERICA N HOME,AHR-H4D17INV,Refrigerator,41.7,103.0,420.0,L,392.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0059-001285,VCY Sales Corporation,KAISER,FC2-32N,DOUBLE DOOR INVERTER REFRIGERATOR,27.9,140.0,247.0,L,303.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0033-001017,DAVAO CITIHARDWARE INC.,BOSTON BAY,RBH6.4-0619,RBH6.4-0619,27.3,135.0,182.0,L,238.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0168-001282,Eureka Electric Appliances Philippine Corp.,Eureka,EDR K750,Eureka DoubleDoor Refrigerator 7.5 Cu. Ft.,30.6,150.0,206.0,L,234.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0168-001278,Eureka Electric Appliances Philippine Corp.,Eureka,ESDR-K60,Eureka Single Door Refrigerator 6.0 Cu. Ft.,21.3,166.0,151.0,L,200.0,1.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0013-000314,FEDERALFORTUNES BUILDERS SUPPLY CORP.,EUROTEK,ESS-222IN,Side by Side Refrigerator Inverter No Frost,37.5,160.0,587.0,L,485.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0013-000192,FEDERALFORTUNES BUILDERS SUPPLY CORP.,EUROTEK,ER-551S,Single Door Refrigerator,12.9,115.0,149.0,L,367.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0013-000196,FEDERALFORTUNES BUILDERS SUPPLY CORP.,EUROTEK,ER-701S,Single Door Refrigerator,14.4,120.0,185.0,L,411.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0013-000197,FEDERALFORTUNES BUILDERS SUPPLY CORP.,EUROTEK,ER-851S,Single Door Refrigerator,17.7,125.0,227.0,L,418.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0013-000982,FEDERALFORTUNES BUILDERS SUPPLY CORP.,EUROTEK,ER-213IR,2 Door Refrigerator Inverter Direct Cool,18.3,84.0,200.0,L,386.0,4.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0013-000983,FEDERALFORTUNES BUILDERS SUPPLY CORP.,EUROTEK,ER-265IN,2 Door Refrigerator Inverter No Frost,22.2,77.0,251.0,L,391.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0013-000984,FEDERALFORTUNES BUILDERS SUPPLY CORP.,EUROTEK,ER-365IN,2 Door Refrigerator Inverter No Frost,27.0,84.0,348.0,L,451.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0113-001229,CARIAN PHILIPPINES INC,BRIKK,BH2D253LRD,REFRIGERATOR,27.3,150.0,228.0,L,294.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0113-001232,CARIAN PHILIPPINES INC,BRIKK,BH2D253LGN,REFRIGERATOR,27.3,150.0,228.0,L,294.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001222,Concepcion Durables Inc,CONDURA,CNF-223i,"Condura No Frost Inverter 8 cu ft, Auto Defrost, Brushed Gray (Rev .1)",19.8,130.0,205.0,L,353.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-001207,Concepcion Durables Inc,CONDURA,CTF107i,Condura No Frost 10.7 cu ft Top- Freezer Automatic Defrost Inverter Midnight Slate,28.2,86.0,287.0,L,349.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0086-001178,LINTON INCORPORATED,EZY,EZ-129NFA STAINLESS STEEL,EZY 2DOOR EZ- 129NFA STAINLESS STEEL,21.3,150.0,124.2,L,210.0,1.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0086-001179,LINTON INCORPORATED,EZY,EZ-129NFA GLASS BLACK,EZY 2DOOR REF EZ-129NFA GLASS BLACK,21.3,150.0,124.2,L,210.0,1.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0018-000277,Concepcion Midea Inc.,Midea,MDRD229FGH28,One Door Direct Cool,21.3,95.0,158.0,L,230.0,2.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000221,"MONDO CUCINA, INC.",SMEG,FAB38RPB5,REFRIGERATOR,31.5,185.0,481.0,L,440.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0037-000689,ELECTROLUX PHILIPPINES INC.,Electrolux,EHE5224B-A,Refrigerator,46.5,192.0,491.0,L,399.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0037-000690,ELECTROLUX PHILIPPINES INC.,Electrolux,ETB3740K-A,Refrigerator,26.4,125.0,341.0,L,445.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0037-000691,ELECTROLUX PHILIPPINES INC.,Electrolux,ETB5400B-A,Refrigerator,36.3,206.0,503.0,L,498.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0037-000778,ELECTROLUX PHILIPPINES INC.,Electrolux,ETB3760K-H,Refrigerator,34.5,125.0,341.0,L,350.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0037-000779,ELECTROLUX PHILIPPINES INC.,Electrolux,EBB3762K-H,Refrigerator,31.8,125.0,335.0,L,377.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0037-000782,ELECTROLUX PHILIPPINES INC.,Electrolux,ETB4600B-A,Refrigerator,27.0,308.0,431.0,L,510.0,5.0,Frost Free,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000109,"MONDO CUCINA, INC.",SMEG,FAB28RDGM5,REFRIGERATOR,17.1,202.0,270.0,L,465.0,4.0,One-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000163,"MONDO CUCINA, INC.",SMEG,FAB28RDMM5,REFRIGERATOR,17.1,202.0,270.0,L,465.0,4.0,One-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0051-000202,FGM CORPORATION,AMERICA N HOME,ARSD-HINV5520S,Refrigerator,16.5,175.0,150.0,L,256.0,3.0,One-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0051-000203,FGM CORPORATION,AMERICA N HOME,ARSD-HINV6520S,Refrigerator,16.8,175.0,176.0,L,297.0,3.0,One-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0051-000921,FGM CORPORATION,AMERICA N HOME,AHR-HISBS18INV,Refrigerator,42.0,220.0,519.0,L,482.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-001071,"MONDO CUCINA, INC.",SMEG,C7174N2P,Refrigerator - Freezer,19.2,86.0,248.0,L,471.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0038-001118,IODHOME INC.,Gorenje,ONRK619DBKUK,Fridge and Freezer,25.2,80.0,300.0,L,455.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0027-000558,AHAM CORPORATION,AMERICA N HOME,ARTM-7505S,Refrigerator,30.9,150.0,207.0,L,240.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0051-000420,FGM CORPORATION,AMERICA N HOME,ARTM-INV6322S,Refrigerator,27.0,120.0,179.0,L,270.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0051-000421,FGM CORPORATION,AMERICA N HOME,ARTM-INV7222S,Refrigerator,26.1,120.0,203.0,L,288.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0051-000422,FGM CORPORATION,AMERICA N HOME,ARTM-INV8322S,Refrigerator,33.9,120.0,236.0,L,313.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0010-000348,Finden Technologies Inc.,Hisense,RD-26WR,2 Door No Frost Refrigerator (Inverter),19.8,68.0,205.0,L,353.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0010-000349,Finden Technologies Inc.,Hisense,RD-27DR,2 Door Refrigerator (Inverter),22.2,170.0,205.0,L,353.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0010-000350,Finden Technologies Inc.,Hisense,RC-65WS,Side by Side Refrigerator (Inverter),38.7,170.0,509.0,L,464.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000345,SHARP (PHILS.) CORPORATION,SHARP,SJ-FTG15BVP-BR,"Refrigerator Inverter (Two Door, No Frost))",30.6,144.0,394.0,L,451.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0066-001000,SUNTOUCH TECHNOLOGY CORPORATION,XTREME COOL,XCOOL- SIDEBYSIDE20IGV 2,20CU FT SIDE BY SIDE REFRIGERATOR,41.7,145.0,550.0,L,506.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000993,Haier Electrical Appliances Philippines Inc.,Haier,HR-168,Refrigerator,21.6,75.0,145.0,L,215.0,1.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000994,Haier Electrical Appliances Philippines Inc.,Haier,HR-198,Refrigerator,23.7,75.0,165.0,L,220.0,1.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000995,Haier Electrical Appliances Philippines Inc.,Haier,HR-IV168,Refrigerator,17.7,95.0,145.0,L,260.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000996,Haier Electrical Appliances Philippines Inc.,Haier,HR-IV198,Refrigerator,19.2,95.0,165.0,L,273.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000997,Haier Electrical Appliances Philippines Inc.,Haier,HR-IV218,Refrigerator,21.0,95.0,180.0,L,271.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0013-000200,FEDERALFORTUNES BUILDERS SUPPLY CORP.,EUROTEK,ER-290IR,Two Door Refrgerator,22.8,100.0,282.0,L,276.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0013-000206,FEDERALFORTUNES BUILDERS SUPPLY CORP.,EUROTEK,ER-270IR,Two Door Refrgerator,22.8,90.0,264.0,L,253.0,2.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-000951,FORTUNE BUDDIES CORPORATION,HANABISH I,HASREF- 60HMBLK,6 CU FT SINGLE DOOR REFRIGERATOR,18.6,100.0,156.0,L,279.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000216,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BX471G,Frost Free Refrigerator,31.8,83.0,417.0,L,476.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000952,Excellence Appliance Technologies Inc.,WHIRLPO OL,6WSP21NIHPG,INVERTER SIDE BY SIDE REFRIGERATOR REV.1,41.1,225.0,576.0,L,496.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0041-000788,PELP Test Company,Malamig,Malamig Pro Max,Malamig Pro Max Frost Free,30.0,90.0,550.0,L,500.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0062-000929,FORTUNE BUDDIES CORPORATION,HANABISH I,HADDREF- 70DCINV,7 CU FT INVERTER DOUBLE DOOR REFRIGERATOR,22.5,130.0,198.0,L,336.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000231,SHARP (PHILS.) CORPORATION,SHARP,SJ-FTS11AVS-SL,Refrigerator Rev.1,23.4,140.0,287.0,L,445.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0020-000871,"LG Electronics Philippines, Inc.",LG,RVT-L149BS,Refrigerator - Freezer,33.3,85.0,394.0,L,429.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000021,Concepcion Durables Inc,CONDURA,CSD700SAi-a,"Condura 7.3 cu ft Single Door, Semi- Auto Defrost, Direct Cool Inverter, Iron Gray",15.3,55.0,205.0,L,431.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000087,Concepcion Durables Inc,CONDURA,CTD900MNi-a,"Condura 9.3 cu ft Two Door, Manual, Direct Cool Inverter, Iron Gray",31.8,92.0,261.0,L,310.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000088,Concepcion Durables Inc,CONDURA,CTD1000MNi-a,"Condura 10.2 cu ft Two Door, Manual, Direct Cool Inverter, Iron Gray",32.7,95.0,287.0,L,321.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000801,Concepcion Durables Inc,CONDURA,CSD73SAi,"Condura 7.3 cu ft Single Door, Direct Cool Inverter",15.3,55.0,205.0,L,431.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000802,Concepcion Durables Inc,CONDURA,CTD75MNi,"Condura 7.5 cu ft Two Door, Direct Cool Inverter",30.0,71.0,211.0,L,254.0,2.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000799,Concepcion Durables Inc,CONDURA,CSD53MNi,"Condura 5.3 cu ft, Single Door, Direct Cool Inverter",13.5,55.0,144.0,L,342.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0010-000797,Finden Technologies Inc.,Hisense,RS-23DRS,6.2 cu.ft. 176L Inverter Direct Cooling Refrigerator Single Door,14.7,175.0,176.0,L,346.0,4.0,One-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0010-000790,Finden Technologies Inc.,Hisense,RS-20DRS,5.3 cu.ft. 150L Inverter Direct Cooling Refrigerator Single Door,12.3,175.0,150.0,L,363.0,4.0,One-Door Direct Cooling / Manual Defrost,monthly_kwh_inconsistent_with_watts,DOE energy labels as of 2025-12-31
+refrigerator,REF-0011-000685,TRADEMASTER RESOURCES CORPORATION,EVEREST,ETR155L/H,Single- Door (Non- Inverter),21.6,90.0,151.0,L,223.0,1.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000756,Concepcion Durables Inc,CONDURA,CFD-405i,"Condura Inverter No Frost French Door 14.3 cu ft., Black Glass",33.3,180.0,362.0,L,415.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000686,Excellence Appliance Technologies Inc.,WHIRLPO OL,6WS21NIHGG,INVERTER SIDE BY SIDE REFRIGERATOR,55.5,225.0,573.0,L,459.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000697,Excellence Appliance Technologies Inc.,WHIRLPO OL,6WM16NIHGG,Inverter French Door Refrigerator,46.5,180.0,381.0,L,279.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000640,Excellence Appliance Technologies Inc.,FUJIDENZ O,INR-100S,Inverter 2-door No Frost Refrigerator,28.8,140.0,248.0,L,303.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000652,Excellence Appliance Technologies Inc.,WHIRLPO OL,6WSP21NIHPG,Inverter Side by Side Refrigerator,55.5,225.0,575.0,L,497.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000444,Excellence Appliance Technologies Inc.,FUJIDENZ O,IRD-80MS,IRD-80MS,18.3,84.0,200.0,L,386.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000479,Excellence Appliance Technologies Inc.,FUJIDENZ O,RDD-60S,Two-Door Direct Cool Refrigerator,21.9,125.0,134.3,L,230.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000473,Excellence Appliance Technologies Inc.,FUJIDENZ O,IBM-12SS2,Inverter Bottom Mount Refrigerator,28.5,96.0,323.0,L,424.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000480,Excellence Appliance Technologies Inc.,FUJIDENZ O,ISR-17SS,INVERTER SIDE BY SIDE REFRIGERATOR,42.9,150.0,442.0,L,390.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000481,Excellence Appliance Technologies Inc.,FUJIDENZ O,RDD-50S,TWO DOOR DIRECT COOL REFRIGERATOR,18.3,110.0,125.0,L,241.0,1.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000485,Excellence Appliance Technologies Inc.,FUJIDENZ O,INR-128S,Inverter 2-door No Frost Refrigerator,27.6,140.0,334.0,L,430.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0052-000477,Excellence Appliance Technologies Inc.,FUJIDENZ O,INR-82S,Inverter 2-door No Frost Ref,24.6,140.0,198.0,L,292.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000445,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BP230VS,Refrigerator- Freezer,27.9,70.0,244.0,L,318.0,2.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000446,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BP260VS,Refrigerator- Freezer,29.1,70.0,271.0,L,331.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000447,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BP280VS,Refrigerator- Freezer,30.9,75.0,295.0,L,339.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0024-000423,Haier Electrical Appliances Philippines Inc.,Haier,HRF-IV500MD (BG),Refrigerator,34.5,180.0,362.0,L,397.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000391,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-B10715B,Refrigerator,36.0,160.0,298.0,L,314.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000358,SHARP (PHILS.) CORPORATION,SHARP,SJ-FTG18CVP-SL,Refrigerator Inverter no frost (Two door),32.4,162.0,516.0,L,596.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000252,"MONDO CUCINA, INC.",SMEG,SBS662X6,REFRIGERATOR,58.8,199.0,538.0,L,373.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0022-000253,"MONDO CUCINA, INC.",SMEG,SBS660X6,REFRIGERATOR,57.9,199.0,577.0,L,391.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000261,SHARP (PHILS.) CORPORATION,SHARP,SJ-FTG15BVP-BR,Refrigerator (inverter),31.2,144.0,394.0,L,448.0,4.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000218,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-TX461B,Frost Free Refrigerator,30.0,95.0,405.0,L,491.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000190,Concepcion Durables Inc,CONDURA,CTD207MNi Red,"Condura 7.3 cu ft Two Door, Manual, Direct Cool Inverter, Red",21.0,84.0,205.0,L,348.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000201,Concepcion Durables Inc,CONDURA,CTD207MNi Wht,"Condura 7.3 cu ft Two Door, Manual, Direct Cool Inverter, White",21.0,84.0,205.0,L,348.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000184,SHARP (PHILS.) CORPORATION,SHARP,SJ-DL80AS-SS,Refrigerator,23.4,120.0,220.0,L,293.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0015-000172,PANASONIC MANUFACTURING PHILIPPINES CORPORATION - HOUSEHOLD,Panasonic,NR-BW530J,Refrigerator- Freezer,32.4,92.0,500.0,L,595.0,5.0,Frost Free,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0023-000158,Concepcion Durables Inc,CONDURA,CTD207MNi BGray,"Condura 7.3 cu ft Two Door, Manual, Direct Cool Inverter, Brushed Gray",21.0,84.0,205.0,L,348.0,3.0,Two-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000086,SHARP (PHILS.) CORPORATION,SHARP,SJ-DL55AS-SS,Refrigerator,16.2,120.0,147.0,L,290.0,3.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000115,SHARP (PHILS.) CORPORATION,SHARP,SJ-DL65AS-SS,Refrigerator,15.3,120.0,180.0,L,335.0,4.0,One-Door Direct Cooling / Manual Defrost,,DOE energy labels as of 2025-12-31
+refrigerator,REF-0035-000118,SHARP (PHILS.) CORPORATION,SHARP,SJ-FTS11AVS-SL,Refrigerator (Inverter),31.2,140.0,287.0,L,326.0,3.0,Frost Free,,DOE energy labels as of 2025-12-31

@@ -8,6 +8,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import cross_val_score
 from sklearn.pipeline import make_pipeline
 
+from utils.catalog import upgrade_options
 from utils.estimator import duty_cycle, total_kwh
 
 # Each phrase is an example for the supervised intent classifier.
@@ -20,6 +21,7 @@ TRAINING = {
  "bill": ["how much is my current bill", "what is my latest bill", "how much did i pay this month", "my bill this month", "current electricity bill", "how much was my last bill", "pila akong bayad karong bulan", "pila akong bill karon", "pila ang bayranan karong bulana", "pila akong gibayran sa miaging bill", "pila akong kuryente karong bulan", "magkano bill ko ngayong buwan", "magkano ang huling bill ko", "magkano binayaran ko ngayong buwan", "magkano kuryente ko ngayon", "latest bill amount", "this month's bill", "ilan ang bayarin ko ngayong buwan"],
  "total": ["total usage", "overall kwh", "pila tanan kwh", "magkano lahat", "total bill amount", "my household total", "sum of all recorded kwh", "how much electricity have i used in total", "total kwh across my bills", "add up my bill usage", "kinatibuk-ang konsumo", "pila tanan nakong konsumo", "total nga kwh nako", "kabuuang kuryenteng nagamit", "magkano lahat ng mga bill", "kabuuang konsumo ko", "all time electricity total", "sum my monthly readings"],
  "help": ["help", "what can you do", "unsa imong mahimo", "paano gamitin ito", "how to ask", "tabang", "what questions can i ask", "how can you help with my electricity", "show me supported questions", "explain how to use the app", "tabangi ko unsaon paggamit", "unsa akong ipangutana", "unsaon paggamit ani nga app", "paano gamitin ang KuryenteWise", "anong tanong ang pwede ko itanong", "tulong sa paggamit ng app", "instructions for this advisor", "what topics can you answer"],
+ "upgrade": ["should i replace my aircon", "which aircon model is most efficient", "is it worth buying an inverter aircon", "what is the best energy efficient refrigerator", "recommend a more efficient fan", "upgrade my old appliance", "which model has the best energy label", "replace my old aircon to save", "ano ang pinaka matipid na aircon", "dapat ko bang palitan ang aircon ko", "anong ref ang pinaka tipid sa kuryente", "mas matipid na electric fan", "unsa nga aircon ang pinaka tipid", "angay ba nako ilisan akong aircon", "unsa nga modelo ang mas tipid", "pili og mas efficient nga ref", "what should i buy to lower my bill", "star rating recommendation for my appliances"],
  "other": ["tell me a joke", "weather today", "who won the game", "write my essay", "what is the capital", "good morning", "tell me a story", "what is the time", "book me a flight", "who is the president", "unsa ang lami nga pagkaon", "asa ko makapalit og sapatos", "unsa ang panahon karon", "kinsay modaog sa duwa", "saan ang pinakamalapit na mall", "anong ulam mamaya", "write a poem for me", "how do i fix my car"]}
 
 
@@ -192,6 +194,23 @@ MENTIONS = {
 }
 
 
+# Words that clearly ask about replacing or buying a more efficient appliance.
+UPGRADE_WORDS = re.compile(r"\b(upgrade|replace|replacement|palitan|ilisan|energy label|star rating|more efficient|mas efficient|mas matipid|best model|which model|inverter model)\b")
+
+
+def _upgrade_reply(appliances, rate):
+    options = upgrade_options(appliances, rate)
+    if not options:
+        return ("I found no clearly better labelled model for the appliances in your list. "
+                "I can compare aircons, fans and refrigerators with the DOE energy-label catalog.")
+    lines = []
+    for o in options[:3]:
+        lines.append(f"{o['appliance']}: the DOE-labelled {o['brand']} {o['model']} "
+                     f"(label {o['control_no']}) could save about {o['saved_kwh']:.1f} kWh / PHP {o['saved_php']:,.0f} a month. {o['note']}")
+    lines.append("Savings are estimates from DOE label data and your own hours; check price and payback before buying.")
+    return "\n\n".join(lines)
+
+
 def _saving_reply(appliances, rate):
     tips = recommendations(appliances, rate)
     return "\n\n".join(f"{r['appliance']}: {r['action']} Estimated saving: {r['saved_kwh']:.1f} kWh / PHP {r['saved_php']:.0f} monthly." for r in tips[:3]) or "Add appliances to see household-specific tips."
@@ -220,6 +239,8 @@ def _several_appliances(question, appliances, rate):
 
 
 def answer(question, appliances, history, rate, forecast):
+    if UPGRADE_WORDS.search(question.casefold()):
+        return _upgrade_reply(appliances, rate)
     if SAVE_WORDS.search(question.casefold()):
         return _saving_reply(appliances, rate)
     several = _several_appliances(question, appliances, rate)
@@ -229,6 +250,7 @@ def answer(question, appliances, history, rate, forecast):
     if confidence < CONFIDENCE_THRESHOLD:
         return UNSURE_REPLY
     if intent == "other": return "I can help with your electricity use, bills, forecast, unusual changes, or saving tips."
+    if intent == "upgrade": return _upgrade_reply(appliances, rate)
     if intent == "help": return "Ask which appliance uses the most, a specific appliance's cost, your latest bill, next month's estimate, saving tips, unusual bills, or total use."
     if intent == "biggest":
         if not appliances:

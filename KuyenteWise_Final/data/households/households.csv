@@ -1,0 +1,23 @@
+household_id,data_type,rate_used,proof,issues,appliance_est_kwh,actual_avg_kwh,n_bills,est_error_pct,reliability
+Main household,Bill-based (VECO),VECO ~15.39,VECO bills (user-provided),Estimate uses 100% aircon duty cycle (overestimates); fitted duty cycle shown on that sheet.,530.01,309.6666666666667,14,71.2,high
+Household 1,Derived from peso bill,18 (assumed),Peso bill amounts only,Replace assumed readings with real ones; confirm rate and billing dates.,441.06,524.3333333333334,3,-15.9,low
+Household 2,Derived from peso bill,18 (assumed),Peso bill amounts only,Same as Household 1.,710.76,686.0,3,3.6,low
+Household 3,Derived from peso bill,18 (assumed),Peso bill amounts only,"September bill is exactly PHP 4,500.00 (250 kWh): confirm it was not rounded. Estimate 36% low: appliance missing?",147.21,231.0,3,-36.3,low
+Household 4,Derived from peso bill,18 (assumed),Peso bill amounts only,"Estimate 36% low: ask about missing appliances (aircon, water heater, etc.).",538.56,837.0,3,-35.7,low
+Household 5,Derived from peso bill,18 (assumed),Peso bill amounts only,Estimate 77% high: confirm aircon hours (2 aircons x 8 hrs assumed) and whether both run daily.,748.11,422.3333333333333,3,77.1,low
+Household 6,Interview-reported,Own rate ~15.8,Interview (no photo),"First month bill is computed, not read from a bill; first reading was corrected (see sheet note).",141.63,71.33333333333333,3,98.5,medium
+Household 7,Interview-reported,18 (landlord),Interview (no photo),"Month 5 previous reading corrected to 3,606 (confirmed by user). Fan wattage likely lower than 75 W.",40.47,26.6,5,52.1,medium
+Household 8,Interview-reported,18 (landlord),Interview (no photo),"Electric heater type/wattage not stated (assumed 1,500 W).",92.39,54.0,4,71.1,medium
+Household 9,Interview-reported,18 (landlord),Interview (no photo),Electric heater type not stated. The Households 12-21 sheet has the same readings billed at the VECO rate: which rate does this tenant pay?,55.14,20.0,3,175.7,medium
+Household 10,Interview-reported,18 (landlord),Interview (no photo),Mini ref (inverter) wattage assumed.,59.18,38.666666666666664,3,53.1,medium
+Household 11,Interview-reported,18 (landlord),Interview (no photo),"Month 3 reading typo (4,4283) read as 4,283.",45.1,27.75,4,62.5,medium
+Household 12,Interview-reported (VECO rate),VECO 15.21/15.29/15.67 (assumed),Interview (no photo),Rate is the main household VECO rate applied to all; confirm interview date and interviewer.,118.56,127.33333333333333,3,-6.9,medium
+Household 13,Interview-reported (VECO rate),VECO 15.21/15.29/15.67 (assumed),Interview (no photo),,75.15,125.0,3,-39.9,medium
+Household 14,Interview-reported (VECO rate),VECO 15.21/15.29/15.67 (assumed),Interview (no photo),,146.87,140.0,3,4.9,medium
+Household 15,Interview-reported (VECO rate),VECO 15.21/15.29/15.67 (assumed),Interview (no photo),,81.0,116.66666666666667,3,-30.6,medium
+Household 16,Interview-reported (VECO rate),VECO 15.21/15.29/15.67 (assumed),Interview (no photo),,150.9,150.0,3,0.6,medium
+Household 17,Interview-reported (VECO rate),VECO 15.21/15.29/15.67 (assumed),Interview (no photo),,89.7,135.0,3,-33.6,medium
+Household 18,Interview-reported (VECO rate),VECO 15.21/15.29/15.67 (assumed),Interview (no photo),,160.8,165.0,3,-2.5,medium
+Household 19,Interview-reported (VECO rate),VECO 15.21/15.29/15.67 (assumed),Interview (no photo),,81.3,121.66666666666667,3,-33.2,medium
+Household 20,Interview-reported (VECO rate),VECO 15.21/15.29/15.67 (assumed),Interview (no photo),,208.65,183.33333333333334,3,13.8,medium
+Household 21,Interview-reported (VECO rate),VECO 15.21/15.29/15.67 (assumed),Interview (no photo),,163.67,151.66666666666666,3,7.9,medium

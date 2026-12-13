@@ -60,7 +60,7 @@ def test_decreasing_history_forecast_stays_within_margin_of_latest_bill():
 
 def test_forecast_reports_when_training_data_is_synthetic():
     forecast = session_forecast(DEMO_HISTORY, 346.8)
-    assert forecast["source"] == predictor.SYNTHETIC_SOURCE
+    assert predictor.is_synthetic(forecast["source"])
     assert forecast["synthetic"] is True
 
 

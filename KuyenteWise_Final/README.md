@@ -117,3 +117,10 @@ A hosted URL and credentials cannot be truthfully filled in until deployment and
 ## Screenshots
 
 Add current screenshots before submission. Capture the responsive landing page and no-account estimator, bill history with forecast/source, dashboard, advisor, and report. Save them as `screenshots/landing.png`, `screenshots/history.png`, `screenshots/dashboard.png`, `screenshots/advisor.png`, and `screenshots/report.png`. Keep real email addresses, API keys and private household data out of screenshots.
+
+## Real data: DOE labels and surveyed households (v0.4.0)
+
+- `data/catalog/`: 1,726 DOE energy-label rows (aircons, refrigerators, fans, washers, lighting). Used by the Advisor to name a labelled replacement model and estimate kWh/PHP saved. See `data/catalog/README.md`.
+- `data/households/`: 22 surveyed households (81 bills, 178 appliance rows) with a reliability flag. Used for peer comparison and as a real-world check of the appliance estimate (median error about 34%).
+- The forecast model trains on simulated households plus the 59 usable real rows from the survey (rows with at least one earlier consecutive bill). It is still mostly simulated: pure real-data training needs 5+ households with 4 consecutive bills each (30+ rows) in `data/collected_bills.csv`, and the survey has only 4 that long. The Bill History check holds each surveyed household out in turn; today the model (16.2 kWh error) ties with repeating the last bill (16.4 kWh).
+- Home > "Sample data" loads any surveyed household or adds a DOE-labelled aircon, refrigerator or fan.

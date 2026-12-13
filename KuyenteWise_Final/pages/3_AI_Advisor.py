@@ -7,6 +7,20 @@ apps=st.session_state["appliances"]; history=st.session_state["history"]; rate=s
 if not apps: st.info("Add appliances on Home to personalize advice.")
 else:
  st.subheader("Ranked saving actions"); st.dataframe(recommendations(apps,rate),hide_index=True,use_container_width=True)
+if apps:
+ from utils.catalog import upgrade_options
+ options=upgrade_options(apps,rate)
+ st.subheader("Upgrade options from DOE energy labels")
+ if options:
+  import pandas as pd
+  st.dataframe(pd.DataFrame([{"Appliance":o["appliance"],"Labelled model":f"{o['brand']} {o['model']}","DOE label":o["control_no"],"Saves kWh/month":o["saved_kwh"],"Saves PHP/month":o["saved_php"]} for o in options]),hide_index=True,use_container_width=True)
+  st.caption("Estimates from DOE Philippine Energy Label data and your own hours. Check price and payback before buying.")
+ else: st.info("No clearly better labelled model found for your current appliances.")
+if history:
+ from utils.benchmarks import peer_comparison
+ import numpy as np
+ usage=float(np.mean([float(r["kwh"])*30/float(r.get("days",30)) for r in history])); peer=peer_comparison(usage)
+ if peer: st.info(f"Your average is {usage:.0f} kWh per 30 days: higher than {peer['percentile']}% of {peer['n']} surveyed Cebu households (median {peer['median_kwh']:.0f} kWh). {peer['note']}")
 st.subheader("Bill checks")
 checks=detect_anomalies(history,apps,rate)
 if checks:

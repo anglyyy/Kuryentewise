@@ -35,19 +35,22 @@ def _appliance_estimate(row, prior_values):
     return float(np.mean(prior_values))
 
 
-def _rows_from_series(frame):
+def _rows_from_series(frame, min_prior=3):
+    """Feature rows from consecutive months. min_prior=3 is the normal rule; the small
+    surveyed-household set uses min_prior=1 (missing lags are padded by _features)."""
     rows = []
     for household, group in frame.groupby("household_id"):
         group = group.sort_values(["year", "month"])
         vals = group["kwh_30d"].tolist()
         months = group["month"].tolist()
-        for i in range(3, len(group)):
+        for i in range(min_prior, len(group)):
             # Only create targets when all prior months are consecutive.
-            prior = group.iloc[i-3:i+1]
+            lo = max(0, i - 3)
+            prior = group.iloc[lo:i+1]
             dates = prior["year"].to_numpy() * 12 + prior["month"].to_numpy()
             if not np.all(np.diff(dates) == 1):
                 continue
-            x = _features(months[i], vals[i-3:i], _appliance_estimate(group.iloc[i], vals[i-3:i]))
+            x = _features(months[i], vals[lo:i], _appliance_estimate(group.iloc[i], vals[lo:i]))
             rows.append({"household_id": household, **dict(zip(FEATURES, x)), "target": vals[i]})
     return pd.DataFrame(rows)
 
@@ -77,6 +80,23 @@ def _synthetic_data(n_households=300, seed=42):
 
 
 SYNTHETIC_SOURCE = "Synthetic training data (collected bills unavailable or too short)"
+SURVEY_DIR = Path(__file__).resolve().parents[1] / "data" / "households"
+
+
+def is_synthetic(source):
+    return str(source).startswith("Synthetic")
+
+
+def _surveyed_frame():
+    """Bills of the 22 surveyed households with each household's own appliance estimate."""
+    bills, summary = SURVEY_DIR / "household_bills.csv", SURVEY_DIR / "households.csv"
+    if not (bills.exists() and summary.exists()):
+        return None
+    frame = pd.read_csv(bills).merge(
+        pd.read_csv(summary)[["household_id", "appliance_est_kwh"]].rename(columns={"appliance_est_kwh": "appliance_est"}),
+        on="household_id", how="left")
+    frame["kwh_30d"] = frame.kwh * 30 / frame.days
+    return frame
 
 
 def load_training_data():
@@ -91,7 +111,16 @@ def load_training_data():
                 return rows, "Real collected bills (normalized to 30 days)"
     raw = _synthetic_data()
     raw["kwh_30d"] = raw.apply(lambda r: _scale_bill(r.kwh, r.days), axis=1)
-    return _rows_from_series(raw), SYNTHETIC_SOURCE
+    synthetic = _rows_from_series(raw)
+    survey = _surveyed_frame()
+    real = _rows_from_series(survey, min_prior=1) if survey is not None else pd.DataFrame()
+    if real.empty:
+        return synthetic, SYNTHETIC_SOURCE
+    # Real and simulated households share one table; ids become text so the household split matches both.
+    mixed = pd.concat([synthetic, real], ignore_index=True)
+    mixed["household_id"] = mixed["household_id"].astype(str)
+    return mixed, (f"Synthetic training data plus {len(real)} real rows from "
+                   f"{real.household_id.nunique()} surveyed households")
 
 
 def _split_households(df):
@@ -139,21 +168,32 @@ REAL_FILE = Path(__file__).resolve().parents[1] / "data" / "real_household_bills
 
 @st.cache_data(show_spinner=False)
 def real_data_check():
-    """Test the selected model on surveyed households that it was not trained on."""
+    """Test the selected model on surveyed households it was not trained on."""
     if not REAL_FILE.exists():
         return None
-    _, model, _, source, _ = evaluate_models()
-    if source != SYNTHETIC_SOURCE:
-        return None  # the model already trained on collected bills, so this is not a clean test
-    raw = pd.read_csv(REAL_FILE)
-    raw["kwh_30d"] = raw.kwh * 30 / raw.days
-    rows = _rows_from_series(raw)
-    if rows.empty:
-        return None
-    predicted = model.predict(rows[FEATURES])
-    return {"households": int(raw.household_id.nunique()), "tested": int(rows.household_id.nunique()),
-            "predictions": len(rows), "model_mae": float(mean_absolute_error(rows.target, predicted)),
-            "naive_mae": float(mean_absolute_error(rows.target, rows.lag1))}
+    selected, model, _, source, _ = evaluate_models()
+    if source == SYNTHETIC_SOURCE:  # surveyed households were never trained on: a clean hold-out
+        raw = pd.read_csv(REAL_FILE)
+        raw["kwh_30d"] = raw.kwh * 30 / raw.days
+        rows = _rows_from_series(raw)
+        if rows.empty:
+            return None
+        predicted = model.predict(rows[FEATURES])
+        return {"households": int(raw.household_id.nunique()), "tested": int(rows.household_id.nunique()),
+                "predictions": len(rows), "model_mae": float(mean_absolute_error(rows.target, predicted)),
+                "naive_mae": float(mean_absolute_error(rows.target, rows.lag1)), "loho": False}
+    # Surveyed rows are in the training table, so retrain without each household in turn.
+    from sklearn.base import clone
+    data, _ = load_training_data()
+    survey_ids = [h for h in data.household_id.unique() if str(h).startswith(("Household", "Main"))]
+    model_err, naive_err = [], []
+    for household in survey_ids:
+        test = data[data.household_id == household]
+        fitted = clone(model).fit(data[data.household_id != household][FEATURES], data[data.household_id != household].target)
+        model_err.extend(np.abs(test.target.to_numpy() - fitted.predict(test[FEATURES])))
+        naive_err.extend(np.abs(test.target.to_numpy() - test.lag1.to_numpy()))
+    return {"households": len(survey_ids), "tested": len(survey_ids), "predictions": len(model_err),
+            "model_mae": float(np.mean(model_err)), "naive_mae": float(np.mean(naive_err)), "loho": True}
 
 
 def session_forecast(history, appliance_est):
@@ -193,7 +233,7 @@ def session_forecast(history, appliance_est):
                          "actual": actual_value, "model": ml_value,
                          "naive": prior_values[-1]})
     return {"kwh": estimate, "low": max(0, estimate-margin), "high": estimate+margin,
-            "method": selected, "range_label": "80% residual range", "source": source, "synthetic": source == SYNTHETIC_SOURCE,
+            "method": selected, "range_label": "80% residual range", "source": source, "synthetic": is_synthetic(source),
             "metrics": metrics, "backtest": backtest, "margin": margin}
 
 

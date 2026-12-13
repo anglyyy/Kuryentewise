@@ -49,6 +49,36 @@ st.session_state["rate"] = actions[2].number_input(
     "Electricity rate (PHP per kWh)", min_value=1.0, max_value=100.0,
     value=float(st.session_state["rate"]), step=0.1,
 )
+with st.expander("Sample data: load a surveyed household or a DOE-labelled model"):
+    from utils.catalog import appliance_from_label, search_models
+    from utils.state import load_surveyed_household, surveyed_households
+    survey = surveyed_households()
+    if survey is not None:
+        st.markdown("**Surveyed Cebu households** (22 households; reliability shown)")
+        labels = {f"{r.household_id} - {r.data_type} ({r.reliability} reliability)": r.household_id for r in survey.itertuples()}
+        pick = st.selectbox("Household", list(labels), key="survey_pick")
+        replace_ok = st.checkbox("Replace my current appliances and bills", key="survey_replace",
+                                 value=not (st.session_state["appliances"] or st.session_state["history"]))
+        if st.button("Load this household", disabled=not replace_ok, key="survey_load"):
+            load_surveyed_household(labels[pick])
+            st.rerun()
+    st.markdown("**Add a DOE-labelled model**")
+    kind = st.selectbox("Type", ["aircons", "refrigerators", "fans"], key="label_kind")
+    query = st.text_input("Search brand or model", key="label_query")
+    found = search_models(kind, query)
+    if found.empty:
+        st.caption("No labelled model matches. Try a shorter search.")
+    else:
+        names = {f"{r.brand} {r.model} - {r.monthly_kwh:g} kWh/month on label": i for i, r in found.iterrows()}
+        chosen = found.loc[names[st.selectbox("Model", list(names), key="label_model")]]
+        c1, c2 = st.columns(2)
+        label_qty = c1.number_input("Quantity", 1, 50, 1, key="label_qty")
+        label_hours = c2.number_input("Hours/day", 0.0, 24.0, 8.0, 0.5, key="label_hours", disabled=kind == "refrigerators")
+        if st.button("Add this model", key="label_add"):
+            st.session_state["appliances"].append(appliance_from_label(chosen, label_qty, label_hours))
+            st.rerun()
+        st.caption("Source: DOE Philippine Energy Label list. Label kWh come from standard test conditions.")
+
 st.subheader("1. Add your appliances")
 with st.form("add_appliance", clear_on_submit=True):
     columns = st.columns([3, 1.3, 1, 1.3, 1.3])

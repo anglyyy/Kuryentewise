@@ -68,3 +68,29 @@ def autosave():
         st.button("Retry save")
     else:
         st.session_state["_saved_snapshot"] = snapshot
+
+
+def surveyed_households():
+    """IDs of the surveyed households available as sample data."""
+    import pandas as pd
+    from pathlib import Path
+    path = Path(__file__).resolve().parents[1] / "data" / "households" / "households.csv"
+    return pd.read_csv(path) if path.exists() else None
+
+
+def load_surveyed_household(household_id):
+    """Replace the session with one surveyed household (appliances, bills, rate)."""
+    import pandas as pd
+    from pathlib import Path
+    folder = Path(__file__).resolve().parents[1] / "data" / "households"
+    apps = pd.read_csv(folder / "household_appliances.csv")
+    bills = pd.read_csv(folder / "household_bills.csv")
+    apps = apps[apps.household_id == household_id]
+    bills = bills[bills.household_id == household_id].sort_values(["year", "month"])
+    rate = float(bills.php_per_kwh.dropna().mean()) if bills.php_per_kwh.notna().any() else DEFAULT_RATE_PER_KWH
+    st.session_state["appliances"] = [{"name": str(r.appliance), "watts": float(r.watts), "qty": int(r.qty),
+                                       "hours": float(r.hours_per_day)} for r in apps.itertuples()]
+    st.session_state["history"] = [{"year": int(r.year), "month": int(r.month), "days": int(r.days), "kwh": float(r.kwh),
+                                    "bill": float(r.bill_php) if pd.notna(r.bill_php) else round(float(r.kwh) * rate, 2)}
+                                   for r in bills.itertuples()]
+    st.session_state["rate"] = round(rate, 2)
