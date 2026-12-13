@@ -7,6 +7,7 @@ from utils.appliances import COMMON_APPLIANCES, DEFAULT_RATE_PER_KWH
 from utils.auth import _account_form
 from utils.hero import hero_stage
 from utils.estimator import appliance_kwh, duty_cycle
+from utils.estimator_ui import render_estimator
 
 LOGO = Path(__file__).resolve().parent / "assets" / "logo.svg"
 
@@ -215,29 +216,7 @@ def render():
     _open_auth("Create a free account", "hero_cta", "signup")
     st.caption("Try the estimator below first. Sign in only when you want to save your household.")
 
-    st.markdown("### Try it now — no account needed")
-    columns = st.columns([2, 1, 1, 1])
-    appliance = columns[0].selectbox("Choose an appliance", list(COMMON_APPLIANCES), key="public_appliance")
-    quantity = columns[1].number_input("How many?", min_value=1, max_value=20, value=1, key="public_quantity")
-    is_fridge = duty_cycle(appliance) < 1
-    hours = columns[2].number_input("Hours plugged in daily" if is_fridge else "Hours used daily", min_value=0.0, max_value=24.0,
-                                    value=24.0 if is_fridge else 4.0, step=0.5, key="public_hours_fridge" if is_fridge else "public_hours")
-    rate = columns[3].number_input("Your PHP/kWh rate", min_value=1.0, max_value=100.0, value=float(DEFAULT_RATE_PER_KWH), step=0.1, key="public_rate")
-    monthly_kwh = appliance_kwh(COMMON_APPLIANCES[appliance], quantity, hours, name=appliance)
-    monthly_cost = monthly_kwh * rate
-    saved_pesos = appliance_kwh(COMMON_APPLIANCES[appliance], quantity, min(1.0, hours)) * rate
-    result, tip = st.columns(2)
-    result.metric("Estimated monthly cost", f"PHP {monthly_cost:,.2f}", f"{monthly_kwh:,.1f} kWh")
-    if is_fridge:
-        tip.success("Keep it plugged in. Save by opening the door less, checking the door seal and not putting in hot food.")
-    else:
-        tip.success(f"Use it one hour less per day and save about PHP {saved_pesos:,.2f} per month.")
-    st.caption("Quick estimate from wattage and hours. Actual bills vary with appliance cycling and provider charges.")
-
-    nudge, nudge_button = st.columns([3, 1.2], vertical_alignment="center")
-    nudge.markdown(f"**That's PHP {monthly_cost * 12:,.0f} a year from one appliance.** Add your household to see the full picture.")
-    with nudge_button:
-        _open_auth("Save my household", "estimate_cta", "signup", primary=False, full=True)
+    render_estimator(_open_auth)
 
     st.markdown("### How KuryenteWise helps")
     st.markdown(

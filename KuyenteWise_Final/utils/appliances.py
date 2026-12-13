@@ -17,6 +17,7 @@ COMMON_APPLIANCES = {
     "Phone charger": 10,
     "Microwave oven": 1000,
     "Electric kettle": 1500,
+    "Induction cooker": 1800,
     "Water heater (shower)": 3500,
 }
 

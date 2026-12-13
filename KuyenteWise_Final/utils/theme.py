@@ -6,6 +6,8 @@ from html import escape
 from inspect import signature
 
 import streamlit as st
+
+from utils.estimator_ui import _image_uri
 from utils.hero import hero_stage
 
 # Plotly charts gained the width argument after buttons and dataframes.
@@ -187,15 +189,17 @@ def feature_cards():
 
 
 def appliance_tiles(table):
-    """Device-style tiles; the biggest consumer is highlighted in blue."""
+    """Device-style tiles with the appliance picture; the biggest consumer is highlighted in blue."""
     if table is None or len(table) == 0:
         return
     top_i = table["Cost (PHP)"].astype(float).idxmax()
     out = ['<div class="kw-tiles">']
     for i, r in table.iterrows():
         cls = "kw-tile top1" if i == top_i else "kw-tile"
-        out.append(f'<div class="{cls}"><div class="top"><span class="nm">{escape(str(r["Appliance"]))}</span><span class="on">ON</span></div>'
-                   f'<div class="kw">{float(r["kWh/month"]):,.1f} <small>kWh/mo</small></div>'
+        uri = _image_uri(str(r["Appliance"]))
+        pic = (f'<img src="{uri}" alt="" style="position:absolute;right:14px;top:46px;height:56px;max-width:84px;object-fit:contain">' if uri else "")
+        out.append(f'<div class="{cls}" style="position:relative"><div class="top"><span class="nm">{escape(str(r["Appliance"]))}</span><span class="on">ON</span></div>'
+                   f'{pic}<div class="kw">{float(r["kWh/month"]):,.1f} <small>kWh/mo</small></div>'
                    f'<div class="ft">{r["Watts"]} W x {r["Qty"]} &middot; {float(r["Hours/day"]):g} h/day &middot; PHP {float(r["Cost (PHP)"]):,.0f}</div></div>')
     out.append("</div>")
     st.markdown("".join(out), unsafe_allow_html=True)
