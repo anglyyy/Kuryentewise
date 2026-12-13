@@ -40,7 +40,7 @@ def render_bottom_nav(current_page, pages):
 }
 .st-key-kw_bottom_nav [data-testid="stPageLink"] a * {color: inherit !important;}
 .st-key-kw_bottom_nav [data-testid="stPageLink"] p {font-size:.75rem; line-height: 1.1; white-space: nowrap;}
-.st-key-kw_bottom_nav .st-key-kw_active [data-testid="stPageLink"] a {color:#2F80FF; background:#edf4ff;}
+.st-key-kw_bottom_nav .st-key-kw_active [data-testid="stPageLink"] a {color:#1a6cc0; background:#edf4ff;}
 .stApp [data-testid="stMainBlockContainer"]:has(.st-key-kw_bottom_nav) {
     padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)) !important;
 }

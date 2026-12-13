@@ -5,17 +5,18 @@ import streamlit as st
 
 from utils.appliances import COMMON_APPLIANCES, DEFAULT_RATE_PER_KWH
 from utils.auth import _account_form
+from utils.hero import hero_stage
 from utils.estimator import appliance_kwh, duty_cycle
 
 LOGO = Path(__file__).resolve().parent / "assets" / "logo.svg"
 
 CSS = """
 <style>
-.kw-hero-tag { display:inline-block; background:#E3EEFF; color:#1768dd; font-weight:700; letter-spacing:.04em; font-size:.8rem; padding:.35rem .8rem; border-radius:999px; }
+.kw-hero-tag { display:inline-block; background:#E3EEFF; color:#0f5cab; font-weight:700; letter-spacing:.04em; font-size:.8rem; padding:.35rem .8rem; border-radius:999px; }
 .kw-hero-title { font-size:clamp(2.2rem,5.5vw,4rem); line-height:1.05; margin:.4em 0 .3em; font-weight:800; }
-.kw-hero-title span { background:linear-gradient(90deg,#2F80FF,#7B61FF); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.kw-hero-title span { background:linear-gradient(90deg,#1a6cc0,#2a7fd4); -webkit-background-clip:text; background-clip:text; color:transparent; }
 .kw-hero-sub { font-size:1.12rem; max-width:36rem; color:#33415c; margin-bottom:1rem; }
-.kw-mock { background:linear-gradient(135deg,#1768dd,#2F80FF 55%,#6aa8ff); color:white; border-radius:24px; padding:1.3rem 1.5rem; box-shadow:0 22px 50px #1768dd40; }
+.kw-mock { background:linear-gradient(135deg,#0f5cab,#1a6cc0 55%,#4da3ef); color:white; border-radius:24px; padding:1.3rem 1.5rem; box-shadow:0 22px 50px #0f5cab40; }
 .kw-mock-top { display:flex; justify-content:space-between; font-size:.75rem; letter-spacing:.08em; opacity:.9; }
 .kw-mock-top i { font-style:normal; background:#ffffff30; padding:.1rem .6rem; border-radius:999px; }
 .kw-mock-big { font-size:clamp(2rem,4vw,3rem); font-weight:800; margin:.3rem 0 0; }
@@ -29,15 +30,15 @@ CSS = """
 .kw-card .ic { font-size:1.8rem; }.kw-card h3 { margin:.3rem 0 .2rem; }.kw-card p { margin:0; color:#4a5878; }
 .kw-mini { background:white; border-radius:20px; padding:1rem 1.2rem; box-shadow:0 10px 28px #143c8c14; }
 .kw-mini .bars { display:flex; align-items:flex-end; gap:6px; height:60px; margin-bottom:.6rem; }
-.kw-mini .bars span { flex:1; background:#cfe1ff; border-radius:6px 6px 0 0; }.kw-mini .bars span.on { background:#2F80FF; }
+.kw-mini .bars span { flex:1; background:#cfe1ff; border-radius:6px 6px 0 0; }.kw-mini .bars span.on { background:#1a6cc0; }
 .kw-mini h4 { margin:.2rem 0; }.kw-mini p { margin:0; color:#4a5878; font-size:.92rem; }
 .kw-mini .tip { background:#eaf7ee; color:#1c6b3a; border-radius:10px; padding:.35rem .6rem; margin:.3rem 0; font-size:.85rem; }
-.kw-banner { background:linear-gradient(120deg,#0B1B3A,#1768dd); color:white; border-radius:26px; text-align:center; padding:2rem 1rem 1.2rem; margin:1.5rem 0 1rem; }
+.kw-banner { background:linear-gradient(120deg,#0B1B3A,#0f5cab); color:white; border-radius:26px; text-align:center; padding:2rem 1rem 1.2rem; margin:1.5rem 0 1rem; }
 .kw-banner h2 { color:white; margin:0 0 .3rem; font-size:clamp(1.5rem,3.5vw,2.2rem); }.kw-banner p { margin:0; opacity:.85; }
 .kw-ai-note,.kw-footer { color:#6b7a99; font-size:.85rem; }.kw-footer { text-align:center; padding:1.5rem 0 .5rem; }
 [data-testid="stHeaderActionElements"] { display:none !important; }
-[data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"], [data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-secondaryFormSubmit"] { border-radius:999px !important; padding:.55rem 1.5rem !important; font-weight:700 !important; box-shadow:inset 0 2px 3px #ffffffa0, 0 8px 20px #2f80ff30 !important; }
-[data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"] { background:linear-gradient(180deg,#7fcbff,#2F80FF 52%,#0a5bd8) !important; border:1px solid #ffffffa0 !important; color:white !important; }
+[data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"], [data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-secondaryFormSubmit"] { border-radius:999px !important; padding:.55rem 1.5rem !important; font-weight:700 !important; box-shadow:inset 0 2px 3px #ffffffa0, 0 8px 20px #1a6cc030 !important; }
+[data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"] { background:linear-gradient(180deg,#4da3ef,#1a6cc0 52%,#0a4688) !important; border:1px solid #ffffffa0 !important; color:white !important; }
 [data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-secondaryFormSubmit"] { background:linear-gradient(180deg,#fff,#e4f0ff) !important; border:1px solid #b9d6ff !important; color:#0b4fb8 !important; }
 @media(max-width:700px) { .kw-mock { margin-top:1rem; }.kw-mock-row { flex-wrap:wrap; }.kw-mock-row div { min-width:28%; } }
 </style>
@@ -206,39 +207,13 @@ def render():
 
     logo_col, cta_col = st.columns([5, 1.6], vertical_alignment="center")
     with logo_col:
-        st.image(LOGO.read_text(encoding="utf-8"), width=185)
+        st.image(LOGO.read_text(encoding="utf-8"), width=230)
     with cta_col:
         _open_auth("Get started", "top_cta", "signup", full=True)
 
-    left, right = st.columns([1.1, 1], vertical_alignment="center")
-    with left:
-        st.markdown(
-            """
-            <span class="kw-hero-tag">⚡ MADE FOR FILIPINO HOMES</span>
-            <h1 class="kw-hero-title">Know your bill <span>before it arrives.</span></h1>
-            <p class="kw-hero-sub">See which appliance is using the most power, estimate next month's bill, and find practical ways to save. Try the estimator below, no account needed.</p>
-            """,
-            unsafe_allow_html=True,
-        )
-        _open_auth("Create a free account", "hero_cta", "signup")
-        st.caption("Try the estimator first. Sign in only when you want to save your household.")
-        st.markdown('<div class="kw-ai-note">🤖 Local machine-learning forecasts · No external AI service</div>', unsafe_allow_html=True)
-    with right:
-        st.markdown(
-            """
-            <div class="kw-mock">
-              <div class="kw-mock-top"><span>⚡ SAMPLE FORECAST</span><i>example only</i></div>
-              <div class="kw-mock-big">PHP 4,488</div>
-              <div class="kw-mock-sub">example bill · 340 kWh</div>
-              <svg viewBox="0 0 300 90" preserveAspectRatio="none">
-                <polyline points="0,18 50,26 100,34 150,40 200,46" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
-                <polyline points="200,46 250,52 292,56" fill="none" stroke="white" stroke-width="4" stroke-dasharray="3 9"/>
-              </svg>
-              <div class="kw-mock-row"><div><b>340</b>kWh</div><div><b>3</b>months shown</div><div><b>3</b>sample tips</div></div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+    hero_stage("PHP 4,488", "340", "13.20", "Sample forecast · example only")
+    _open_auth("Create a free account", "hero_cta", "signup")
+    st.caption("Try the estimator below first. Sign in only when you want to save your household.")
 
     st.markdown("### Try it now — no account needed")
     columns = st.columns([2, 1, 1, 1])

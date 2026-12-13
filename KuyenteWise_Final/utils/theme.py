@@ -6,12 +6,13 @@ from html import escape
 from inspect import signature
 
 import streamlit as st
+from utils.hero import hero_stage
 
 # Plotly charts gained the width argument after buttons and dataframes.
 STRETCH = {"width": "stretch"} if "width" in signature(st.plotly_chart).parameters else {"use_container_width": True}
 
-BLUE = "#2F80FF"
-PALETTE = ["#2F80FF", "#0A0F1C", "#00C2FF", "#7FB2FF", "#1F4FB4", "#8FA3C4", "#5B6B85", "#0A3FA8"]
+BLUE = "#1a6cc0"
+PALETTE = ["#1a6cc0", "#0A0F1C", "#00C2FF", "#7FB2FF", "#1F4FB4", "#8FA3C4", "#5B6B85", "#0A3FA8"]
 
 _BOLT = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
          '<stop offset="0" stop-color="#7FD0FF"/><stop offset="1" stop-color="#1F5FE0"/></linearGradient></defs>'
@@ -42,7 +43,7 @@ html, body, [class*="css"], .stApp { font-family: 'Sora', 'Segoe UI', sans-serif
 /* ---------- landing ---------- */
 .kw-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; padding: 6px 2px 4px; }
 @media (max-width: 900px) { .kw-hero { grid-template-columns: 1fr; } }
-.kw-chip { display: inline-block; padding: 7px 16px; border-radius: 999px; background: #fff; color: #2F80FF; font-size: .72rem;
+.kw-chip { display: inline-block; padding: 7px 16px; border-radius: 999px; background: #fff; color: #1a6cc0; font-size: .72rem;
            letter-spacing: .14em; font-weight: 600; box-shadow: 0 6px 18px rgba(47,128,255,.15); }
 .kw-brand { margin: 16px 0 4px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
             font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: 1.05; letter-spacing: -2px; color: #05070D; }
@@ -51,11 +52,11 @@ html, body, [class*="css"], .stApp { font-family: 'Sora', 'Segoe UI', sans-serif
 .kw-brand .k2 { font-weight: 800; color: #fff; padding: 0 .2em .06em; border-radius: .2em;
                 background: linear-gradient(135deg, #1F5FE0, #4FB3FF); box-shadow: 0 14px 30px rgba(47,128,255,.45); }
 .kw-lead { font-size: 1.2rem; font-weight: 300; color: #2A3550; max-width: 34ch; margin: 14px 0 18px; }
-.kw-lead b { color: #2F80FF; font-weight: 700; }
+.kw-lead b { color: #1a6cc0; font-weight: 700; }
 .kw-pills { display: flex; gap: 10px; flex-wrap: wrap; }
 .kw-pills span { padding: 9px 20px; border-radius: 999px; font-size: .88rem; font-weight: 600; }
 .kw-pills .p1 { background: #05070D; color: #fff; }
-.kw-pills .p2 { background: linear-gradient(135deg, #2F80FF, #4FB3FF); color: #fff; }
+.kw-pills .p2 { background: linear-gradient(135deg, #1a6cc0, #4FB3FF); color: #fff; }
 .kw-pills .p3 { background: #fff; color: #05070D; box-shadow: 0 6px 18px rgba(10,30,80,.12); }
 
 /* glossy blue banner card (like the "kWh synced" banner) */
@@ -93,8 +94,8 @@ html, body, [class*="css"], .stApp { font-family: 'Sora', 'Segoe UI', sans-serif
 .kw-tile { background: #fff; border-radius: 22px; padding: 16px 18px; box-shadow: 0 10px 28px rgba(20,60,140,.10); }
 .kw-tile .top { display: flex; justify-content: space-between; align-items: center; }
 .kw-tile .nm { font-weight: 700; font-size: .98rem; color: #05070D; }
-.kw-tile .on { font-size: .66rem; letter-spacing: .1em; font-weight: 700; color: #fff; background: #2F80FF; padding: 3px 10px; border-radius: 999px; }
-.kw-tile .kw { font-size: 1.7rem; font-weight: 800; color: #2F80FF; letter-spacing: -1px; margin-top: 10px; }
+.kw-tile .on { font-size: .66rem; letter-spacing: .1em; font-weight: 700; color: #fff; background: #1a6cc0; padding: 3px 10px; border-radius: 999px; }
+.kw-tile .kw { font-size: 1.7rem; font-weight: 800; color: #1a6cc0; letter-spacing: -1px; margin-top: 10px; }
 .kw-tile .kw small { font-size: .75rem; font-weight: 600; color: #6C7A96; letter-spacing: 0; }
 .kw-tile .ft { font-size: .8rem; color: #4A5876; margin-top: 2px; }
 .kw-tile.top1 { background: linear-gradient(135deg, #1B5FE6, #4FB3FF); }
@@ -103,23 +104,23 @@ html, body, [class*="css"], .stApp { font-family: 'Sora', 'Segoe UI', sans-serif
 
 /* inner page header */
 .kw-page { margin: 0 0 14px; }
-.kw-eyebrow { display: inline-block; color: #2F80FF; background: #fff; padding: 5px 14px; border-radius: 999px; letter-spacing: .2em;
+.kw-eyebrow { display: inline-block; color: #1a6cc0; background: #fff; padding: 5px 14px; border-radius: 999px; letter-spacing: .2em;
               font-size: .68rem; font-weight: 700; box-shadow: 0 6px 16px rgba(47,128,255,.15); }
 .kw-page h1 { margin: 10px 0 2px; font-weight: 300; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -1px; color: #05070D; }
 .kw-page p { margin: 0; color: #4A5876; font-weight: 300; }
-.kw-page .kw-line { width: 80px; height: 5px; border-radius: 5px; background: linear-gradient(90deg, #2F80FF, #7FD0FF); margin-top: 12px; }
+.kw-page .kw-line { width: 80px; height: 5px; border-radius: 5px; background: linear-gradient(90deg, #1a6cc0, #7FD0FF); margin-top: 12px; }
 
 /* metrics */
 [data-testid="stMetric"] { background: #fff; border-radius: 20px; padding: 18px 20px; box-shadow: 0 10px 28px rgba(20,60,140,.10);
-                           border-top: 4px solid #2F80FF; }
+                           border-top: 4px solid #1a6cc0; }
 [data-testid="stMetricLabel"] { color: #6C7A96; text-transform: uppercase; letter-spacing: .1em; font-size: .7rem; }
 [data-testid="stMetricValue"] { font-weight: 800; color: #05070D; font-size: 2rem; letter-spacing: -1px; }
 
 /* buttons, forms, tables */
 .stButton > button, .stFormSubmitButton > button, .stDownloadButton > button { border-radius: 999px; border: 1px solid #CFE1FF; background: #fff; color: #05070D; font-weight: 600; }
 .stButton > button[kind="primary"], .stFormSubmitButton > button[kind="primary"], .stDownloadButton > button[kind="primary"] {
-  background: linear-gradient(135deg, #2F80FF, #4FB3FF); color: #fff; border: none; box-shadow: 0 10px 24px rgba(47,128,255,.4); }
-.stButton > button:hover, .stFormSubmitButton > button:hover, .stDownloadButton > button:hover { border-color: #2F80FF; color: #2F80FF; }
+  background: linear-gradient(135deg, #1a6cc0, #4FB3FF); color: #fff; border: none; box-shadow: 0 10px 24px rgba(47,128,255,.4); }
+.stButton > button:hover, .stFormSubmitButton > button:hover, .stDownloadButton > button:hover { border-color: #1a6cc0; color: #1a6cc0; }
 .stButton > button[kind="primary"]:hover, .stDownloadButton > button[kind="primary"]:hover { color: #fff; filter: brightness(1.06); }
 [data-testid="stForm"] { background: #fff; border: none; border-radius: 22px; box-shadow: 0 10px 28px rgba(20,60,140,.10); }
 [data-testid="stDataFrame"] { border-radius: 16px; overflow: hidden; box-shadow: 0 10px 28px rgba(20,60,140,.10); }
@@ -170,25 +171,10 @@ def inject_css():
 
 
 def landing_hero(kwh=None, bill=None, rate=None, n_apps=0):
-    """Split title on the left, glossy blue bill banner on the right (real numbers once data exists)."""
+    """Hero with the account's real numbers, or the demo sample before any appliances exist."""
     live = kwh is not None and bill is not None
-    kwh_t = f"{kwh:,.1f}" if live else "346.8"
-    bill_t = f"PHP {bill:,.2f}" if live else "PHP 5,306.04"
-    rate_t = f"{rate:,.2f}" if live and rate else "15.30"
-    tag = "YOUR ESTIMATE" if live else "SAMPLE ESTIMATE"
-    d = date.today()
-    st.markdown(
-        f'<div class="kw-hero"><div>'
-        f'<span class="kw-chip">AI BILL PREDICTOR FOR FILIPINO HOMES</span>'
-        f'<div class="kw-brand"><span class="k1">Kuryente</span><img src="{_uri(_BOLT)}" alt=""><span class="k2">Wise</span></div>'
-        f'<div class="kw-lead">Know your bill <b>before</b> it arrives. Plan with AI, save every month.</div>'
-        f'<div class="kw-pills"><span class="p1">Estimate</span><span class="p2">Predict</span><span class="p3">Save</span></div>'
-        f'</div>'
-        f'<div class="kw-banner"><div class="bt"><span>{tag}</span><i>{d:%b} {d.day}, {d.year}</i></div>'
-        f'<div class="big">{bill_t}</div><div class="sub">estimated bill this month</div>'
-        f'<div class="row"><div><b>{kwh_t} kWh</b>usage</div><div><b>PHP {rate_t}</b>per kWh</div>'
-        f'<div><b>{n_apps if live else 6}</b>appliances</div></div></div>'
-        f'</div>', unsafe_allow_html=True)
+    hero_stage(f"PHP {bill:,.2f}" if live else "PHP 3,750.91", f"{kwh:,.1f}" if live else "284.2",
+               f"{rate:,.2f}" if live else "13.20", f"Your estimate · {n_apps} appliances" if live else "Sample estimate")
 
 
 def feature_cards():
