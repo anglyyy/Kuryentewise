@@ -42,6 +42,12 @@ CSS = """
 [data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"] { background:linear-gradient(180deg,#4da3ef,#1a6cc0 52%,#0a4688) !important; border:1px solid #ffffffa0 !important; color:white !important; }
 [data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-secondaryFormSubmit"] { background:linear-gradient(180deg,#fff,#e4f0ff) !important; border:1px solid #b9d6ff !important; color:#0b4fb8 !important; }
 /* button placement: short pills instead of stretched bars */
+/* centered section titles (card text stays left) */
+[data-testid="stMarkdownContainer"] h3 { text-align:center; }
+.kw-card h3 { text-align:left; }
+/* blue section backgrounds */
+.st-key-helps_section, .st-key-advice_section { background:linear-gradient(180deg,#d4e6ff,#c2dcff); border-radius:28px; padding:1.4rem 1.5rem; margin:.8rem 0; }
+.kw-advice-text { text-align:center; max-width:52rem; margin:0 auto .6rem; }
 .st-key-final_cta { display:flex; justify-content:center; }
 @media(max-width:700px) { .kw-mock { margin-top:1rem; }.kw-mock-row { flex-wrap:wrap; }.kw-mock-row div { min-width:28%; } }
 </style>
@@ -218,17 +224,18 @@ def render():
 
     render_estimator(_open_auth)
 
-    st.markdown("### Three ways it helps")
-    st.markdown(
-        """
+    with st.container(key="helps_section"):
+        st.markdown("### Three ways it helps")
+        st.markdown(
+            """
         <div class="kw-grid">
           <div class="kw-card"><div class="ic">🧮</div><h3>Find the culprit</h3><p>Add your appliances and see which one is quietly eating your pesos.</p></div>
           <div class="kw-card"><div class="ic">🔮</div><h3>Read your bills</h3><p>Enter past bills and see where next month is heading.</p></div>
           <div class="kw-card"><div class="ic">💡</div><h3>Cut smart</h3><p>Get habit changes ranked by how many pesos each one saves.</p></div>
         </div>
         """,
-        unsafe_allow_html=True,
-    )
+            unsafe_allow_html=True,
+        )
 
     st.markdown("### Poke around")
     st.markdown(
@@ -242,10 +249,14 @@ def render():
         unsafe_allow_html=True,
     )
 
-    st.markdown("### Is there AI? Sort of, and it stays local.")
-    st.write("Local machine-learning models compare bill patterns and classify supported questions. Saving tips and anomaly checks use clear calculations on the household data you enter. Nothing is sent to a generative AI service.")
-    with st.expander("Quick questions"):
-        st.markdown("""**Do I need to log in?** No. The estimator works without an account. Sign in only to save appliances and bills.
+    with st.container(key="advice_section"):
+        st.markdown("### Need more advice & Tips?")
+        st.markdown(
+            "<p class='kw-advice-text'>Local machine-learning models compare bill patterns and classify supported questions. Saving tips and anomaly checks use clear calculations on the household data you enter. Nothing is sent to a generative AI service.</p>",
+            unsafe_allow_html=True,
+        )
+        with st.expander("Quick questions"):
+            st.markdown("""**Do I need to log in?** No. The estimator works without an account. Sign in only to save appliances and bills.
 
 **Nganong mag-log in man ko nga wala pa ko kabalo unsa ni nga app?** You can explore this page and try an estimate first. The account forms open only when you choose a button.
 
