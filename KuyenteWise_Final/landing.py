@@ -85,6 +85,8 @@ html body .stApp [data-testid="stMainBlockContainer"] > [data-testid="stVertical
 /* centre the Start saving button */
 .stApp .st-key-final_cta, .stApp .st-key-final_cta [data-testid="stButton"], .stApp .st-key-final_cta .stButton {
   width:100% !important; display:flex !important; justify-content:center !important; }
+html body .stApp .st-key-final_cta button {
+  width:auto !important; min-width:220px; margin:1.2rem auto 0 !important; }
 </style>
 """
 
