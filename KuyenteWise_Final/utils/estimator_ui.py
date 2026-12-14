@@ -37,6 +37,9 @@ CSS = """
 .kw-ap small { color:#4a5878; }
 .kw-ap .price { font-weight:800; color:#0b4a8b; font-size:1.1rem; margin-top:.1rem; }
 .kw-empty { background:#fff; border:1px dashed #b9d6ff; border-radius:22px; padding:1.6rem 1rem; text-align:center; color:#4a5878; margin:.6rem 0 1rem; }
+.stApp .st-key-public_appliance, .stApp .st-key-public_quantity, .stApp .st-key-public_hours,
+.stApp .st-key-public_hours_fridge, .stApp .st-key-public_rate { margin-top: 1.5rem; }
+.stApp .st-key-public_add { margin: 1.5rem 0; }
 </style>
 """
 
