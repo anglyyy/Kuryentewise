@@ -1,6 +1,6 @@
 import streamlit as st
 
-from utils.appliance_picker import appliance_picker, heading_with_remove
+from utils.appliance_picker import appliance_picker, center_title, heading_with_remove
 from utils.appliances import COMMON_APPLIANCES
 from utils.estimator import build_table, total_kwh
 from utils.state import load_demo
@@ -9,7 +9,7 @@ from utils.theme import STRETCH, summary_card
 # Filled at the end of the page, so it always shows the latest rate and appliances.
 summary = st.empty()
 
-st.subheader("Add an appliance")
+center_title("Add an appliance")
 with st.form("add_appliance", clear_on_submit=True):
     first = st.columns(2)
     name = first[0].selectbox("Appliance", list(COMMON_APPLIANCES) + ["Other (custom)"])
@@ -39,7 +39,7 @@ if not apps:
 else:
     tiles = st.container()
 
-st.subheader("Rate and data")
+center_title("Rate and data")
 controls = st.columns([2, 1, 1], vertical_alignment="bottom")
 st.session_state["rate"] = controls[0].number_input(
     "Electricity rate (PHP per kWh)", min_value=1.0, max_value=100.0,

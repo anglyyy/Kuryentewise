@@ -108,3 +108,13 @@ def appliance_picker(table):
                     f'<div class="ft">{float(r["Watts"]):g} W x {r["Qty"]}, {float(r["Hours/day"]):g} h/day</div></div>',
                     unsafe_allow_html=True)
                 st.button(f"Select {name}", key=f"kwpick_{i}", on_click=_toggle, args=(i,))
+
+
+def center_title(text):
+    """Centered section heading in Playfair Display."""
+    st.markdown(
+        "<style>@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap');"
+        ".stApp .kw-center-title { font-family: 'Playfair Display', serif !important;"
+        " font-size: 2rem; font-weight: 700; text-align: center; margin: 0; }</style>"
+        f'<div class="kw-center-title">{escape(text)}</div>',
+        unsafe_allow_html=True)
