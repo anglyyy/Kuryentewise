@@ -115,6 +115,6 @@ def center_title(text):
     st.markdown(
         "<style>@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap');"
         ".stApp .kw-center-title { font-family: 'Playfair Display', serif !important;"
-        " font-size: 2rem; font-weight: 700; text-align: center; margin: 0; }</style>"
-        f'<div class="kw-center-title">{escape(text)}</div>',
+        " font-size: 2rem; font-weight: 700; text-align: center; margin: 1.4rem 0 0; }</style>",
         unsafe_allow_html=True)
+    st.markdown(f'<div class="kw-center-title">{escape(text)}</div>', unsafe_allow_html=True)
