@@ -86,7 +86,9 @@ def _card(name: str, qty: int, hours: float, kwh: float, cost: float) -> str:
 
 def render_estimator(open_auth) -> None:
     st.markdown(CSS, unsafe_allow_html=True)
-    items = st.session_state.setdefault("public_items", [])
+    # Drop entries for appliances that are no longer in the list.
+    items = [i for i in st.session_state.get("public_items", []) if i["name"] in COMMON_APPLIANCES]
+    st.session_state["public_items"] = items
 
     st.markdown("### Try it now — no account needed")
     columns = st.columns([2, 1, 1, 1])
