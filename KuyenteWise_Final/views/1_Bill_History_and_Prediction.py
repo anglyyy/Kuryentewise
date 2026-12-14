@@ -3,14 +3,12 @@ from pathlib import Path
 import streamlit as st
 import plotly.graph_objects as go
 from utils.theme import STRETCH, style_fig, room
+from utils.banner import banner
 from models.predictor import real_data_check
 st.set_page_config(page_title="Bill History & Prediction",page_icon="📈",layout="wide")
 MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
 with room("title", "white"):
- st.markdown("<style>@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap');.kw-banner-bill{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);align-items:center;background:linear-gradient(120deg,#e3eeff,#f7faff);border-radius:28px;overflow:hidden}.kw-banner-bill .txt{padding:2rem 2.2rem}.stApp .kw-banner-bill .big{font-family:'DM Serif Display',Georgia,serif !important;font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.1;color:#0b1b3a}.kw-banner-bill p{margin:.8rem 0 0;color:#4a5878;font-size:1.05rem}.kw-banner-bill img{width:100%;height:340px;object-fit:cover;object-position:center 40%;display:block}@media(max-width:700px){.kw-banner-bill{grid-template-columns:1fr}.kw-banner-bill img{height:220px}}</style>",unsafe_allow_html=True)
- photo=base64.b64encode((Path(__file__).resolve().parents[1]/"assets"/"bill_banner.jpg").read_bytes()).decode()
- st.markdown('<div class="kw-banner-bill"><div class="txt"><div class="big">Bill History &amp; Prediction</div><p>Log bills with their billing days and review the shared household forecast.</p></div>'
-             f'<img src="data:image/jpeg;base64,{photo}" alt="Paying a bill with a card"></div>',unsafe_allow_html=True)
+ banner("Bill History & Prediction","Log bills with their billing days and review the shared household forecast.","banner_bill.jpg",alt="An electricity meter, a bill and money")
 with room("form", "blue"):
  with st.form("add_hist",clear_on_submit=True):
   c=st.columns(5); year=c[0].number_input("Year",min_value=2000,max_value=2100,value=2026); month=c[1].selectbox("Month",range(1,13),format_func=lambda i:MONTHS[i-1]); days=c[2].number_input("Billing days",25,35,30); kwh=c[3].number_input("kWh used",min_value=.1,max_value=100000.0,value=200.0); bill=c[4].number_input("Bill PHP",min_value=0.0,max_value=10000000.0,value=2600.0)

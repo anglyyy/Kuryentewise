@@ -1,20 +1,21 @@
 import streamlit as st
-from utils.theme import hero, room
+import pandas as pd
+from utils.theme import room
+from utils.banner import banner
 from utils.ai_engine import recommendations, detect_anomalies, answer, chat_accuracy
 st.set_page_config(page_title="AI Advisor",page_icon="💡",layout="wide")
 with room("title", "white"):
- hero("AI Energy-Saving Advisor","Local machine-learning classification and household-based rules; no generative AI.")
+ banner("AI Energy-Saving Advisor","Local machine-learning classification and household-based rules; no generative AI.","banner_advisor.jpg",img_w=560,alt="A light bulb and the words save energy")
 with room("actions", "blue"):
  apps=st.session_state["appliances"]; history=st.session_state["history"]; rate=st.session_state["rate"]; forecast=st.session_state["forecast"]
  if not apps: st.info("Add appliances on Home to personalize advice.")
  else:
-  st.subheader("Ranked saving actions"); st.dataframe(recommendations(apps,rate),hide_index=True,use_container_width=True)
+  st.subheader("Ranked saving actions"); st.dataframe(pd.DataFrame(recommendations(apps,rate)).rename(columns={"appliance":"Appliance","action":"Action","saved_kwh":"Saves kWh/month","saved_php":"Saves PHP/month"}),hide_index=True,use_container_width=True)
  if apps:
   from utils.catalog import upgrade_options
   options=upgrade_options(apps,rate)
   st.subheader("Upgrade options from DOE energy labels")
   if options:
-   import pandas as pd
    st.dataframe(pd.DataFrame([{"Appliance":o["appliance"],"Labelled model":f"{o['brand']} {o['model']}","DOE label":o["control_no"],"Saves kWh/month":o["saved_kwh"],"Saves PHP/month":o["saved_php"]} for o in options]),hide_index=True,use_container_width=True)
    st.caption("Estimates from DOE Philippine Energy Label data and your own hours. Check price and payback before buying.")
   else: st.info("No clearly better labelled model found for your current appliances.")
@@ -35,7 +36,7 @@ with room("chat", "blue"):
  chat=st.session_state.setdefault("chat",[])
  for item in chat:
   with st.chat_message(item["role"]): st.markdown(item["content"])
-question=st.chat_input("Ask about biggest use, ref, ac, forecast, savings, anomalies, or total...", max_chars=500)
+question=st.chat_input("Ask about your biggest use, refrigerator, aircon, forecast, savings, anomalies or total...", max_chars=500)
 if question:
  response=answer(question,apps,history,rate,forecast); chat.extend([{"role":"user","content":question},{"role":"assistant","content":response}]); st.rerun()
 with room("chat_note", "blue"):

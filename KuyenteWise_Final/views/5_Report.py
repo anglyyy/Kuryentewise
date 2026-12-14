@@ -3,13 +3,14 @@ import re
 from datetime import date
 
 import streamlit as st
-from utils.theme import STRETCH, hero, room
+from utils.theme import STRETCH, room
+from utils.banner import banner
 from utils.estimator import build_table, total_kwh
 from utils.ai_engine import recommendations
 
 st.set_page_config(page_title="Report", page_icon="📄", layout="wide")
 with room("title", "white"):
-    hero("Downloadable Report", "Summary of your usage, prediction and recommendations.")
+    banner("Downloadable Report", "Summary of your usage, prediction and recommendations.")
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 

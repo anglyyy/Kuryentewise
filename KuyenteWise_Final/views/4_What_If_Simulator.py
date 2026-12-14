@@ -1,12 +1,13 @@
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-from utils.theme import STRETCH, hero, style_fig, PALETTE, room
+from utils.theme import STRETCH, style_fig, PALETTE, room
+from utils.banner import banner
 from utils.estimator import appliance_kwh
 
 st.set_page_config(page_title="What-If Simulator", page_icon="🎚️", layout="wide")
 with room("title", "white"):
-    hero("What-If Simulator", "Change daily hours (e.g. aircon 2 hours less) and see the projected bill right away.")
+    banner("What-If Simulator", "Change daily hours (e.g. aircon 2 hours less) and see the projected bill right away.", "banner_whatif.jpg", alt="A man thinking about a question")
 
 with room("sliders", "blue"):
     apps = st.session_state["appliances"]
