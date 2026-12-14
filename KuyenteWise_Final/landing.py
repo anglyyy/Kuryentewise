@@ -72,7 +72,7 @@ html body .stApp [data-testid="stMainBlockContainer"] > [data-testid="stVertical
   padding:4rem max(1.2rem, calc((100% - 1150px) / 2)) !important; }
 .stApp .st-key-room_hero { background:#ffffff; padding-top:1.5rem !important; padding-bottom:2.5rem !important; }
 .stApp .st-key-room_try { background:#e3eeff; }
-.stApp .st-key-room_try .kw-ap-arch { background:#0B1E3F; }
+.stApp .st-key-room_try .kw-ap-arch { background:#1D3D70; }
 .stApp .st-key-room_helps { background:#ffffff; }
 .stApp .st-key-room_poke { background:#f3f8ff; }
 .stApp .st-key-room_cta { background:linear-gradient(120deg,#0B1B3A,#0f5cab); }
