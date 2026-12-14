@@ -3,12 +3,13 @@ import re
 from datetime import date
 
 import streamlit as st
-from utils.theme import STRETCH, hero
+from utils.theme import STRETCH, hero, room
 from utils.estimator import build_table, total_kwh
 from utils.ai_engine import recommendations
 
 st.set_page_config(page_title="Report", page_icon="📄", layout="wide")
-hero("Downloadable Report", "Summary of your usage, prediction and recommendations.")
+with room("title", "white"):
+    hero("Downloadable Report", "Summary of your usage, prediction and recommendations.")
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -129,32 +130,34 @@ md_text = build_markdown()
 html_text = build_html()
 csv_text = table.to_csv(index=False)
 
-b = st.columns(3)
-b[0].download_button("Download report (HTML)", html_text, "kuryentewise_report.html", "text/html",
-                     type="primary", **STRETCH)
-b[1].download_button("Download report (Markdown)", md_text, "kuryentewise_report.md", "text/markdown",
-                     **STRETCH)
-b[2].download_button("Download appliance table (CSV)", csv_text, "kuryentewise_appliances.csv", "text/csv",
-                     **STRETCH)
-st.caption("Tip: open the HTML file in your browser and choose Print > Save as PDF.")
-st.divider()
+with room("download", "blue"):
+    b = st.columns(3)
+    b[0].download_button("Download report (HTML)", html_text, "kuryentewise_report.html", "text/html",
+                         type="primary", **STRETCH)
+    b[1].download_button("Download report (Markdown)", md_text, "kuryentewise_report.md", "text/markdown",
+                         **STRETCH)
+    b[2].download_button("Download appliance table (CSV)", csv_text, "kuryentewise_appliances.csv", "text/csv",
+                         **STRETCH)
+    st.caption("Tip: open the HTML file in your browser and choose Print > Save as PDF.")
+    st.divider()
 
-# on-screen preview
-st.header("KuryenteWise Report")
-st.caption(f"Generated: {today_str}")
-st.subheader("1. Appliance usage and estimated bill")
-st.write(f"Electricity rate: PHP {rate:g} per kWh")
-st.dataframe(table, hide_index=True, **STRETCH)
-st.markdown(f"**Estimated monthly usage:** {kwh:,.1f} kWh  \n**Estimated monthly bill:** PHP {bill:,.2f}")
-st.markdown(f"**Biggest energy consumers:** {biggest}")
-st.subheader("2. Bill history")
-if hist:
-    st.dataframe([{"Year": x.get("year",2026), "Month": MONTHS[x["month"] - 1], "Days": x.get("days",30), "kWh": x["kwh"], "Bill (PHP)": x["bill"]} for x in hist],
-                 hide_index=True, **STRETCH)
-else:
-    st.info("No bill history yet. Add months on the Bill History page.")
-st.subheader("3. Next-month prediction")
-st.markdown(f"Predicted usage: **{pred:,.1f} kWh**  \nPredicted bill: **PHP {pred_bill:,.2f}**  \nMethod: {method}  \n{forecast['range_label']}: {forecast['low']:,.1f}–{forecast['high']:,.1f} kWh  \nTraining source: {forecast['source']}")
-st.subheader("4. Energy-saving recommendations")
-st.markdown(tips)
-st.caption(f"Source: {tips_source}")
+with room("preview", "white"):
+    # on-screen preview
+    st.header("KuryenteWise Report")
+    st.caption(f"Generated: {today_str}")
+    st.subheader("1. Appliance usage and estimated bill")
+    st.write(f"Electricity rate: PHP {rate:g} per kWh")
+    st.dataframe(table, hide_index=True, **STRETCH)
+    st.markdown(f"**Estimated monthly usage:** {kwh:,.1f} kWh  \n**Estimated monthly bill:** PHP {bill:,.2f}")
+    st.markdown(f"**Biggest energy consumers:** {biggest}")
+    st.subheader("2. Bill history")
+    if hist:
+        st.dataframe([{"Year": x.get("year",2026), "Month": MONTHS[x["month"] - 1], "Days": x.get("days",30), "kWh": x["kwh"], "Bill (PHP)": x["bill"]} for x in hist],
+                     hide_index=True, **STRETCH)
+    else:
+        st.info("No bill history yet. Add months on the Bill History page.")
+    st.subheader("3. Next-month prediction")
+    st.markdown(f"Predicted usage: **{pred:,.1f} kWh**  \nPredicted bill: **PHP {pred_bill:,.2f}**  \nMethod: {method}  \n{forecast['range_label']}: {forecast['low']:,.1f}–{forecast['high']:,.1f} kWh  \nTraining source: {forecast['source']}")
+    st.subheader("4. Energy-saving recommendations")
+    st.markdown(tips)
+    st.caption(f"Source: {tips_source}")

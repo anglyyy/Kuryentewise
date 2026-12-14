@@ -206,9 +206,21 @@ h2, h3 { font-weight: 700; color: #05070D; letter-spacing: -.5px; }
 .stApp .block-container, .stApp .stMainBlockContainer, .stApp [data-testid="stMainBlockContainer"] {
   margin: 0 !important; width: 100% !important; max-width: 100% !important;
   background: transparent; border-radius: 0; box-shadow: none; box-sizing: border-box;
-  padding: 1.2rem max(1rem, calc((100% - 1150px) / 2)) 7rem !important; }
+  padding: 0 0 7rem !important; }
+/* rooms: full-width sections like the landing page */
+.stApp [data-testid="stMainBlockContainer"]:has(.st-key-kw_top) > [data-testid="stVerticalBlock"] { gap: 0 !important; }
+.stApp .st-key-kw_top, .stApp [class*="st-key-sec_"] { box-sizing: border-box; width: 100% !important;
+  padding: 2.5rem max(1rem, calc((100% - 1150px) / 2)) !important; }
+.stApp .st-key-kw_top { background: #fff; padding-top: 1rem !important; padding-bottom: .8rem !important; }
+.stApp [class*="st-key-sec_white_"] { background: #fff; }
+.stApp [class*="st-key-sec_blue_"] { background: #e3eeff; }
 </style>
 """
+
+
+def room(name: str, tone: str = "white"):
+    """A full-width section; tone is "white" or "blue"."""
+    return st.container(key=f"sec_{tone}_{name}")
 
 
 def inject_css():
