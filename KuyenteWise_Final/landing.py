@@ -1,4 +1,5 @@
 """Public landing page with an engaging estimator and account pop-up."""
+import base64
 from pathlib import Path
 
 import streamlit as st
@@ -47,6 +48,10 @@ CSS = """
 .kw-card h3 { text-align:left; }
 .st-key-advice_section { background:linear-gradient(180deg,#d4e6ff,#c2dcff); border-radius:28px; padding:1.4rem 1.5rem; margin:.8rem 0; }
 .kw-advice-text { text-align:center; max-width:52rem; margin:0 auto .6rem; }
+.kw-ways { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:2rem; text-align:center; padding:1rem 0 .6rem; }
+.kw-ways img { width:92px; height:92px; }
+.kw-ways h4 { margin:.6rem 0 .3rem; font-size:1.15rem; font-weight:800; }
+.kw-ways p { margin:0 auto; max-width:17rem; color:#4a5878; font-size:.95rem; }
 @media(max-width:700px) { .kw-mock { margin-top:1rem; }.kw-mock-row { flex-wrap:wrap; }.kw-mock-row div { min-width:28%; } }
 </style>
 """
@@ -200,6 +205,32 @@ AUTH_COPY = {
 }
 
 
+def _icon(body):
+    """Original line icon on a soft blue dot, returned as an <img> tag."""
+    svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'>"
+           "<circle cx='30' cy='30' r='24' fill='#9cc8ff' opacity='.65'/>"
+           "<g fill='none' stroke='#12305c' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'>"
+           f"{body}</g></svg>")
+    return f"<img alt='' src='data:image/svg+xml;base64,{base64.b64encode(svg.encode()).decode()}'>"
+
+
+# magnifier over a fingerprint
+FIND_ICON = _icon(
+    "<circle cx='42' cy='42' r='28'/><path d='M63 63l8 8'/><path d='M70 74l4-4 13 13-4 4z' fill='#fff'/>"
+    "<g stroke-width='3'><path d='M29 52c-3-13 2-24 13-24s16 9 13 24'/><path d='M36 57c-2-9-3-21 6-21s8 10 6 21'/>"
+    "<path d='M42 45v13'/></g>")
+# bill with a lightning bolt and a down arrow
+BILL_ICON = _icon(
+    "<path d='M26 14h36l12 12v30M54 82H26V14'/><path d='M62 14v12h12'/>"
+    "<path d='M46 24l-9 15h8l-3 12 13-17h-8l5-10z' fill='#4da3ef'/><path d='M36 60h24M36 70h14'/>"
+    "<path d='M70 62v22M62 77l8 8 8-8'/>")
+# scissors cutting a money bill
+CUT_ICON = _icon(
+    "<rect x='12' y='18' width='72' height='34' rx='5' fill='#dcecff'/><circle cx='48' cy='35' r='9'/>"
+    "<path d='M36 30l22 38M60 30L38 68' stroke-width='5'/>"
+    "<circle cx='32' cy='75' r='9' fill='#fff'/><circle cx='64' cy='75' r='9' fill='#fff'/>")
+
+
 def _switch_auth(mode):
     st.session_state["auth_choice"] = mode
 
@@ -257,16 +288,13 @@ def render():
 
     with st.container(key="room_helps"):
         st.markdown("### Three ways it helps")
-        st.markdown(
-            """
-        <div class="kw-grid">
-          <div class="kw-card"><div class="ic">🧮</div><h3>Find the culprit</h3><p>Add your appliances and see which one is quietly eating your pesos.</p></div>
-          <div class="kw-card"><div class="ic">🔮</div><h3>Read your bills</h3><p>Enter past bills and see where next month is heading.</p></div>
-          <div class="kw-card"><div class="ic">💡</div><h3>Cut smart</h3><p>Get habit changes ranked by how many pesos each one saves.</p></div>
-        </div>
-        """,
-            unsafe_allow_html=True,
-        )
+        ways = [
+            (FIND_ICON, "Find the culprit", "Add your appliances and see which one is quietly eating your pesos."),
+            (BILL_ICON, "Read your bills", "Enter past bills and see where next month is heading."),
+            (CUT_ICON, "Cut smart", "Get habit changes ranked by how many pesos each one saves."),
+        ]
+        items = "".join(f"<div>{icon}<h4>{title}</h4><p>{text}</p></div>" for icon, title, text in ways)
+        st.markdown(f"<div class='kw-ways'>{items}</div>", unsafe_allow_html=True)
 
     with st.container(key="room_poke"):
         st.markdown("### Poke around")
