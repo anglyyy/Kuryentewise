@@ -20,10 +20,21 @@ with room("form", "blue"):
 with room("bills", "white"):
  hist=sorted(st.session_state["history"],key=lambda x:(int(x.get("year",2026)),int(x["month"])))
  if not hist: st.info("Add bills to see forecasts."); st.stop()
- st.dataframe([{"Year":x.get("year",2026),"Month":MONTHS[x["month"]-1],"Days":x.get("days",30),"kWh":x["kwh"],"Bill (PHP)":x["bill"]} for x in hist],hide_index=True,**STRETCH)
+ header=st.container()
+ table_key=f"bill_table_{st.session_state.get('bill_table_version',0)}"
+ event=st.dataframe([{"Year":x.get("year",2026),"Month":MONTHS[x["month"]-1],"Days":x.get("days",30),"kWh":x["kwh"],"Bill (PHP)":x["bill"]} for x in hist],hide_index=True,key=table_key,on_select="rerun",selection_mode="single-row",**STRETCH)
  labels=[f"{x.get('year',2026)} {MONTHS[x['month']-1]}" for x in hist]
- selected=st.selectbox("Remove bill",["—"]+[f"{i+1}. {label}" for i,label in enumerate(labels)])
- if selected!="—": del st.session_state["history"][int(selected.split(".",1)[0])-1]; st.rerun()
+ picked=[i for i in event.selection.rows if i<len(hist)]
+ with header:
+  st.markdown("<style>@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap');.stApp .kw-bills-title{font-family:'DM Serif Display',Georgia,serif !important;font-size:2.2rem;text-align:center;margin:0}</style>",unsafe_allow_html=True)
+  _,middle,right=st.columns([1,2,1],vertical_alignment="center")
+  middle.markdown('<div class="kw-bills-title">Your Bills</div>',unsafe_allow_html=True)
+  if right.button("Remove",icon=":material/delete:",type="primary",disabled=not picked,key="remove_bill",**STRETCH):
+   del hist[picked[0]]
+   st.session_state["history"]=hist
+   st.session_state["bill_table_version"]=st.session_state.get("bill_table_version",0)+1
+   st.rerun()
+ st.caption("Tick the box beside a bill, then press Remove.")
 with room("forecast", "blue"):
  f=st.session_state["forecast"]; c=st.columns(3); c[0].metric("Next month estimate",f"{f['kwh']:,.1f} kWh"); c[1].metric("Estimated bill",f"PHP {f['kwh']*st.session_state['rate']:,.2f}"); c[2].metric(f["range_label"],f"{f['low']:,.1f}–{f['high']:,.1f} kWh")
  if f.get("synthetic"): st.warning("These forecast metrics come from **simulated** training data, not real collected bills. Treat the accuracy figures as a demonstration (a small number of real surveyed rows are mixed in) until `data/collected_bills.csv` has real bills from at least five households.",icon=":material/science:")
