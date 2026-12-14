@@ -248,21 +248,6 @@ def render():
         unsafe_allow_html=True,
     )
 
-    with st.container(key="advice_section"):
-        st.markdown("### Need more advice & Tips?")
-        st.markdown(
-            "<p class='kw-advice-text'>Local machine-learning models compare bill patterns and classify supported questions. Saving tips and anomaly checks use clear calculations on the household data you enter. Nothing is sent to a generative AI service.</p>",
-            unsafe_allow_html=True,
-        )
-        with st.expander("Quick questions"):
-            st.markdown("""**Do I need to log in?** No. The estimator works without an account. Sign in only to save appliances and bills.
-
-**Nganong mag-log in man ko nga wala pa ko kabalo unsa ni nga app?** You can explore this page and try an estimate first. The account forms open only when you choose a button.
-
-**Does KuryenteWise read my meter?** No. You enter appliance details and bill readings yourself.
-
-**Are forecasts guaranteed?** No. They are estimates based on available bill history, and the app shows the training source.""")
-
     with st.expander("Privacy notice"):
         st.markdown(PRIVACY)
 
