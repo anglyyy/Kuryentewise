@@ -131,30 +131,35 @@ def reset_password(email, code_or_link, new_password):
     client.auth.sign_out({"scope": "local"})
 
 
+def reset_fields():
+    """The three reset steps. Used in the Forgot password pop-up and in the plain expander below."""
+    st.caption("1. Enter your email and send the reset email. 2. In that email, right-click the reset link and copy its "
+               "address (do not open it), or copy the code if there is one. 3. Paste it here with a new password.")
+    email = st.text_input("Account email", key="reset_email")
+    if st.button("Send reset email", key="reset_send"):
+        try:
+            send_reset_email(email)
+            st.success("If that account exists, a reset email is on its way. It can take a minute.")
+        except Exception as exc:
+            st.error(_auth_error(exc))
+    value = st.text_input("Reset link or code", key="reset_value")
+    password = st.text_input("New password", type="password", key="reset_new")
+    if st.button("Change password", key="reset_apply"):
+        if len(password) < 8:
+            st.error("Enter a password with at least 8 characters.")
+        elif not value.strip():
+            st.error("Paste the reset link or code from the email.")
+        else:
+            try:
+                reset_password(email, value, password)
+                st.success("Password changed. Log in with your new password.")
+            except Exception as exc:
+                st.error(f"Password not changed: {exc}")
+
+
 def forgot_password_form():
     with st.expander("Forgot password?"):
-        st.caption("1. Enter your email and send the reset email. 2. In that email, right-click the reset link and copy its "
-                   "address (do not open it), or copy the code if there is one. 3. Paste it here with a new password.")
-        email = st.text_input("Account email", key="reset_email")
-        if st.button("Send reset email", key="reset_send"):
-            try:
-                send_reset_email(email)
-                st.success("If that account exists, a reset email is on its way. It can take a minute.")
-            except Exception as exc:
-                st.error(_auth_error(exc))
-        value = st.text_input("Reset link or code", key="reset_value")
-        password = st.text_input("New password", type="password", key="reset_new")
-        if st.button("Change password", key="reset_apply"):
-            if len(password) < 8:
-                st.error("Enter a password with at least 8 characters.")
-            elif not value.strip():
-                st.error("Paste the reset link or code from the email.")
-            else:
-                try:
-                    reset_password(email, value, password)
-                    st.success("Password changed. Log in with your new password.")
-                except Exception as exc:
-                    st.error(f"Password not changed: {exc}")
+        reset_fields()
 
 
 def get_current_user():
@@ -197,7 +202,7 @@ def _auth_error(exc):
     return "We couldn’t complete that request. Check your connection and try again."
 
 
-def _account_form(register):
+def _account_form(register, on_forgot=None):
     action = "Sign up" if register else "Log in"
     with st.form("register" if register else "login", clear_on_submit=True):
         name = st.text_input("Full name", autocomplete="name") if register else ""
@@ -208,7 +213,11 @@ def _account_form(register):
             st.caption("We store your name, email, appliances and bills only to run your account. You can delete them any time from the Account menu.")
         submitted = st.form_submit_button(action, type="primary", width="stretch")
     if not register:
-        forgot_password_form()
+        if on_forgot:
+            # the landing page passes a callback that opens the separate Reset password pop-up
+            st.button("Forgot password?", key="forgot_link", type="tertiary", on_click=on_forgot)
+        else:
+            forgot_password_form()
     if not submitted:
         return
     if register and not name.strip():

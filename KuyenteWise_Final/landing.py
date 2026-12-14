@@ -5,7 +5,7 @@ from pathlib import Path
 import streamlit as st
 
 from utils.appliances import COMMON_APPLIANCES, DEFAULT_RATE_PER_KWH
-from utils.auth import _account_form
+from utils.auth import _account_form, reset_fields
 from utils.hero import hero_stage
 from utils.estimator import appliance_kwh, duty_cycle
 from utils.estimator_ui import render_estimator
@@ -117,6 +117,7 @@ div[role="dialog"] > div:first-child [data-testid="stMarkdownContainer"] p { vis
   border-radius:18px 48% 48% 18px / 18px 32% 32% 18px;
 }
 .kw-auth-welcome.signup { min-height:600px; }
+.kw-auth-welcome.reset { min-height:620px; }
 .kw-auth-brand { font-size:.72rem; font-weight:700; letter-spacing:.16em; opacity:.9; }
 .kw-auth-welcome h2 {
   color:#fff !important; margin:3rem 0 .2rem !important; padding:0 !important;
@@ -152,13 +153,30 @@ div[role="dialog"] input {
 div[role="dialog"] input[aria-label="Full name"] {
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231b2a3d'%3E%3Ccircle cx='12' cy='8' r='4.5'/%3E%3Cpath d='M3 21c0-4.4 4-7.5 9-7.5s9 3.1 9 7.5z'/%3E%3C/svg%3E") !important;
 }
-div[role="dialog"] input[aria-label="Email"] {
+div[role="dialog"] input[aria-label="Email"],
+div[role="dialog"] input[aria-label="Account email"] {
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231b2a3d'%3E%3Cpath d='M2 5h20v14H2zm2 2v.6l8 5 8-5V7z'/%3E%3C/svg%3E") !important;
 }
 div[role="dialog"] input[aria-label="Password"],
+div[role="dialog"] input[aria-label="New password"],
 div[role="dialog"] input[aria-label="Confirm password"] {
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231b2a3d'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1.5v11h-13V10zm2 0h6V7a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") !important;
 }
+
+div[role="dialog"] input[aria-label="Reset link or code"] {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231b2a3d'%3E%3Cpath d='M10.6 13.4a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 1.4 1.4 1-1a2 2 0 0 1 2.9 2.9l-3 3a2 2 0 0 1-2.9 0zM13.4 10.6a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1-1.4-1.4-1 1a2 2 0 0 1-2.9-2.9l3-3a2 2 0 0 1 2.9 0z'/%3E%3C/svg%3E") !important;
+}
+
+/* Forgot password link and the Reset password pop-up buttons */
+div[role="dialog"] .st-key-forgot_link { margin:.2rem 0 .3rem; }
+div[role="dialog"] .st-key-reset_send button, div[role="dialog"] .st-key-reset_apply button {
+  width:100% !important; border-radius:8px !important; padding:.6rem 1rem !important; box-shadow:none !important;
+}
+div[role="dialog"] .st-key-reset_send button { background:#e3eeff !important; border:1px solid #b9d6ff !important; }
+div[role="dialog"] .st-key-reset_send button, div[role="dialog"] .st-key-reset_send button * { color:#0b4a8b !important; }
+div[role="dialog"] .st-key-reset_apply button { background:#0b4a8b !important; border:0 !important; box-shadow:0 8px 18px #0b4a8b40 !important; }
+div[role="dialog"] .st-key-reset_apply button, div[role="dialog"] .st-key-reset_apply button * { color:#fff !important; }
+div[role="dialog"] .st-key-reset_apply button:hover { background:#093d73 !important; }
 
 /* solid navy submit button (overrides the landing page's pill buttons) */
 div[role="dialog"] [data-testid="stFormSubmitButton"] button,
@@ -183,7 +201,7 @@ div[role="dialog"] [data-testid="stBaseButton-tertiary"] {
 
 /* ---------- mobile ---------- */
 @media (max-width:640px) {
-  .kw-auth-welcome, .kw-auth-welcome.signup { min-height:170px; padding:1.2rem; border-radius:18px; }
+  .kw-auth-welcome, .kw-auth-welcome.signup, .kw-auth-welcome.reset { min-height:170px; padding:1.2rem; border-radius:18px; }
   .kw-auth-welcome h2 { margin:.8rem 0 .2rem !important; font-size:1.5rem !important; }
   .kw-auth-welcome p { display:none; }
   .kw-auth-orb.one { width:120px; height:120px; left:auto; right:-30px; bottom:-50px; }
@@ -197,6 +215,21 @@ div[role="dialog"] [data-testid="stBaseButton-tertiary"] {
 AUTH_COPY = {
     "Log in": ("Welcome back", "Log in to open your saved household."),
     "Sign up": ("Create your free account", "Save appliances, bills, forecasts, and reports."),
+    "Reset password": ("Reset your password", "Get a reset email, then choose a new password."),
+}
+
+# left blue panel text: heading, tagline, small paragraph
+_WELCOME = ("WELCOME", "YOUR HOME, YOUR KURYENTE", "Understand your electricity use and keep your household bills in view.")
+PANEL_COPY = {
+    "Log in": _WELCOME,
+    "Sign up": _WELCOME,
+    "Reset password": ("RESET", "GET BACK TO YOUR KURYENTE", "Enter your email, then paste the link from the email to choose a new password."),
+}
+# line next to the bottom link: question, link label
+SWITCH_COPY = {
+    "Log in": ("Don’t have an account?", "Sign up"),
+    "Sign up": ("Already have an account?", "Log in"),
+    "Reset password": ("Remembered your password?", "Log in"),
 }
 
 
@@ -230,18 +263,25 @@ def _switch_auth(mode):
     st.session_state["auth_choice"] = mode
 
 
+def _open_reset():
+    """Called by the Forgot password? link: show the Reset password pop-up."""
+    st.session_state["auth_choice"] = "Reset password"
+
+
 @st.dialog("KuryenteWise", width="medium")
 def auth_dialog():
     choice = st.session_state.get("auth_choice", "Sign up")
     register = choice == "Sign up"
+    panel_class = {"Sign up": "signup", "Reset password": "reset"}.get(choice, "")
+    heading, tagline, blurb = PANEL_COPY[choice]
     left, right = st.columns([.9, 1.1], gap="medium", vertical_alignment="top")
     with left:
         st.markdown(
-            f"<div class='kw-auth-welcome {'signup' if register else ''}'>"
+            f"<div class='kw-auth-welcome {panel_class}'>"
             "<div class='kw-auth-brand'>⚡ KURYENTEWISE</div>"
-            "<h2>WELCOME</h2>"
-            "<div class='kw-auth-headline'>YOUR HOME, YOUR KURYENTE</div>"
-            "<p>Understand your electricity use and keep your household bills in view.</p>"
+            f"<h2>{heading}</h2>"
+            f"<div class='kw-auth-headline'>{tagline}</div>"
+            f"<p>{blurb}</p>"
             "<i class='kw-auth-orb one'></i><i class='kw-auth-orb two'></i>"
             "</div>",
             unsafe_allow_html=True,
@@ -249,14 +289,14 @@ def auth_dialog():
     with right:
         title, subtitle = AUTH_COPY[choice]
         st.markdown(f"<div class='kw-auth-title'>{title}</div><div class='kw-auth-sub'>{subtitle}</div>", unsafe_allow_html=True)
-        _account_form(register)
+        if choice == "Reset password":
+            reset_fields()
+        else:
+            _account_form(register, on_forgot=_open_reset)
         st.markdown("<div class='kw-auth-or'>or</div>", unsafe_allow_html=True)
         prompt, link = st.columns([1.35, 1], gap="small", vertical_alignment="center")
-        other = "Log in" if register else "Sign up"
-        prompt.markdown(
-            f"<div class='kw-auth-switch'>{'Already have an account?' if register else 'Don’t have an account?'}</div>",
-            unsafe_allow_html=True,
-        )
+        question, other = SWITCH_COPY[choice]
+        prompt.markdown(f"<div class='kw-auth-switch'>{question}</div>", unsafe_allow_html=True)
         link.button(other, key="auth_switch", type="tertiary", on_click=_switch_auth, args=(other,))
 
 
