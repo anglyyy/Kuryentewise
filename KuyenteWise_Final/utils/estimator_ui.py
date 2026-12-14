@@ -49,7 +49,8 @@ CSS = """
 .kw-ap .price { font-weight:800; color:#0b4a8b; font-size:1.1rem; margin-top:.1rem; }
 .kw-empty { background:#fff; border:1px dashed #b9d6ff; border-radius:22px; padding:1.6rem 1rem; text-align:center; color:#4a5878; margin:.6rem 0 1rem; }
 .stApp .st-key-public_appliance, .stApp .st-key-public_quantity, .stApp .st-key-public_hours,
-.stApp .st-key-public_hours_fridge, .stApp .st-key-public_rate { margin-top: 1.5rem; }
+.stApp .st-key-public_hours_fridge, .stApp .st-key-public_rate,
+.stApp [class*="st-key-public_watts"] { margin-top: 1.5rem; }
 .stApp .st-key-public_add { margin: 1.5rem 0; }
 </style>
 """
@@ -73,13 +74,13 @@ def _clear() -> None:
     st.session_state["public_items"] = []
 
 
-def _card(name: str, qty: int, hours: float, kwh: float, cost: float) -> str:
+def _card(name: str, qty: int, watts: int, hours: float, kwh: float, cost: float) -> str:
     uri = _image_uri(name)
     inner = f'<img src="{uri}" alt="{escape(name)}">' if uri else '<span class="ph">⚡</span>'
     return (
         f'<div class="kw-ap"><div class="kw-ap-arch">{inner}</div>'
         f"<h4>{escape(name)}</h4>"
-        f"<small>{qty} × {hours:g} h/day · {kwh:,.1f} kWh</small>"
+        f"<small>{qty} × {watts:,} W · {hours:g} h/day · {kwh:,.1f} kWh</small>"
         f'<div class="price">PHP {cost:,.2f}</div></div>'
     )
 
@@ -91,15 +92,18 @@ def render_estimator(open_auth) -> None:
     st.session_state["public_items"] = items
 
     st.markdown("### Try it now — no account needed")
-    columns = st.columns([2, 1, 1, 1])
+    columns = st.columns([2, 1, 1, 1, 1])
     name = columns[0].selectbox("Choose an appliance", list(COMMON_APPLIANCES), key="public_appliance")
     quantity = columns[1].number_input("How many?", min_value=1, max_value=20, value=1, key="public_quantity")
+    # The key includes the name so the default updates when the appliance changes.
+    watts_input = columns[2].number_input("Watts each", min_value=1, max_value=10000,
+                                          value=int(COMMON_APPLIANCES[name]), step=5, key=f"public_watts_{name}")
     is_fridge = duty_cycle(name) < 1
-    hours = columns[2].number_input("Hours plugged in daily" if is_fridge else "Hours used daily", min_value=0.0, max_value=24.0,
+    hours = columns[3].number_input("Hours plugged in daily" if is_fridge else "Hours used daily", min_value=0.0, max_value=24.0,
                                     value=24.0 if is_fridge else 4.0, step=0.5, key="public_hours_fridge" if is_fridge else "public_hours")
-    rate = columns[3].number_input("Your PHP/kWh rate", min_value=1.0, max_value=100.0, value=float(DEFAULT_RATE_PER_KWH), step=0.1, key="public_rate")
+    rate = columns[4].number_input("Your PHP/kWh rate", min_value=1.0, max_value=100.0, value=float(DEFAULT_RATE_PER_KWH), step=0.1, key="public_rate")
     if st.button("Add appliance", type="primary", icon=":material/add:", key="public_add"):
-        items.append({"name": name, "qty": int(quantity), "hours": float(hours)})
+        items.append({"name": name, "qty": int(quantity), "watts": int(watts_input), "hours": float(hours)})
 
     if not items:
         st.markdown('<div class="kw-empty">Add your first appliance to see your estimate.</div>', unsafe_allow_html=True)
@@ -107,7 +111,7 @@ def render_estimator(open_auth) -> None:
 
     rows = []
     for item in items:
-        watts = COMMON_APPLIANCES[item["name"]]
+        watts = item.get("watts", COMMON_APPLIANCES[item["name"]])
         kwh = appliance_kwh(watts, item["qty"], item["hours"], name=item["name"])
         rows.append((item, watts, kwh, kwh * rate))
     total_kwh = sum(r[2] for r in rows)
@@ -121,9 +125,9 @@ def render_estimator(open_auth) -> None:
 
     for start in range(0, len(rows), PER_ROW):
         cols = st.columns(PER_ROW)
-        for col, (index, (item, _, kwh, cost)) in zip(cols, enumerate(rows[start:start + PER_ROW], start)):
+        for col, (index, (item, watts, kwh, cost)) in zip(cols, enumerate(rows[start:start + PER_ROW], start)):
             with col:
-                st.markdown(_card(item["name"], item["qty"], item["hours"], kwh, cost), unsafe_allow_html=True)
+                st.markdown(_card(item["name"], item["qty"], watts, item["hours"], kwh, cost), unsafe_allow_html=True)
                 st.button("Remove", key=f"public_rm_{index}", type="tertiary", icon=":material/close:", on_click=_remove, args=(index,), width="stretch")
 
     savable = [r for r in rows if duty_cycle(r[0]["name"]) >= 1]
