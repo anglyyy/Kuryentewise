@@ -114,11 +114,15 @@ def send_reset_email(email):
 
 
 def reset_password(email, code_or_link, new_password):
-    """Accept either the emailed code or the copied reset link."""
+    """Accept the emailed code, the copied reset link, or the address it opened."""
     value = code_or_link.strip()
     client = _recovery_client()
-    if value.lower().startswith("http"):
-        query = parse_qs(urlparse(value).query)
+    parts = urlparse(value)
+    opened = parse_qs(parts.fragment)
+    if "access_token" in opened and "refresh_token" in opened:
+        client.auth.set_session(opened["access_token"][0], opened["refresh_token"][0])
+    elif value.lower().startswith("http"):
+        query = parse_qs(parts.query)
         token = (query.get("token_hash") or query.get("token") or [""])[0]
         client.auth.verify_otp({"token_hash": token, "type": "recovery"})
     else:
@@ -149,8 +153,8 @@ def forgot_password_form():
                 try:
                     reset_password(email, value, password)
                     st.success("Password changed. Log in with your new password.")
-                except Exception:
-                    st.error("That link or code did not work. It may be used or expired, so send a new email.")
+                except Exception as exc:
+                    st.error(f"Password not changed: {exc}")
 
 
 def get_current_user():
