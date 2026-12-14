@@ -181,19 +181,22 @@ def real_data_check():
         predicted = model.predict(rows[FEATURES])
         return {"households": int(raw.household_id.nunique()), "tested": int(rows.household_id.nunique()),
                 "predictions": len(rows), "model_mae": float(mean_absolute_error(rows.target, predicted)),
-                "naive_mae": float(mean_absolute_error(rows.target, rows.lag1)), "loho": False}
+                "naive_mae": float(mean_absolute_error(rows.target, rows.lag1)),
+                "avg3_mae": float(mean_absolute_error(rows.target, rows.avg3)), "loho": False}
     # Surveyed rows are in the training table, so retrain without each household in turn.
     from sklearn.base import clone
     data, _ = load_training_data()
     survey_ids = [h for h in data.household_id.unique() if str(h).startswith(("Household", "Main"))]
-    model_err, naive_err = [], []
+    model_err, naive_err, avg3_err = [], [], []
     for household in survey_ids:
         test = data[data.household_id == household]
         fitted = clone(model).fit(data[data.household_id != household][FEATURES], data[data.household_id != household].target)
         model_err.extend(np.abs(test.target.to_numpy() - fitted.predict(test[FEATURES])))
         naive_err.extend(np.abs(test.target.to_numpy() - test.lag1.to_numpy()))
+        avg3_err.extend(np.abs(test.target.to_numpy() - test.avg3.to_numpy()))
     return {"households": len(survey_ids), "tested": len(survey_ids), "predictions": len(model_err),
-            "model_mae": float(np.mean(model_err)), "naive_mae": float(np.mean(naive_err)), "loho": True}
+            "model_mae": float(np.mean(model_err)), "naive_mae": float(np.mean(naive_err)),
+            "avg3_mae": float(np.mean(avg3_err)), "loho": True}
 
 
 def session_forecast(history, appliance_est):

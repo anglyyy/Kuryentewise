@@ -42,3 +42,5 @@ def test_real_data_check_runs():
     check = real_data_check()
     # surveyed rows are now trained on, so the check is leave-one-household-out over all 22
     assert check["households"] == 22 and check["tested"] == 22 and check["predictions"] == 59 and check["loho"] is True
+    # the 3-bill average is a second simple baseline shown beside the last-bill baseline
+    assert check["avg3_mae"] > 0

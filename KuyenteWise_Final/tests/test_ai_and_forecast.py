@@ -156,7 +156,7 @@ def test_custom_appliance_with_zero_watts_shows_error():
 
 def test_bill_history_days_and_synthetic_warning():
     forecast = session_forecast(DEMO_HISTORY, 346.8)
-    at = _app("pages/1_Bill_History_and_Prediction.py", history=list(DEMO_HISTORY), rate=13.2, forecast=forecast)
+    at = _app("views/1_Bill_History_and_Prediction.py", history=list(DEMO_HISTORY), rate=13.2, forecast=forecast)
     at.run()
     days = next(n for n in at.number_input if n.label == "Billing days")
     assert (days.min, days.max) == (25, 35)
@@ -174,7 +174,7 @@ def test_report_ignores_stale_ai_tips_and_html_has_range_and_source(monkeypatch)
     # The page calls download_button on columns, so record it on DeltaGenerator.
     monkeypatch.setattr(DeltaGenerator, "download_button", record)
     forecast = session_forecast(DEMO_HISTORY, 346.8)
-    at = _app("pages/5_Report.py", appliances=DEMO_APPLIANCES, history=DEMO_HISTORY, rate=13.2,
+    at = _app("views/5_Report.py", appliances=DEMO_APPLIANCES, history=DEMO_HISTORY, rate=13.2,
               forecast=forecast, ai_tips="STALE TIPS")
     at.run()
     assert not at.exception

@@ -47,7 +47,7 @@ with room("check", "white"):
  check=real_data_check()
  if check:
   st.subheader("Check against surveyed households")
-  r=st.columns(3); r[0].metric("Model average error",f"{check['model_mae']:.1f} kWh"); r[1].metric("Last-bill average error",f"{check['naive_mae']:.1f} kWh"); r[2].metric("Predictions tested",check["predictions"])
+  r=st.columns(4); r[0].metric("Model average error",f"{check['model_mae']:.1f} kWh"); r[1].metric("Last-bill average error",f"{check['naive_mae']:.1f} kWh"); r[2].metric("3-bill average error",f"{check['avg3_mae']:.1f} kWh"); r[3].metric("Predictions tested",check["predictions"])
   better="smaller" if check["model_mae"]<check["naive_mae"] else "not smaller"
   if check.get("loho"): st.caption(f"The model's error is {better} than simply repeating the last bill. Each of the {check['households']} surveyed households was held out in turn while the model trained on the rest, so none was tested on its own data. Readings mix utility bills, bill-chart estimates and tenant interviews, so treat this as a small early check.")
   else: st.caption(f"The model's error is {better} than simply repeating the last bill. Only {check['tested']} of {check['households']} surveyed households have enough consecutive months to test. The simulated household sizes were widened after seeing how small some surveyed homes are. Readings mix utility bills, bill-chart estimates and tenant interviews, so treat this as a small early check.")

@@ -1,0 +1,72 @@
+question,intent
+which of my gadgets eats the most electricity,biggest
+unsa nga gamit ang pinakadako muubos sa kuryente,biggest
+alin sa mga appliances ko ang pinakamalakas kumain ng kuryente,biggest
+top consumer sa balay nako unsa,biggest
+what drains my power the most at home,biggest
+ano ang pinaka-matakaw sa kuryente dito sa bahay,biggest
+pinakamahal nga appliance sa bill,biggest
+how much power does my washing machine use,appliance
+pila ang konsumo sa akong electric fan,appliance
+magkano kinakain ng ref ko kada buwan,appliance
+kuryente sa tv unsa kadako,appliance
+how many kwh is my rice cooker per month,appliance
+gaano karaming kuryente ang ginagamit ng laptop ko,appliance
+cost sa akong aircon kada adlaw,appliance
+what will my bill be next month,forecast
+pila kaha akong bayad sa sunod bulan,forecast
+magkano kaya babayaran ko sa susunod na buwan,forecast
+predict my electricity for january,forecast
+tantya sa akong konsumo sunod semana,forecast
+can you estimate my upcoming bill,forecast
+asa man padulong akong bill karon,forecast
+give me ways to lower my electric bill,save
+unsaon nako pagpaubos sa akong bayad sa kuryente,save
+paano ako makakatipid sa kuryente,save
+any tips para dili mahal ang bill,save
+how do i cut down my consumption,save
+tulungan mo ko magtipid ng kuryente,save
+unsa pwede nako buhaton para makatipid,save
+why is my bill so high this month,anomaly
+nganong misaka man ang bill nako ron,anomaly
+bakit ang taas ng bill ko ngayon,anomaly
+is there something weird in my usage,anomaly
+nay problema ba sa akong konsumo kay kalit ra misaka,anomaly
+any unusual spike in my electricity,anomaly
+ang laki ng singil ngayon parang mali,anomaly
+what is my bill right now,bill
+pila akong bayranan karon nga bulan,bill
+magkano ang bill ko ngayon,bill
+latest electric bill ko,bill
+how much do i owe this month,bill
+akong bill sa niaging bulan pila,bill
+current amount due,bill
+how many kwh did i use in total,total
+tanan nako nga konsumo pila,total
+kabuuang konsumo ko sa kuryente,total
+sum of all my appliances usage,total
+pila ang gibuok nga kwh sa balay,total
+total kwh nga gamit nako,total
+overall electricity consumption ko,total
+what can this app do,help
+unsa ni nga app ug unsaon pag gamit,help
+paano ko gagamitin to,help
+help me understand how this works,help
+asa nako makita ang mga features,help
+ano ang kaya mong gawin,help
+how do i use this chatbot,help
+should i buy a new inverter ac,upgrade
+worth ba mag-upgrade sa inverter nga aircon,upgrade
+which refrigerator saves more electricity,upgrade
+unsa nga brand sa tv ang tipid sa kuryente,upgrade
+is replacing my old fan with a new one worth it,upgrade
+anong aircon ang pinaka energy efficient,upgrade
+mas tipid ba ang led nga bulb kaysa sa luma,upgrade
+tell me a funny story,other
+unsa ang lami nga pagkaon sa cebu,other
+ano ang lagay ng panahon bukas,other
+who is the president of the philippines,other
+how do i cook adobo,other
+asa ang pinakamaduol nga simbahan,other
+kumusta ka na,other
+what is the capital of japan,other
