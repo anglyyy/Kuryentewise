@@ -26,7 +26,6 @@ IMAGES = {
     "Laptop": "laptop.png",
     "Desktop computer": "desktop.png",
     "LED light bulb": "led_bulb.png",
-    "Phone charger": "phone_charger.png",
     "Cellphone": "cellphone.png",
     "Microwave oven": "microwave.png",
     "Electric kettle": "kettle.png",
