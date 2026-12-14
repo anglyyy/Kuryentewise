@@ -36,6 +36,7 @@ PER_ROW = 4
 
 CSS = """
 <style>
+.kw-section-title { text-align:center; font-size:1.8rem; font-weight:700; color:#0b4a8b; background:linear-gradient(180deg,#dceaff,#c7dcff); border-radius:22px; padding:1.5rem 1rem; margin:5rem 0 1rem; }
 .kw-total { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; background:linear-gradient(120deg,#0f5cab,#1768dd); color:#fff; border-radius:22px; padding:1.1rem 1.5rem; box-shadow:0 16px 34px #1768dd40; margin:.6rem 0 1rem; }
 .kw-total small { display:block; letter-spacing:.08em; font-size:.75rem; opacity:.9; }
 .kw-total b { font-size:clamp(1.8rem,4vw,2.6rem); font-weight:800; line-height:1.15; }
@@ -91,7 +92,7 @@ def render_estimator(open_auth) -> None:
     items = [i for i in st.session_state.get("public_items", []) if i["name"] in COMMON_APPLIANCES]
     st.session_state["public_items"] = items
 
-    st.markdown("### Try it now — no account needed")
+    st.markdown('<div class="kw-section-title">Try it now — no account needed</div>', unsafe_allow_html=True)
     columns = st.columns([2, 1, 1, 1, 1])
     name = columns[0].selectbox("Choose an appliance", list(COMMON_APPLIANCES), key="public_appliance")
     quantity = columns[1].number_input("How many?", min_value=1, max_value=20, value=1, key="public_quantity")
