@@ -45,11 +45,41 @@ CSS = """
 /* centered section titles (card text stays left) */
 [data-testid="stMarkdownContainer"] h3 { text-align:center; }
 .kw-card h3 { text-align:left; }
-/* blue section backgrounds */
-.st-key-helps_section, .st-key-advice_section { background:linear-gradient(180deg,#d4e6ff,#c2dcff); border-radius:28px; padding:1.4rem 1.5rem; margin:.8rem 0; }
+.st-key-advice_section { background:linear-gradient(180deg,#d4e6ff,#c2dcff); border-radius:28px; padding:1.4rem 1.5rem; margin:.8rem 0; }
 .kw-advice-text { text-align:center; max-width:52rem; margin:0 auto .6rem; }
-.st-key-final_cta { display:flex; justify-content:center; }
 @media(max-width:700px) { .kw-mock { margin-top:1rem; }.kw-mock-row { flex-wrap:wrap; }.kw-mock-row div { min-width:28%; } }
+</style>
+"""
+
+# Each section is a full-width "room" with its own background (landing page only).
+ROOM_CSS = """
+<style>
+/* no top bar and no outer card, so nothing covers the logo */
+.stApp [data-testid="stHeader"] { display:none !important; }
+.stApp { background:#ffffff !important; }
+html body .stApp [data-testid="stMainBlockContainer"] {
+  margin:0 !important; padding:0 !important; width:100% !important; max-width:100% !important;
+  background:transparent !important; border-radius:0 !important; box-shadow:none !important; }
+html body .stApp [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] { gap:0 !important; }
+
+.stApp [class*="st-key-room_"] {
+  box-sizing:border-box; width:100% !important;
+  padding:4rem max(1.2rem, calc((100% - 1150px) / 2)) !important; }
+.stApp .st-key-room_hero { background:#ffffff; padding-top:1.5rem !important; padding-bottom:2.5rem !important; }
+.stApp .st-key-room_try { background:#e3eeff; }
+.stApp .st-key-room_helps { background:#ffffff; }
+.stApp .st-key-room_poke { background:#f3f8ff; }
+.stApp .st-key-room_cta { background:linear-gradient(120deg,#0B1B3A,#0f5cab); }
+.stApp .st-key-room_footer { background:#ffffff; padding-top:.5rem !important; padding-bottom:1rem !important; }
+
+/* the room is the background now, so inner boxes are removed */
+.stApp .st-key-room_try .kw-section-title { background:none; margin:0; padding:0; }
+.stApp .st-key-room_cta .kw-banner { background:none; box-shadow:none; margin:0; padding:0; border-radius:0; }
+.stApp .st-key-room_cta .kw-banner::before, .stApp .st-key-room_cta .kw-banner::after { display:none; }
+
+/* centre the Start saving button */
+.stApp .st-key-final_cta, .stApp .st-key-final_cta [data-testid="stButton"], .stApp .st-key-final_cta .stButton {
+  width:100% !important; display:flex !important; justify-content:center !important; }
 </style>
 """
 
@@ -212,18 +242,20 @@ def _open_auth(label, key, mode, primary=True, full=False):
 
 
 def render():
-    st.markdown(CSS + AUTH_CSS, unsafe_allow_html=True)
+    st.markdown(CSS + ROOM_CSS + AUTH_CSS, unsafe_allow_html=True)
 
-    # the buttons are pinned onto the hero card by the CSS in utils/hero.py
-    with st.container(key="hero_wrap"):
-        hero_stage("PHP 4,488", "340", "13.20", "Next month, if nothing changes",
-                   logo_svg=LOGO.read_text(encoding="utf-8"))
-        _open_auth("Get started", "top_cta", "signup")
-        _open_auth("Generate the bill", "hero_cta", "signup")
+    with st.container(key="room_hero"):
+        # the buttons are pinned onto the hero card by the CSS in utils/hero.py
+        with st.container(key="hero_wrap"):
+            hero_stage("PHP 4,488", "340", "13.20", "Next month, if nothing changes",
+                       logo_svg=LOGO.read_text(encoding="utf-8"))
+            _open_auth("Get started", "top_cta", "signup")
+            _open_auth("Generate the bill", "hero_cta", "signup")
 
-    render_estimator(_open_auth)
+    with st.container(key="room_try"):
+        render_estimator(_open_auth)
 
-    with st.container(key="helps_section"):
+    with st.container(key="room_helps"):
         st.markdown("### Three ways it helps")
         st.markdown(
             """
@@ -236,23 +268,26 @@ def render():
             unsafe_allow_html=True,
         )
 
-    st.markdown("### Poke around")
-    st.markdown(
-        """
+    with st.container(key="room_poke"):
+        st.markdown("### Poke around")
+        st.markdown(
+            """
         <div class="kw-grid">
           <div class="kw-mini"><div class="bars"><span style="height:70%"></span><span style="height:62%"></span><span style="height:55%"></span><span class="on" style="height:46%"></span></div><h4>Bill history</h4><p>See your bills in order and check where the forecast data comes from.</p></div>
           <div class="kw-mini"><div class="bars"><span style="height:70%"></span><span style="height:62%"></span><span style="height:55%"></span><span class="on" style="height:38%"></span></div><h4>What-if simulator</h4><p>Run the aircon one hour less and watch the estimate change.</p></div>
           <div class="kw-mini"><div class="tip">Shorten use · see estimated PHP savings</div><div class="tip">Check alerts against your bills</div><h4>Household insights</h4><p>Spot cost shares, unusual usage, and the easiest ways to save.</p></div>
         </div>
         """,
-        unsafe_allow_html=True,
-    )
+            unsafe_allow_html=True,
+        )
+        with st.expander("Privacy notice"):
+            st.markdown(PRIVACY)
 
-    with st.expander("Privacy notice"):
-        st.markdown(PRIVACY)
-
-    st.markdown("""
+    with st.container(key="room_cta"):
+        st.markdown("""
     <div class="kw-banner"><h2>Know your bill before it knows you.</h2><p>Save your household once, and come back whenever the kuryente feels high.</p></div>
     """, unsafe_allow_html=True)
-    _open_auth("Start saving", "final_cta", "signup")
-    st.markdown('<div class="kw-footer">KuryenteWise · BSIT-3B · Applications Development and Emerging Technologies</div>', unsafe_allow_html=True)
+        _open_auth("Start saving", "final_cta", "signup")
+
+    with st.container(key="room_footer"):
+        st.markdown('<div class="kw-footer">KuryenteWise · BSIT-3B · Applications Development and Emerging Technologies</div>', unsafe_allow_html=True)
