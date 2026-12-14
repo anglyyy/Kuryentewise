@@ -6,33 +6,53 @@ from utils.estimator import build_table, total_kwh
 from utils.state import load_demo
 from utils.theme import STRETCH, summary_card, room
 
+def _add_appliance():
+    """Runs when Add is pressed. Checks the inputs, saves the appliance, then clears the form."""
+    s = st.session_state
+    name = s["add_name"]
+    is_custom = name.startswith("Other")
+    custom = (s.get("add_custom") or "").strip()
+    watts = int(s.get("add_watts") or 0)
+    if is_custom and not custom:
+        s["add_error"] = "Enter the appliance name in the Custom name box before adding."
+        return
+    if is_custom and not watts:
+        s["add_error"] = "Enter the wattage for your custom appliance. Check its label or manual for the watts (W)."
+        return
+    s["appliances"].append({
+        "name": custom if is_custom else name,
+        "watts": watts or COMMON_APPLIANCES[name],
+        "qty": int(s["add_qty"]),
+        "hours": float(s["add_hours"]),
+    })
+    s["add_error"] = None
+    s["add_name"] = list(COMMON_APPLIANCES)[0]
+    s["add_custom"], s["add_watts"], s["add_qty"], s["add_hours"] = "", 0, 1, 4.0
+
+
 # Filled at the end of the page, so it always shows the latest rate and appliances.
 with room("summary", "white"):
     summary = st.empty()
 
 with room("add", "blue"):
     center_title("Add appliance")
-    with st.form("add_appliance", clear_on_submit=True):
+    with st.container(key="add_card"):
         first = st.columns(2)
-        name = first[0].selectbox("Appliance", list(COMMON_APPLIANCES) + ["Other (custom)"])
-        custom_name = first[1].text_input("Custom name (only for Other)", max_chars=50)
+        name = first[0].selectbox("Appliance", list(COMMON_APPLIANCES) + ["Other (custom)"], key="add_name")
+        is_custom = name.startswith("Other")
+        if is_custom:  # the name box only appears for "Other (custom)"
+            first[1].text_input("Custom name (required for Other)", max_chars=50, key="add_custom",
+                                placeholder="e.g. Electric griddle")
         columns = st.columns(4, vertical_alignment="bottom")
-        watts = columns[0].number_input("Watts", min_value=0, max_value=10000, value=0,
-                                        help="Leave at 0 to use the typical wattage.")
-        quantity = columns[1].number_input("Quantity", min_value=1, max_value=50, value=1)
-        hours = columns[2].number_input("Hours/day", min_value=0.0, max_value=24.0, value=4.0, step=0.5)
-        submitted = columns[3].form_submit_button("Add", type="primary", **STRETCH)
-        if submitted:
-            is_custom = name.startswith("Other")
-            if is_custom and not watts:
-                st.error("Enter the wattage for your custom appliance. Check its label or manual for the watts (W).")
-            else:
-                label = custom_name.strip() if is_custom and custom_name.strip() else name
-                appliance_watts = watts or COMMON_APPLIANCES[name]
-                st.session_state["appliances"].append(
-                    {"name": label, "watts": appliance_watts, "qty": int(quantity), "hours": float(hours)}
-                )
-                st.rerun()
+        columns[0].number_input(
+            "Watts", min_value=0, max_value=10000, value=0, key="add_watts",
+            help="Enter the watts from the label or manual." if is_custom
+            else f"Leave at 0 to use the typical {COMMON_APPLIANCES[name]:,} W.")
+        columns[1].number_input("Quantity", min_value=1, max_value=50, value=1, key="add_qty")
+        columns[2].number_input("Hours/day", min_value=0.0, max_value=24.0, value=4.0, step=0.5, key="add_hours")
+        columns[3].button("Add", type="primary", on_click=_add_appliance, **STRETCH)
+        if st.session_state.get("add_error"):
+            st.error(st.session_state["add_error"])
 
 with room("list", "white"):
     apps = st.session_state["appliances"]

@@ -175,6 +175,7 @@ h2, h3 { font-weight: 700; color: #05070D; letter-spacing: -.5px; }
 [data-testid="stHeaderActionElements"] { display: none; }
 .stApp h3 { padding-top: 1.4rem; font-size: 1.35rem; }
 .stApp [data-testid="stForm"] { padding: 1.2rem 1.3rem; }
+.stApp .st-key-add_card { background: #fff; border-radius: 22px; box-shadow: 0 10px 28px rgba(20,60,140,.10); padding: 1.2rem 1.3rem; }
 .stApp .kw-page h1 { margin: 0; padding: 0; font-weight: 700; font-size: clamp(1.7rem, 4vw, 2.3rem); }
 .stApp .kw-page p { margin: 4px 0 0; color: #3d4a66; font-weight: 400; }
 .stApp .kw-page .kw-line { display: none; }
