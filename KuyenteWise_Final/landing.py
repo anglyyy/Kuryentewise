@@ -191,14 +191,6 @@ div[role="dialog"] [data-testid="stBaseButton-tertiary"] {
 </style>
 """
 
-PRIVACY = """**What we store:** your name, email, appliance list, electricity rate and bills.
-
-**Why:** only to show your estimates, forecasts and reports.
-
-**Where:** in Supabase, protected so each account can read only its own household. Your password is handled by Supabase and is never stored by this app. To keep you signed in after a refresh, this browser stores a sign-in token until you log out, so log out on shared computers.
-
-**Your choice:** open **Account** and choose **Delete my account** to remove your account and saved data. This is a student project for BSIT-3B."""
-
 AUTH_COPY = {
     "Log in": ("Welcome back", "Log in to open your saved household."),
     "Sign up": ("Create your free account", "Save appliances, bills, forecasts, and reports."),
@@ -308,8 +300,6 @@ def render():
         """,
             unsafe_allow_html=True,
         )
-        with st.expander("Privacy notice"):
-            st.markdown(PRIVACY)
 
     with st.container(key="room_cta"):
         st.markdown("""
