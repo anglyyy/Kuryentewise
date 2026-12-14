@@ -15,11 +15,23 @@ IMAGES = {
     "Aircon (1.5 HP inverter)": "aircon_inverter.png",
     "Refrigerator": "refrigerator.png",
     "Electric fan (stand)": "fan_stand.png",
+    "Ceiling fan": "ceiling_fan.png",
+    "LED TV (32-43 in)": "led_tv.png",
     "Rice cooker": "rice_cooker.png",
+    "Washing machine": "washing_machine.png",  # older saved and survey entries
+    "Washing machine (without dryer)": "washing_machine.png",
+    "Washing machine (with dryer)": "washing_machine_dryer.png",
+    "Electric iron": "iron.png",
+    "Water dispenser": "water_dispenser.png",
     "Laptop": "laptop.png",
     "Desktop computer": "desktop.png",
+    "LED light bulb": "led_bulb.png",
+    "Phone charger": "phone_charger.png",
+    "Cellphone": "cellphone.png",
+    "Microwave oven": "microwave.png",
     "Electric kettle": "kettle.png",
     "Induction cooker": "induction.png",
+    "Water heater (shower)": "water_heater.png",
 }
 PER_ROW = 4
 
