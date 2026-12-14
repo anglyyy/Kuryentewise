@@ -199,6 +199,14 @@ h2, h3 { font-weight: 700; color: #05070D; letter-spacing: -.5px; }
     width: calc(100% - 16px) !important; max-width: calc(100% - 16px) !important; padding: 1rem .9rem 2rem !important; }
   .kw-summary .pic { display: none; } .kw-summary .txt { padding: 1.2rem; }
 }
+
+/* ---------- full width on every page, same as the landing page ---------- */
+.stApp [data-testid="stHeader"] { display: none !important; }
+.stApp { background: #f3f8ff; }
+.stApp .block-container, .stApp .stMainBlockContainer, .stApp [data-testid="stMainBlockContainer"] {
+  margin: 0 !important; width: 100% !important; max-width: 100% !important;
+  background: transparent; border-radius: 0; box-shadow: none; box-sizing: border-box;
+  padding: 1.2rem max(1rem, calc((100% - 1150px) / 2)) 7rem !important; }
 </style>
 """
 
