@@ -8,7 +8,7 @@ from models.predictor import real_data_check
 st.set_page_config(page_title="Bill History & Prediction",page_icon="📈",layout="wide")
 MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
 with room("title", "white"):
- banner("Bill History & Prediction","Log bills with their billing days and review the shared household forecast.","banner_bill.jpg",alt="An electricity meter, a bill and money")
+ banner("Bill History & Prediction","Log bills with their billing days and review the shared household forecast.","banner_bill.webp",alt="An electricity meter, a bill and money")
 with room("form", "blue"):
  with st.form("add_hist",clear_on_submit=True):
   c=st.columns(5); year=c[0].number_input("Year",min_value=2000,max_value=2100,value=2026); month=c[1].selectbox("Month",range(1,13),format_func=lambda i:MONTHS[i-1]); days=c[2].number_input("Billing days",25,35,30); kwh=c[3].number_input("kWh used",min_value=.1,max_value=100000.0,value=200.0); bill=c[4].number_input("Bill PHP",min_value=0.0,max_value=10000000.0,value=2600.0)

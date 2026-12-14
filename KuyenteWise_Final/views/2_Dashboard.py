@@ -8,7 +8,7 @@ from utils.ai_engine import dashboard_insights
 PIE_COLORS=["#1a6cc0","#f59e0b","#10b981","#ef4444","#8b5cf6","#06b6d4","#ec4899","#84cc16","#64748b","#f97316"]
 st.set_page_config(page_title="Dashboard",page_icon="📊",layout="wide")
 with room("title", "white"):
- banner("Dashboard","See appliance costs and household changes over time.","banner_dashboard.jpg",alt="Charts on a laptop screen")
+ banner("Dashboard","See appliance costs and household changes over time.","banner_dashboard.webp",alt="Charts on a laptop screen")
 with room("costs", "blue"):
  apps=st.session_state["appliances"]; history=sorted(st.session_state["history"],key=lambda x:(x.get("year",2026),x["month"]))
  if apps:

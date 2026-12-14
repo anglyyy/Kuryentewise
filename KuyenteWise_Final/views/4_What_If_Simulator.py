@@ -7,7 +7,7 @@ from utils.estimator import appliance_kwh
 
 st.set_page_config(page_title="What-If Simulator", page_icon="🎚️", layout="wide")
 with room("title", "white"):
-    banner("What-If Simulator", "Change daily hours (e.g. aircon 2 hours less) and see the projected bill right away.", "banner_whatif.jpg", alt="A man thinking about a question")
+    banner("What-If Simulator", "Change daily hours (e.g. aircon 2 hours less) and see the projected bill right away.", "banner_whatif.webp", alt="A man thinking about a question")
 
 with room("sliders", "blue"):
     apps = st.session_state["appliances"]
