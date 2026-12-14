@@ -1,9 +1,10 @@
 import streamlit as st
-from utils.theme import hero, room
+from utils.theme import room
+from utils.banner import banner
 from utils.ai_engine import recommendations, detect_anomalies, answer, chat_accuracy
 st.set_page_config(page_title="AI Advisor",page_icon="💡",layout="wide")
 with room("title", "white"):
- hero("AI Energy-Saving Advisor","Local machine-learning classification and household-based rules; no generative AI.")
+ banner("AI Energy-Saving Advisor","Local machine-learning classification and household-based rules; no generative AI.","banner_advisor.webp",alt="AI Energy-Saving Advisor")
 apps=st.session_state["appliances"]; history=st.session_state["history"]; rate=st.session_state["rate"]; forecast=st.session_state["forecast"]
 chat=st.session_state.setdefault("chat",[])
 
