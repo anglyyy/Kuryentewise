@@ -6,9 +6,9 @@ import streamlit as st
 from utils.estimator_ui import _image_uri
 
 _CSS = """<style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap');
-.stApp .kw-apps-title { font-family: 'Playfair Display', serif !important;
-  font-size: 2rem; font-weight: 700; margin: 0; }
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@800&display=swap');
+.stApp .kw-apps-title { font-family: 'Raleway', sans-serif !important;
+  font-size: 1.8rem; font-weight: 800; text-transform: uppercase; margin: 0; }
 .st-key-kw_tilegrid { display: grid !important; gap: 14px;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); margin: 8px 0 18px; }
 .st-key-kw_tilegrid > * { width: auto !important; min-width: 0; }
@@ -110,11 +110,14 @@ def appliance_picker(table):
                 st.button(f"Select {name}", key=f"kwpick_{i}", on_click=_toggle, args=(i,))
 
 
-def center_title(text):
-    """Centered section heading in Playfair Display."""
+def center_title(text, caps=False):
+    """Centered heading: Playfair Display, or bold all-caps Raleway when caps=True."""
     st.markdown(
-        "<style>@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap');"
+        "<style>@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Raleway:wght@800&display=swap');"
         ".stApp .kw-center-title { font-family: 'Playfair Display', serif !important;"
-        " font-size: 2rem; font-weight: 700; text-align: center; margin: 1.4rem 0 0; }</style>",
+        " font-size: 2rem; font-weight: 700; text-align: center; margin: 1.4rem 0 0; }"
+        ".stApp .kw-center-title.kw-caps { font-family: 'Raleway', sans-serif !important;"
+        " font-size: 1.8rem; font-weight: 800; text-transform: uppercase; }</style>",
         unsafe_allow_html=True)
-    st.markdown(f'<div class="kw-center-title">{escape(text)}</div>', unsafe_allow_html=True)
+    cls = "kw-center-title kw-caps" if caps else "kw-center-title"
+    st.markdown(f'<div class="{cls}">{escape(text)}</div>', unsafe_allow_html=True)

@@ -9,7 +9,7 @@ from utils.theme import STRETCH, summary_card
 # Filled at the end of the page, so it always shows the latest rate and appliances.
 summary = st.empty()
 
-center_title("Add an appliance")
+center_title("Add appliance")
 with st.form("add_appliance", clear_on_submit=True):
     first = st.columns(2)
     name = first[0].selectbox("Appliance", list(COMMON_APPLIANCES) + ["Other (custom)"])
@@ -39,7 +39,7 @@ if not apps:
 else:
     tiles = st.container()
 
-center_title("Rate and data")
+center_title("Rate and data", caps=True)
 controls = st.columns([2, 1, 1], vertical_alignment="bottom")
 st.session_state["rate"] = controls[0].number_input(
     "Electricity rate (PHP per kWh)", min_value=1.0, max_value=100.0,
