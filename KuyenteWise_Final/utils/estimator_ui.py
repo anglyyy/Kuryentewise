@@ -36,6 +36,10 @@ PER_ROW = 4
 
 CSS = """
 <style>
+/* Full screen: no blue sides */
+.stApp, .stApp [data-testid="stAppViewContainer"] { background:#f3f8ff !important; }
+.stApp [data-testid="stMainBlockContainer"], .stApp .block-container { max-width:100% !important; width:100% !important; margin:0 !important; border-radius:0 !important; box-shadow:none !important; }
+
 .kw-section-title { text-align:center; font-size:1.8rem; font-weight:700; color:#0b4a8b; background:linear-gradient(180deg,#dceaff,#c7dcff); border-radius:22px; padding:1.5rem 1rem; margin:5rem 0 1rem; }
 .kw-total { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; background:linear-gradient(120deg,#0f5cab,#1768dd); color:#fff; border-radius:22px; padding:1.1rem 1.5rem; box-shadow:0 16px 34px #1768dd40; margin:.6rem 0 1rem; }
 .kw-total small { display:block; letter-spacing:.08em; font-size:.75rem; opacity:.9; }
