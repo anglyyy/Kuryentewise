@@ -8,7 +8,6 @@ from utils.state import load_demo
 from utils.theme import STRETCH, summary_card, room
 from utils.bulk_edit import totals, validate_appliances
 from utils.state import import_guest_data
-from utils.catalog import load, appliance_from_label
 
 def _request_demo_confirmation():
     if st.session_state.get("appliances") or st.session_state.get("history"):
@@ -65,17 +64,6 @@ with room("add", "blue"):
         columns[3].button("Add", type="primary", on_click=_add_appliance, **STRETCH)
         if st.session_state.get("add_error"):
             st.error(st.session_state["add_error"])
-    with st.expander("Add a DOE-labeled product"):
-        product_kind = st.selectbox("Catalog", ["aircons", "refrigerators", "fans"])
-        products = load(product_kind)
-        if not products.empty:
-            labels = products.apply(lambda r: f"{r.brand} {r.model} · {r.capacity:g} {r.capacity_unit}", axis=1)
-            product_index = st.selectbox("Product", products.index, format_func=lambda i: labels.loc[i])
-            qty = st.number_input("Product quantity", 1, 99, 1, key="catalog_qty")
-            hours = st.number_input("Use hours/day", 0.0, 24.0, 4.0, key="catalog_hours")
-            if st.button("Add product"):
-                st.session_state["appliances"].append(appliance_from_label(products.loc[product_index], int(qty), float(hours)))
-                st.rerun()
 
 with room("list", "white"):
     apps = st.session_state["appliances"]
