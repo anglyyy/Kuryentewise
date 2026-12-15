@@ -10,6 +10,7 @@ from sklearn.pipeline import make_pipeline
 
 from utils.catalog import upgrade_options
 from utils.estimator import duty_cycle, total_kwh
+from utils.tou import shift_savings
 
 # Each phrase is an example for the supervised intent classifier.
 TRAINING = {
@@ -22,6 +23,7 @@ TRAINING = {
  "total": ["total usage", "overall kwh", "pila tanan kwh", "magkano lahat", "total bill amount", "my household total", "sum of all recorded kwh", "how much electricity have i used in total", "total kwh across my bills", "add up my bill usage", "kinatibuk-ang konsumo", "pila tanan nakong konsumo", "total nga kwh nako", "kabuuang kuryenteng nagamit", "magkano lahat ng mga bill", "kabuuang konsumo ko", "all time electricity total", "sum my monthly readings"],
  "help": ["help", "what can you do", "unsa imong mahimo", "paano gamitin ito", "how to ask", "tabang", "what questions can i ask", "how can you help with my electricity", "show me supported questions", "explain how to use the app", "tabangi ko unsaon paggamit", "unsa akong ipangutana", "unsaon paggamit ani nga app", "paano gamitin ang KuryenteWise", "anong tanong ang pwede ko itanong", "tulong sa paggamit ng app", "instructions for this advisor", "what topics can you answer"],
  "upgrade": ["should i replace my aircon", "which aircon model is most efficient", "is it worth buying an inverter aircon", "what is the best energy efficient refrigerator", "recommend a more efficient fan", "upgrade my old appliance", "which model has the best energy label", "replace my old aircon to save", "ano ang pinaka matipid na aircon", "dapat ko bang palitan ang aircon ko", "anong ref ang pinaka tipid sa kuryente", "mas matipid na electric fan", "unsa nga aircon ang pinaka tipid", "angay ba nako ilisan akong aircon", "unsa nga modelo ang mas tipid", "pili og mas efficient nga ref", "what should i buy to lower my bill", "star rating recommendation for my appliances"],
+ "best_time": ["what time is best to use the washing machine", "when should i run the washer", "best time to use my iron", "when is the cheapest time to use appliances", "anong oras magandang maglaba", "kailan dapat gamitin ang washing machine", "anong oras gamitin ang plantsa", "kanus-a maayo mogamit sa washing machine", "unsa nga oras gamiton ang washing machine", "kanus-a gamiton ang plantsa", "best time to use rice cooker", "what time should i run my appliance"],
  "other": ["tell me a joke", "weather today", "who won the game", "write my essay", "what is the capital", "good morning", "tell me a story", "what is the time", "book me a flight", "who is the president", "unsa ang lami nga pagkaon", "asa ko makapalit og sapatos", "unsa ang panahon karon", "kinsay modaog sa duwa", "saan ang pinakamalapit na mall", "anong ulam mamaya", "write a poem for me", "how do i fix my car"]}
 
 
@@ -196,6 +198,7 @@ MENTIONS = {
 
 # Words that clearly ask about replacing or buying a more efficient appliance.
 UPGRADE_WORDS = re.compile(r"\b(upgrade|replace|replacement|palitan|ilisan|energy label|star rating|more efficient|mas efficient|mas matipid|best model|which model|inverter model)\b")
+BEST_TIME_WORDS = re.compile(r"\b(best time|what time|when .*\b(use|run)|anong oras|oras.*gamit|kailan.*(gamit|run)|kanus-a.*gamit|unsa nga oras)\b")
 
 
 def _upgrade_reply(appliances, rate):
@@ -238,7 +241,18 @@ def _several_appliances(question, appliances, rate):
     return "\n\n".join(lines)
 
 
-def answer(question, appliances, history, rate, forecast):
+def answer(question, appliances, history, rate, forecast, tou_bands=None):
+    if BEST_TIME_WORDS.search(question.casefold()):
+        match = find_appliance(question, appliances)
+        if not match:
+            return "Add the appliance on Home first. Without time-of-use rates, I can share comfort and load tips but cannot estimate peso savings."
+        if not tou_bands:
+            return "Your settings use a flat rate with no time-of-use bands, so shifting hours does not have estimated peso savings. Comfort and load tips: spread heavy appliances across the day, use an aircon timer, pre-cool the room, then raise the temperature."
+        result = shift_savings(match, tou_bands, rate)
+        if result is None:
+            return f"{match['name']} is not marked shiftable. Choose a flexible appliance in Home to compare time-of-use bands."
+        return (f"Estimated time-of-use saving for {match['name']}: PHP {result['savings_php_month']:.2f} per 30-day month "
+                f"if moved to {result['cheapest_band']}. Assumes your entered start hour, runtime and band rates.")
     if UPGRADE_WORDS.search(question.casefold()):
         return _upgrade_reply(appliances, rate)
     if SAVE_WORDS.search(question.casefold()):

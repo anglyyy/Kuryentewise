@@ -11,11 +11,17 @@
 
 # Changelog
 
-## Unreleased
+## 0.5.0 — 2026-12-15
 
-- Home: edit many appliances at once.
-- Added `prices.csv` template, `scripts/build_prices.py` and `catalog.price_estimate` (not shown in the UI yet).
-- Calculator: each appliance unit has its own watts, hours and kWh.
+- Added an editable appliance table with live estimated 30-day kWh/PHP totals and validated batch actions.
+- Added guest bills and catalog products, guest-only session storage, and one-click account import with duplicate-month protection.
+- Added optional user-entered TOU bands, appliance scheduling, an hourly use chart, and multilingual best-time advice. Flat-rate mode makes no peso-saving claim.
+- Added DOE model comparison, cumulative ownership-cost charts, CSPF scaling for aircons, and break-even estimates.
+- Added price lookup. Ranges without a retailer link or check date are kept in `prices_unverified.csv` and are not shown.
+- Added `supabase_tou_migration.sql` for user TOU settings and scheduling preferences.
+- Added feature regression tests.
+
+## Unreleased
 
 - Confirm before demo data replaces saved data.
 - Refrigerator estimates apply an assumed 42% duty cycle; removed the unsafe "use it one hour less" tip.

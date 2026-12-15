@@ -2,7 +2,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from landing import render as render_landing
+from landing import render as render_landing, auth_dialog
 from models.predictor import session_forecast
 from utils.auth import delete_account, get_current_user, restore_session, sign_out
 from utils.bottom_nav import build_pages, render_bottom_nav
@@ -35,26 +35,33 @@ else:
         st.rerun()
 
 # Visitors can understand and try the app before we ask them to sign in.
-if not user:
+if not user and not st.session_state.get("guest_mode"):
     render_landing()
-    st.stop()
+    if not st.session_state.get("guest_mode"):
+        st.stop()
 
 logo = (Path(__file__).parent / "assets" / "logo.svg").read_text(encoding="utf-8")
 top = st.container(key="kw_top", horizontal=True, horizontal_alignment="distribute", vertical_alignment="center")
 top.image(logo, width=190)
-with top.popover("Account", icon=":material/person:"):
-    st.text(user.email)
-    st.button("Log out", on_click=sign_out)
-    with st.expander("Privacy and account"):
-        st.caption("Deleting removes your account, appliances and bills permanently.")
-        typed = st.text_input("Type DELETE to confirm", key="delete_confirm")
-        if st.button("Delete my account", disabled=typed != "DELETE"):
-            try:
-                delete_account()
-            except Exception:
-                st.error("The account could not be deleted. Run supabase_delete_account.sql, then try again.")
-            else:
-                st.rerun()
+if user:
+    with top.popover("Account", icon=":material/person:"):
+        st.text(user.email)
+        st.button("Log out", on_click=sign_out)
+        with st.expander("Privacy and account"):
+            st.caption("Deleting removes your account, appliances and bills permanently.")
+            typed = st.text_input("Type DELETE to confirm", key="delete_confirm")
+            if st.button("Delete my account", disabled=typed != "DELETE"):
+                try:
+                    delete_account()
+                except Exception:
+                    st.error("The account could not be deleted. Run supabase_delete_account.sql, then try again.")
+                else:
+                    st.rerun()
+else:
+    st.info("Guest mode: your data is not saved. Sign up to keep it.")
+    if st.button("Sign up or log in", key="guest_auth"):
+        st.session_state["auth_choice"] = "Sign up"
+        auth_dialog()
 
 init_state()
 st.session_state["forecast"] = session_forecast(

@@ -1,5 +1,9 @@
 # DOE energy-label catalog
 
+## Store prices
+
+`prices.csv` currently contains indicative ranges supplied in the project brief; the check date and direct retailer URL were not supplied. The app labels these as indicative and asks users to check the store. Replace or supplement them with retailer checks, recording a direct source URL and date. Bounds must satisfy `price_low <= price_typical <= price_high`. Validate with `python scripts/build_prices.py`.
+
 Parsed from the official Philippine Energy Label (PELP) lists by `scripts/build_catalog.py`.
 
 | File | Rows | Source list |

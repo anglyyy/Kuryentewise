@@ -146,7 +146,7 @@ def _app(path, **state):
 def test_custom_appliance_with_zero_watts_shows_error():
     at = _app("home.py", appliances=[], history=[], rate=13.0)
     at.run()
-    at.selectbox[0].select("Other (custom)")
+    at.selectbox[0].select("Other (custom)").run()
     at.text_input[0].input("Water heater")
     submit = next(b for b in at.button if b.label == "Add")
     submit.click().run()

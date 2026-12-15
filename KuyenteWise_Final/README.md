@@ -15,14 +15,14 @@ Track: Web Development + AI
 
 ## Try it without signing in
 
-The public landing page includes an appliance estimator and savings tip. Create an account only when you want to save appliances and bill history, use household forecasts, and download reports.
+The public landing page includes an appliance estimator and savings tip. Choose **Continue as guest** to enter multiple bills and appliances, generate a forecast, and use the dashboard and advisor. Guest data stays in the current Streamlit session and is never sent to Supabase. Sign up or log in and choose **Import guest data** on Home to merge appliances and bills into the account; duplicate bill months keep the account's existing bill.
 
 The code is organized by pages, models, and shared utilities. `VERSION` records the current release label, `CHANGELOG.md` records changes, and Git is the recommended history for team contributions.
 
 ## User guide
 
-1. On the public landing page, try the no-account estimator. Scroll down to log in or sign up.
-2. On Home, set the PHP/kWh rate and add appliances with watts, quantity and hours/day. You may load the sample household.
+1. On the public landing page, try the no-account estimator, continue as guest, or sign up/log in.
+2. On Home, set the PHP/kWh rate and add appliances with watts, quantity and hours/day. Edit the appliance table or apply a batch action. Add multiple DOE-labeled products or load sample data.
 3. Open History and enter each bill's year, month, number of billing days, kWh and PHP total. Existing month entries are updated. You can keep more than 12 months.
 4. Review the forecast, confidence range and data source. Add at least three consecutive bills to use a learned model.
 5. Open Dashboard for appliance cost shares and usage trends. Open Advisor for saving actions, anomaly checks and household-data chat. Use What-If to compare changed hours. Report provides downloads.
@@ -30,12 +30,16 @@ The code is organized by pages, models, and shared utilities. `VERSION` records 
 
 Bills are scaled to a 30-day equivalent for model inputs. The estimate is not a utility bill and depends on the accuracy of entered values.
 
+Home's optional time-of-use settings start blank. Add only bands and rates that apply to your utility plan. Without bands, the app shows comfort and load tips and does not estimate savings from shifting hours. The supplied article mentions a VECO 10 p.m.–7 a.m. window, but a time window alone does not establish that a user's account has discounted TOU pricing, so it is not configured by default.
+
+The **Compare Appliances** page compares DOE models of the same category and similar capacity. Aircon use scales by DOE CSPF ratio. Prices are never prefilled from unsourced claims; type a store price when no verified CSV estimate exists. Any available price is labeled with its check date and source.
+
 ## AI components
 
 | Component | Algorithm/model | Specific AI service or API | Purpose |
 |---|---|---|---|
 | Forecast | Linear Regression, Random Forest, Gradient Boosting; selected by validation MAE, evaluated by household splits | No external AI API; local scikit-learn | Predict next 30-day kWh from the last three bills, the month and the household's appliance estimate; compare with naive last bill, show test metrics and an 80% residual range |
-| Question intent | TF-IDF character 2–5-grams + Logistic Regression (C=10); 3-fold cross-validation; trained once per server with `st.cache_resource` | No external AI API; local scikit-learn | Classify English, Tagalog and Cebuano questions into nine intents (biggest, appliance, latest bill, forecast, save, anomaly, total, help, off-topic). Questions below 40% confidence get a "please rephrase" reply |
+| Question intent | TF-IDF character 2–5-grams + Logistic Regression (C=10); 3-fold cross-validation; trained once per server with `st.cache_resource` | No external AI API; local scikit-learn | Classify English, Tagalog and Cebuano questions into ten intents, including best time to use an appliance. Questions below 40% confidence get a "please rephrase" reply |
 | Appliance matching | Alias rules (ac, a/c, air con, aircon, fridge, ref) plus name/word matching | No external AI API; local Python rules | Link questions and saving tips to the right appliance; unknown appliances get an "add it on Home" reply |
 | Saving recommendations | Appliance action rules ranked by calculated kWh and PHP savings | No external AI API; local Python rules | Estimate savings for each household appliance |
 | Anomaly checks | Median/MAD robust z-score (falls back to a 25%-from-median rule when MAD is 0), PHP/kWh median comparison, appliance estimate gap | No external AI API; local Python rules | Flag unusual monthly usage, rates, and estimate gaps, labelled by year and month name |
@@ -79,12 +83,12 @@ flowchart TD
 | Supabase PostgreSQL | User-scoped storage protected by row-level security |
 | pytest | Unit tests |
 
-Exact dependency versions are pinned in `requirements.txt`. Release label: `0.3.0` (`VERSION`). Keep team changes in Git commits and summarize releases in `CHANGELOG.md`.
+Exact dependency versions are pinned in `requirements.txt`. Release label: `0.5.0` (`VERSION`). Keep team changes in Git commits and summarize releases in `CHANGELOG.md`.
 
 ## Setup
 
 1. Create a Supabase project. Enable email/password sign-up. Set the local Site URL to `http://localhost:8501`.
-2. For a new database run `supabase_schema.sql`. For an existing database, run `supabase_auth_migration.sql`, then `supabase_bill_year_days_migration.sql` in the SQL editor.
+2. For a new database run `supabase_schema.sql`, then `supabase_tou_migration.sql`. For an existing database, run `supabase_auth_migration.sql`, then `supabase_bill_year_days_migration.sql` and `supabase_tou_migration.sql` in the SQL editor.
 3. Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml`. Set `SUPABASE_URL` and the publishable/anon `SUPABASE_KEY`. Never commit actual keys; Streamlit Cloud secrets are configured in the app settings.
 4. Create and activate a Python 3.12 virtual environment, then install dependencies:
 
@@ -103,7 +107,11 @@ Edit the copied secrets before signing up. The public estimator is usable withou
 
 ## Tests
 
-Run `pytest -q` from the project root (34 tests). `tests/test_ai_and_forecast.py` covers 30-day normalization, consecutive-month feature building, ranking/savings math, multilingual intent routing and off-topic replies. `ttest_fixes_1_to_9.py` covers the 0.3.0 fixes: the synthetic appliance estimate and optional `appliance_est` column, per-household trends, a falling history staying within the forecast margin, the synthetic-data flag, cached classifier training, the confidence threshold, unknown-appliance and empty-list replies, latest-bill questions, ac/fridge aliases, zero-MAD anomalies and month-name messages, aircon tips for "AC", and Streamlit AppTest checks of the custom-wattage error, the 25–35 billing-days input, the synthetic-data warning and the HTML report's range and source.
+Run `python -m pytest -q` from the project root. `tests/test_new_features.py` covers batch edits, guest session privacy/import and forecast fallback, TOU honesty and multilingual intent classification, price validation and fallback lookup, and comparison break-even math. Existing tests cover forecasting, the advisor, datasets and pages.
+
+## Price data collection
+
+`data/catalog/prices.csv` contains indicative price ranges supplied in the project brief. Midpoints are used as typical estimates when only a range was given. The original text did not provide direct product URLs or a check date, so these rows are labeled unverified and should be checked before purchase. The team can replace them with retailer checks, recording brand, capacity, low/typical/high price, PHP currency, source name and direct URL, date checked, and notes. Require `price_low <= price_typical <= price_high`; validate changes with `python scripts/build_prices.py`.
 
 ## Deploy to Streamlit Community Cloud
 

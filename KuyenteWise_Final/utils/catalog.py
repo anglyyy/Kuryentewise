@@ -12,6 +12,69 @@ from pathlib import Path
 import pandas as pd
 
 CATALOG_DIR = Path(__file__).resolve().parents[1] / "data" / "catalog"
+PRICE_COLUMNS = ["category", "type", "brand", "capacity", "price_low", "price_high", "price_typical",
+                 "currency", "source_name", "source_url", "date_checked", "notes"]
+
+
+def price_estimate(category: str, type: str, capacity=None, path=None):
+    """Return source-backed price bounds. Capacity uses an exact match when available;
+    otherwise matching category/type rows are summarized by their median."""
+    import pandas as pd
+    file = Path(path) if path else CATALOG_DIR / "prices.csv"
+    if not file.exists():
+        return None
+    df = pd.read_csv(file).dropna(subset=["category", "type", "price_low", "price_typical", "price_high"])
+    if df.empty:
+        return None
+    category_mask = df.category.astype(str).str.casefold() == str(category).casefold()
+    query_type = str(type).casefold().strip()
+    query_tokens = set(re.findall(r"[a-z0-9]+", query_type))
+    def type_matches(value):
+        folded = str(value).casefold()
+        tokens = set(re.findall(r"[a-z0-9]+", folded))
+        if ("inverter" in tokens) != ("inverter" in query_tokens):
+            return False
+        return query_type in folded or folded in query_type or len(tokens & query_tokens) >= min(2, len(query_tokens))
+    type_mask = df.type.astype(str).apply(type_matches)
+    same = df[category_mask & type_mask]
+    if same.empty:
+        return None
+    exact = same[same.capacity.astype(str).str.casefold() == str(capacity).casefold()] if capacity is not None else same.iloc[0:0]
+    selected = exact if not exact.empty else same
+    row = selected.iloc[0] if not exact.empty else None
+    value = lambda field: float(row[field]) if row is not None else float(selected[field].median())
+    return {"low": value("price_low"), "typical": value("price_typical"), "high": value("price_high"),
+            "date_checked": str(row.date_checked) if row is not None else "; ".join(sorted(selected.date_checked.dropna().astype(str).unique())),
+            "source_name": str(row.source_name) if row is not None else "; ".join(sorted(selected.source_name.dropna().astype(str).unique())),
+            "source_url": str(row.source_url) if row is not None else "; ".join(sorted(selected.source_url.dropna().astype(str).unique())),
+            "notes": str(row.notes) if row is not None else "; ".join(sorted(selected.notes.dropna().astype(str).unique())),
+            "currency": "PHP", "fallback": row is None}
+
+
+def compare_appliances(first, second, hours, rate, years, price_first=None, price_second=None):
+    """DOE-label comparison and cumulative ownership cost; missing prices remain explicit."""
+    from utils.estimator import appliance_kwh
+    entries = []
+    reference_cspf = float(first.get("efficiency", 1) or 1)
+    for item, price in ((first, price_first), (second, price_second)):
+        if item.get("category") == "refrigerator":
+            kwh = float(item["monthly_kwh"])
+        elif item.get("category") == "aircon":
+            kwh = appliance_kwh(item["watts"], 1, hours, 30, item.get("product_name", "")) * reference_cspf / float(item.get("efficiency", 1) or 1)
+        else:
+            kwh = appliance_kwh(item["watts"], 1, hours, 30, item.get("product_name", ""))
+        entries.append({"kwh_month": kwh, "cost_month": kwh * rate, "price": None if price is None else float(price)})
+    savings = entries[0]["cost_month"] - entries[1]["cost_month"]
+    if any(x["price"] is None for x in entries):
+        breakeven = None
+    elif savings <= 0:
+        breakeven = None
+    else:
+        breakeven = (entries[1]["price"] - entries[0]["price"]) / savings if entries[1]["price"] > entries[0]["price"] else 0
+    for item in entries:
+        item["total_cost"] = None if item["price"] is None else item["price"] + item["cost_month"] * years * 12
+    return {"items": entries, "savings_month": savings, "breakeven_month": breakeven,
+            "price_missing": any(x["price"] is None for x in entries), "years": years}
 
 # Cooling capacity (kW) printed on DOE labels for each common "horsepower" size.
 HP_TO_KW = {0.5: 1.47, 0.6: 1.67, 0.75: 2.05, 1.0: 2.64, 1.5: 3.52, 2.0: 5.28, 2.5: 6.6, 3.0: 8.8}
@@ -161,41 +224,21 @@ def appliance_from_label(row, qty: int = 1, hours: float = 4.0) -> dict:
     return {"name": f"Electric fan ({label})", "watts": round(float(row["watts"])), "qty": int(qty), "hours": float(hours)}
 
 
-def price_estimate(category: str, type: str, capacity: float, prices: pd.DataFrame | None = None):
-    """Price from data/catalog/prices.csv: exact capacity, else the type's median, else None."""
-    if prices is None:
-        path = CATALOG_DIR / "prices.csv"
-        if not path.exists():
-            return None
-        prices = pd.read_csv(path)
-    same = prices[(prices.category.astype(str).str.casefold() == category.casefold())
-                  & (prices.type.astype(str).str.casefold() == type.casefold())
-                  & prices.price_typical.notna()]
-    if same.empty:
-        return None
-    exact = same[pd.to_numeric(same.capacity, errors="coerce") == capacity]
-    used = exact if not exact.empty else same
-    return {"low": float(used.price_low.median()), "typical": float(used.price_typical.median()),
-            "high": float(used.price_high.median()), "as_of": str(used.date_checked.min()),
-            "source": ", ".join(sorted(set(used.source_name.astype(str)))), "exact": not exact.empty}
-
-
-def price_key(name: str):
-    """(category, type, capacity) used to look an appliance name up in prices.csv, or None."""
+def price_line(name: str, path=None) -> str:
+    """One line for an appliance card, from source-backed rows in prices.csv."""
     folded = name.casefold()
+    inverter = " inverter" if "inverter" in folded else ""
+    found = None
     if re.search(r"\b(aircon|air[\s-]?con)\b", folded):
+        hp = parse_hp(name)
         kind = "split" if "split" in folded else "window"
-        return "aircon", f"{kind} inverter" if "inverter" in folded else kind, parse_hp(name)
-    if "fan" in folded:
-        return "fan", next((k for k in ("ceiling", "wall", "desk", "stand") if k in folded), "stand"), None
-    if re.search(r"\b(ref|fridge|refrigerator)\b", folded):
-        return "refrigerator", "inverter" if "inverter" in folded else "standard", None
-    return None
-
-
-def price_line(name: str, prices: pd.DataFrame | None = None) -> str:
-    key = price_key(name)
-    found = price_estimate(*key, prices=prices) if key else None
+        found = price_estimate("aircon", kind + " type" + inverter, f"{hp:.1f} HP" if hp else None, path)
+    elif "fan" in folded:
+        kind = next((k for k in ("ceiling", "wall", "desk", "stand") if k in folded), "stand")
+        found = price_estimate("fan", kind + " fan", path=path)
+    elif re.search(r"\b(ref|fridge|refrigerator)\b", folded):
+        found = price_estimate("refrigerator", "refrigerator" + inverter, path=path)
     if not found:
         return "Store price: not added yet"
-    return f"Est. store price PHP {found['low']:,.0f}-{found['high']:,.0f}, checked {found['as_of']}. Check the store."
+    return (f"Est. store price PHP {found['low']:,.0f}-{found['high']:,.0f}, "
+            f"checked {found['date_checked']}. Check the store.")

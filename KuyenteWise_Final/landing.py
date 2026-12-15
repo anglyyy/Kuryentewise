@@ -352,3 +352,9 @@ def render():
 
     with st.container(key="room_footer"):
         st.markdown('<div class="kw-footer">KuryenteWise · BSIT-3B · Applications Development and Emerging Technologies</div>', unsafe_allow_html=True)
+    if st.button("Continue as guest", key="continue_guest"):
+        st.session_state["guest_mode"] = True
+        st.session_state["appliances"] = []
+        st.session_state["history"] = []
+        st.session_state["rate"] = 13.0
+        st.rerun()

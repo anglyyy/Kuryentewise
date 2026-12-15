@@ -25,6 +25,16 @@ DEMO_HISTORY = [
 
 def init_state():
     """Load the account before any page reads its data or attempts an autosave."""
+    if st.session_state.get("guest_mode") and not st.session_state.get("user_id"):
+        st.session_state.setdefault("appliances", [])
+        st.session_state.setdefault("history", [])
+        st.session_state.setdefault("rate", DEFAULT_RATE_PER_KWH)
+        return
+    if st.session_state.get("guest_mode") and st.session_state.get("user_id"):
+        st.session_state["guest_appliances"] = [dict(a) for a in st.session_state.get("appliances", [])]
+        st.session_state["guest_history"] = [dict(b) for b in st.session_state.get("history", [])]
+        st.session_state["guest_import_pending"] = True
+        st.session_state["guest_mode"] = False
     user_id = st.session_state["user_id"]
     if st.session_state.get("_household_owner") == user_id:
         return
@@ -37,8 +47,29 @@ def init_state():
     st.session_state["appliances"] = data.get("appliances", [])
     st.session_state["history"] = sorted([{**h, "year": int(h.get("year", 2026)), "days": int(h.get("days", 30))} for h in data.get("history", [])], key=lambda h: (h["year"], h["month"]))
     st.session_state["rate"] = float(data.get("rate", DEFAULT_RATE_PER_KWH))
+    st.session_state["tou_bands"] = data.get("tou_bands", [])
     st.session_state["_household_owner"] = user_id
     st.session_state["_saved_snapshot"] = _snapshot()
+
+
+def merge_guest_data(account_apps, account_history, guest_apps, guest_history):
+    """Merge guest rows into an account, preserving account entries and unique bill months."""
+    apps = [dict(a) for a in account_apps]
+    known_apps = {(a.get("name"), a.get("watts"), a.get("qty"), a.get("hours")) for a in apps}
+    apps.extend(dict(a) for a in guest_apps if (a.get("name"), a.get("watts"), a.get("qty"), a.get("hours")) not in known_apps)
+    bills = {(int(b.get("year", 2026)), int(b["month"])): dict(b) for b in account_history}
+    for bill in guest_history:
+        bills.setdefault((int(bill.get("year", 2026)), int(bill["month"])), dict(bill))
+    return apps, sorted(bills.values(), key=lambda b: (int(b.get("year", 2026)), int(b["month"])))
+
+
+def import_guest_data():
+    apps, bills = merge_guest_data(st.session_state.get("appliances", []), st.session_state.get("history", []),
+                                   st.session_state.get("guest_appliances", []), st.session_state.get("guest_history", []))
+    st.session_state["appliances"], st.session_state["history"] = apps, bills
+    st.session_state.pop("guest_appliances", None)
+    st.session_state.pop("guest_history", None)
+    st.session_state.pop("guest_import_pending", None)
 
 
 def load_demo():
@@ -49,12 +80,14 @@ def load_demo():
 
 def _snapshot():
     return json.dumps(
-        [st.session_state["rate"], st.session_state["appliances"], st.session_state["history"]],
+        [st.session_state["rate"], st.session_state["appliances"], st.session_state["history"], st.session_state.get("tou_bands", [])],
         sort_keys=True,
     )
 
 
 def autosave():
+    if st.session_state.get("guest_mode"):
+        return
     user_id = st.session_state.get("user_id")
     if not user_id or st.session_state.get("_household_owner") != user_id:
         return
@@ -62,7 +95,7 @@ def autosave():
     if snapshot == st.session_state.get("_saved_snapshot"):
         return
     try:
-        db.save_profile(user_id, st.session_state["rate"], st.session_state["appliances"], st.session_state["history"])
+        db.save_profile(user_id, st.session_state["rate"], st.session_state["appliances"], st.session_state["history"], st.session_state.get("tou_bands", []))
     except Exception:
         st.error("Your latest changes are still in this tab. Retry the save before logging out.")
         st.button("Retry save")

@@ -10,6 +10,7 @@ MENU = (
     ("views/3_AI_Advisor.py", "AI Advisor", "Advisor", "lightbulb"),
     ("views/4_What_If_Simulator.py", "What If Simulator", "What-If", "tune"),
     ("views/5_Report.py", "Report", "Report", "description"),
+    ("views/6_Compare_Appliances.py", "Compare Appliances", "Compare", "compare_arrows"),
 )
 
 
@@ -29,8 +30,8 @@ def render_bottom_nav(current_page, pages):
     border-top: 1px solid #dce5ef; box-shadow: 0 -3px 18px #19365b12;
     padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-.st-key-kw_bottom_nav [data-testid="stHorizontalBlock"] {
-    display: grid !important; grid-template-columns: repeat(6, minmax(0,1fr));
+    .st-key-kw_bottom_nav [data-testid="stHorizontalBlock"] {
+    display: grid !important; grid-template-columns: repeat(7, minmax(0,1fr));
     gap: 0 !important; max-width: 700px; margin: 0 auto; width: 100%;
 }
 .st-key-kw_bottom_nav [data-testid="stColumn"] { min-width: 0 !important; width: 100% !important; }
@@ -51,7 +52,7 @@ def render_bottom_nav(current_page, pages):
 }
 </style>""", unsafe_allow_html=True)
     with st.container(key="kw_bottom_nav"):
-        for col, page, (_, _, label, icon) in zip(st.columns(6), pages, MENU):
+        for col, page, (_, _, label, icon) in zip(st.columns(7), pages, MENU):
             key = "kw_active" if page.url_path == current_page.url_path else f"kw_nav_{icon}"
             with col.container(key=key):
                 st.page_link(page, label=label, icon=f":material/{icon}:", **STRETCH)

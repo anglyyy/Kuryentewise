@@ -1,35 +1,41 @@
-"""Validate data/catalog/prices.csv. Run: python scripts/build_prices.py"""
-import sys
+"""Validate source-backed appliance prices before the team uses them."""
+import argparse
 from pathlib import Path
-
+import sys
 import pandas as pd
 
-PATH = Path(__file__).resolve().parents[1] / "data" / "catalog" / "prices.csv"
-COLUMNS = ["category", "type", "brand", "capacity", "price_low", "price_high", "price_typical",
-           "currency", "source_name", "source_url", "date_checked", "notes"]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from utils.catalog import PRICE_COLUMNS
 
 
-def validate(df):
-    missing = [c for c in COLUMNS if c not in df.columns]
+def validate_prices(path):
+    frame = pd.read_csv(path, dtype=str, keep_default_na=False)
+    missing = [column for column in PRICE_COLUMNS if column not in frame.columns]
     if missing:
-        return [f"Missing columns: {', '.join(missing)}"]
-    errors = []
-    for i, row in df[df.category != "TEMPLATE"].iterrows():
-        line = f"Line {i + 2}"
-        low, typical, high = (pd.to_numeric(row[c], errors="coerce") for c in ("price_low", "price_typical", "price_high"))
-        if not 0 < low <= typical <= high:
-            errors.append(f"{line}: need 0 < price_low <= price_typical <= price_high.")
-        for column in ("category", "type", "source_name", "date_checked"):
-            if pd.isna(row[column]) or not str(row[column]).strip():
-                errors.append(f"{line}: {column} is required.")
-        if pd.notna(row.date_checked) and pd.isna(pd.to_datetime(row.date_checked, format="%Y-%m-%d", errors="coerce")):
-            errors.append(f"{line}: date_checked must be YYYY-MM-DD.")
-        if row.currency != "PHP":
-            errors.append(f"{line}: currency must be PHP.")
-    return errors
+        raise ValueError("Missing required columns: " + ", ".join(missing))
+    for number, row in frame.iterrows():
+        if str(row.category).upper() == "TEMPLATE":
+            continue
+        label = f"row {number + 2}"
+        if not row.date_checked.strip() or not row.source_name.strip() or not row.source_url.strip():
+            raise ValueError(f"{label}: date_checked, source_name and source_url are required")
+        if any(row[k].strip().casefold() == "not supplied" for k in ("date_checked", "source_url")):
+            raise ValueError(f"{label}: 'Not supplied' is not a real source link or check date")
+        try:
+            low, typical, high = (float(row[key]) for key in ("price_low", "price_typical", "price_high"))
+        except ValueError:
+            raise ValueError(f"{label}: price_low, price_typical and price_high must be numbers") from None
+        if not low <= typical <= high:
+            raise ValueError(f"{label}: require price_low <= price_typical <= price_high")
+    return True
 
 
 if __name__ == "__main__":
-    problems = validate(pd.read_csv(PATH))
-    print("\n".join(problems) or "prices.csv is valid.")
-    sys.exit(bool(problems))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("path", nargs="?", default="data/catalog/prices.csv")
+    args = parser.parse_args()
+    try:
+        validate_prices(Path(args.path))
+    except (ValueError, FileNotFoundError) as exc:
+        raise SystemExit(f"Invalid prices file: {exc}")
+    print("Price file is valid.")

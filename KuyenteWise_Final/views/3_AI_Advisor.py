@@ -24,7 +24,7 @@ def fill(text):
 def ask():
  question=st.session_state.get("ask_box","").strip()
  if question:
-  chat.extend([{"role":"user","content":question},{"role":"assistant","content":answer(question,apps,history,rate,forecast)}])
+  chat.extend([{"role":"user","content":question},{"role":"assistant","content":answer(question,apps,history,rate,forecast,st.session_state.get("tou_bands", []))}])
   st.session_state["ask_box"]=""
 
 chips="".join(f".stApp .st-key-idea_{i} button{{background:{bg} !important;border:0 !important}}.stApp .st-key-idea_{i} button,.stApp .st-key-idea_{i} button *{{color:{fg} !important}}" for i,(_,_,_,bg,fg) in enumerate(IDEAS))
@@ -55,8 +55,12 @@ with room("actions", "white"):
   st.subheader("Upgrade options from DOE energy labels")
   if options:
    import pandas as pd
-   st.dataframe(pd.DataFrame([{"Appliance":o["appliance"],"Labelled model":f"{o['brand']} {o['model']}","DOE label":o["control_no"],"Saves kWh/month":o["saved_kwh"],"Saves PHP/month":o["saved_php"]} for o in options]),hide_index=True,use_container_width=True)
-   st.caption("Estimates from DOE Philippine Energy Label data and your own hours. Check price and payback before buying.")
+   st.dataframe(pd.DataFrame([{"Appliance":o["appliance"],"Labelled model":f"{o['brand']} {o['model']}","DOE label":o["control_no"],"Estimated saving kWh/month":o["saved_kwh"],"Estimated saving PHP/month":o["saved_php"]} for o in options]),hide_index=True,use_container_width=True)
+   st.caption("Estimates from DOE Philippine Energy Label data and your own hours. No store price is assumed. Enter the extra purchase cost to estimate payback.")
+   for i, option in enumerate(options):
+    extra = st.number_input(f"Extra price to upgrade {option['appliance']} (PHP; check the store)", min_value=0.0, value=0.0, key=f"upgrade_extra_{i}")
+    if extra > 0 and option["saved_php"] > 0:
+     st.caption(f"Estimated payback: {extra/option['saved_php']:.1f} months at this usage and rate.")
   else: st.info("No clearly better labelled model found for your current appliances.")
  if history:
   from utils.benchmarks import peer_comparison
