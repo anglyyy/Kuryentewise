@@ -188,14 +188,25 @@ PRICE_OPTIONS = (
 )
 
 
-def _price_cards():
+def _matching_options(names):
+    """Only the price options that fit the appliances the user chose."""
+    names = [n.lower() for n in names]
+    wanted = {
+        "Aircon": any("aircon" in n and "inverter" not in n for n in names),
+        "Electric": any("fan" in n for n in names),
+        "Refrigerator": any("refrigerator" in n for n in names),
+    }
+    return [option for option in PRICE_OPTIONS if wanted[option[1].split()[0]]]
+
+
+def _price_cards(options):
     """The energy-saving options as cards, styled like the appliance cards."""
     cards = "".join(
         f'<div class="kw-tile"><div class="pic"><img src="{_image_uri(image)}" alt=""></div>'
         f'<div class="nm">{name}</div>'
         f'<div class="kw" style="font-size:1.25rem">PHP {price}</div>'
         f'<div class="ft">Estimated price</div></div>'
-        for name, image, price in PRICE_OPTIONS)
+        for name, image, price in options)
     st.markdown(f'<div class="kw-tiles">{cards}</div>', unsafe_allow_html=True)
 
 
@@ -235,9 +246,11 @@ with room("list", "white"):
             st.markdown("**Recommendations to use less electricity**")
             for app_name in dict.fromkeys(a["name"] for a in apps):
                 st.markdown(f"**{app_name}:** {_recommendation(app_name)}")
-            st.markdown("**Estimated prices of energy-saving options**")
-            _price_cards()
-            st.caption("Estimate only, not verified. Check the store before buying.")
+            options = _matching_options(a["name"] for a in apps)
+            if options:
+                st.markdown("**Estimated prices of energy-saving options**")
+                _price_cards(options)
+                st.caption("Estimate only, not verified. Check the store before buying.")
 
 with room("rate", "blue"):
     center_title("Rate and data", caps=True)
