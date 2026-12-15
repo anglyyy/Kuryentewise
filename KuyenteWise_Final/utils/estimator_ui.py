@@ -78,13 +78,19 @@ def _clear() -> None:
     st.session_state["public_items"] = []
 
 
+def _hours_from_kwh(name: str, watts_key: str, hours_key: str, kwh_key: str) -> None:
+    """A typed kWh changes the daily hours, so watts, hours and kWh always agree."""
+    full_day = appliance_kwh(st.session_state[watts_key], 1, 24, name=name)
+    st.session_state[hours_key] = min(24.0, 24.0 * st.session_state[kwh_key] / full_day)
+
+
 def _card(name: str, qty: int, watts: int, hours: float, kwh: float, cost: float) -> str:
     uri = _image_uri(name)
     inner = f'<img src="{uri}" alt="{escape(name)}">' if uri else '<span class="ph">⚡</span>'
     return (
         f'<div class="kw-ap"><div class="kw-ap-arch">{inner}</div>'
         f"<h4>{escape(name)}</h4>"
-        f"<small>{qty} × {watts:,} W · {hours:g} h/day · {kwh:,.1f} kWh</small>"
+        f"<small>{qty} × {watts:,} W · {round(hours, 2):g} h/day · {kwh:,.1f} kWh</small>"
         f'<div class="price">PHP {cost:,.2f}</div></div>'
     )
 
@@ -101,20 +107,28 @@ def render_estimator(open_auth) -> None:
                             max_selections=MAX_PICK, key="public_appliances")
     rate = rate_column.number_input("Your PHP/kWh rate", min_value=1.0, max_value=100.0, value=float(DEFAULT_RATE_PER_KWH), step=0.1, key="public_rate")
 
-    # One row per chosen appliance, each with its own quantity, watts, hours and kWh.
+    # One row per unit, so two aircons can have different watts, hours and kWh.
     picked = []
     for name in names:
-        columns = st.columns([2, 1, 1, 1, 1], vertical_alignment="bottom")
-        columns[0].markdown(f"**{name}**")
-        quantity = columns[1].number_input("How many?", min_value=1, max_value=20, value=1, key=f"public_qty_{name}")
-        watts = columns[2].number_input("Watts each", min_value=1, max_value=10000,
-                                        value=int(COMMON_APPLIANCES[name]), step=5, key=f"public_watts_{name}")
         is_fridge = duty_cycle(name) < 1
-        hours = columns[3].number_input("Hours plugged in daily" if is_fridge else "Hours used daily", min_value=0.0, max_value=24.0,
-                                        value=24.0 if is_fridge else 4.0, step=0.5, key=f"public_hours_{name}")
-        kwh = appliance_kwh(watts, quantity, hours, name=name)
-        columns[4].text_input("kWh a month", value=f"{kwh:,.1f}", disabled=True, key=f"public_kwh_{name}_{kwh}")
-        picked.append({"name": name, "qty": int(quantity), "watts": int(watts), "hours": float(hours)})
+        quantity = 1
+        unit = 0
+        while unit < quantity:
+            columns = st.columns([2, 1, 1, 1, 1], vertical_alignment="bottom")
+            if unit == 0:
+                quantity = int(columns[1].number_input("How many?", min_value=1, max_value=20, value=1, key=f"public_qty_{name}"))
+            columns[0].markdown(f"**{name}**" + (f" — unit {unit + 1}" if quantity > 1 else ""))
+            watts_key, hours_key, kwh_key = (f"public_{field}_{name}_{unit}" for field in ("watts", "hours", "kwh"))
+            watts = columns[2].number_input("Watts", min_value=1, max_value=10000,
+                                            value=int(COMMON_APPLIANCES[name]), step=5, key=watts_key)
+            st.session_state.setdefault(hours_key, 24.0 if is_fridge else 4.0)
+            hours = columns[3].number_input("Hours plugged in daily" if is_fridge else "Hours used daily",
+                                            min_value=0.0, max_value=24.0, step=0.5, key=hours_key)
+            st.session_state[kwh_key] = float(appliance_kwh(watts, 1, hours, name=name))
+            columns[4].number_input("kWh a month", min_value=0.0, step=1.0, format="%.1f", key=kwh_key,
+                                    on_change=_hours_from_kwh, args=(name, watts_key, hours_key, kwh_key))
+            picked.append({"name": name, "qty": 1, "watts": int(watts), "hours": float(hours)})
+            unit += 1
 
     label = "Add appliances" if len(picked) > 1 else "Add appliance"
     if st.button(label, type="primary", icon=":material/add:", key="public_add", disabled=not picked):
