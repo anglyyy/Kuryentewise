@@ -241,13 +241,26 @@ def _several_appliances(question, appliances, rate):
     return "\n\n".join(lines)
 
 
+def _flat_rate_time_reply(app, rate):
+    """Best-time advice for one appliance when every hour costs the same."""
+    hourly = app["watts"] * app["qty"] * duty_cycle(app["name"]) / 1000
+    cost = f"{app['name']} uses about {hourly:.2f} kWh (PHP {hourly * rate:,.2f}) per hour of use."
+    if "aircon" in appliance_kinds(app["name"]):
+        return (f"Best time for {app['name']}: evening to early morning, when it is cooler outside and the unit "
+                f"works less to cool the room. From about 11 AM to 3 PM it usually works hardest, so use a fan then "
+                f"if it is comfortable enough. {cost} Your rate is flat, so the hour does not change the price per kWh; "
+                f"you save by using less. Set it to 24–25°C, close doors and curtains, and set a timer.")
+    return (f"Your rate is flat, so {app['name']} costs the same per kWh at any hour, so shifting hours has no estimated peso savings. {cost} "
+            f"To save, shorten how long you run it.")
+
+
 def answer(question, appliances, history, rate, forecast, tou_bands=None):
     if BEST_TIME_WORDS.search(question.casefold()):
         match = find_appliance(question, appliances)
         if not match:
             return "Add the appliance on Home first. Without time-of-use rates, I can share comfort and load tips but cannot estimate peso savings."
         if not tou_bands:
-            return "Your settings use a flat rate with no time-of-use bands, so shifting hours does not have estimated peso savings. Comfort and load tips: spread heavy appliances across the day, use an aircon timer, pre-cool the room, then raise the temperature."
+            return _flat_rate_time_reply(match, rate)
         result = shift_savings(match, tou_bands, rate)
         if result is None:
             return f"{match['name']} is not marked shiftable. Choose a flexible appliance in Home to compare time-of-use bands."
