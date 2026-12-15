@@ -2,6 +2,7 @@ import streamlit as st
 
 from utils.appliance_picker import appliance_picker, center_title, heading_with_remove
 from utils.appliances import COMMON_APPLIANCES
+from utils.bulk_edit import render_bulk_edit
 from utils.estimator import build_table, total_kwh
 from utils.state import load_demo
 from utils.theme import STRETCH, summary_card, room
@@ -35,6 +36,9 @@ with room("summary", "white"):
     summary = st.empty()
 
 with room("add", "blue"):
+    # Defaults live in session state only; passing value= as well triggers a Streamlit warning.
+    for key, default in (("add_watts", 0), ("add_qty", 1), ("add_hours", 4.0)):
+        st.session_state.setdefault(key, default)
     center_title("Add appliance")
     with st.container(key="add_card"):
         first = st.columns(2)
@@ -45,11 +49,11 @@ with room("add", "blue"):
                                 placeholder="e.g. Electric griddle")
         columns = st.columns(4, vertical_alignment="bottom")
         columns[0].number_input(
-            "Watts", min_value=0, max_value=10000, value=0, key="add_watts",
+            "Watts", min_value=0, max_value=10000, key="add_watts",
             help="Enter the watts from the label or manual." if is_custom
             else f"Leave at 0 to use the typical {COMMON_APPLIANCES[name]:,} W.")
-        columns[1].number_input("Quantity", min_value=1, max_value=50, value=1, key="add_qty")
-        columns[2].number_input("Hours/day", min_value=0.0, max_value=24.0, value=4.0, step=0.5, key="add_hours")
+        columns[1].number_input("Quantity", min_value=1, max_value=50, key="add_qty")
+        columns[2].number_input("Hours/day", min_value=0.0, max_value=24.0, step=0.5, key="add_hours")
         columns[3].button("Add", type="primary", on_click=_add_appliance, **STRETCH)
         if st.session_state.get("add_error"):
             st.error(st.session_state["add_error"])
@@ -108,6 +112,7 @@ with room("data", "white"):
     table = build_table(apps, st.session_state["rate"])
     with tiles:
         appliance_picker(table)
+        render_bulk_edit()
     with summary:
         summary_card(total_kwh(apps), st.session_state["rate"], len(apps),
                      table.sort_values("kWh/month").iloc[-1]["Appliance"])

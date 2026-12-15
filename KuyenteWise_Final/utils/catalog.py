@@ -159,3 +159,43 @@ def appliance_from_label(row, qty: int = 1, hours: float = 4.0) -> dict:
     if row["category"] == "aircon":
         return {"name": f"Aircon ({label})", "watts": round(float(row["watts"])), "qty": int(qty), "hours": float(hours)}
     return {"name": f"Electric fan ({label})", "watts": round(float(row["watts"])), "qty": int(qty), "hours": float(hours)}
+
+
+def price_estimate(category: str, type: str, capacity: float, prices: pd.DataFrame | None = None):
+    """Price from data/catalog/prices.csv: exact capacity, else the type's median, else None."""
+    if prices is None:
+        path = CATALOG_DIR / "prices.csv"
+        if not path.exists():
+            return None
+        prices = pd.read_csv(path)
+    same = prices[(prices.category.astype(str).str.casefold() == category.casefold())
+                  & (prices.type.astype(str).str.casefold() == type.casefold())
+                  & prices.price_typical.notna()]
+    if same.empty:
+        return None
+    exact = same[pd.to_numeric(same.capacity, errors="coerce") == capacity]
+    used = exact if not exact.empty else same
+    return {"low": float(used.price_low.median()), "typical": float(used.price_typical.median()),
+            "high": float(used.price_high.median()), "as_of": str(used.date_checked.min()),
+            "source": ", ".join(sorted(set(used.source_name.astype(str)))), "exact": not exact.empty}
+
+
+def price_key(name: str):
+    """(category, type, capacity) used to look an appliance name up in prices.csv, or None."""
+    folded = name.casefold()
+    if re.search(r"\b(aircon|air[\s-]?con)\b", folded):
+        kind = "split" if "split" in folded else "window"
+        return "aircon", f"{kind} inverter" if "inverter" in folded else kind, parse_hp(name)
+    if "fan" in folded:
+        return "fan", next((k for k in ("ceiling", "wall", "desk", "stand") if k in folded), "stand"), None
+    if re.search(r"\b(ref|fridge|refrigerator)\b", folded):
+        return "refrigerator", "inverter" if "inverter" in folded else "standard", None
+    return None
+
+
+def price_line(name: str, prices: pd.DataFrame | None = None) -> str:
+    key = price_key(name)
+    found = price_estimate(*key, prices=prices) if key else None
+    if not found:
+        return "Store price: not added yet"
+    return f"Est. store price PHP {found['low']:,.0f}-{found['high']:,.0f}, checked {found['as_of']}. Check the store."

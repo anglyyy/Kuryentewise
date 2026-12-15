@@ -3,6 +3,7 @@ from html import escape
 
 import streamlit as st
 
+from utils.catalog import price_line
 from utils.estimator_ui import _image_uri
 
 _CSS = """<style>
@@ -105,7 +106,8 @@ def appliance_picker(table):
                     f'<div class="{cls}"><div class="pic">{pic}</div><div class="nm">{escape(name)}</div>'
                     f'<div class="kw">{float(r["kWh/month"]):,.1f} <small>kWh/mo</small></div>'
                     f'<div class="ft">PHP {float(r["Cost (PHP)"]):,.0f} a month</div>'
-                    f'<div class="ft">{float(r["Watts"]):g} W x {r["Qty"]}, {float(r["Hours/day"]):g} h/day</div></div>',
+                    f'<div class="ft">{float(r["Watts"]):g} W x {r["Qty"]}, {float(r["Hours/day"]):g} h/day</div>'
+                    f'<div class="ft">{escape(price_line(name))}</div></div>',
                     unsafe_allow_html=True)
                 st.button(f"Select {name}", key=f"kwpick_{i}", on_click=_toggle, args=(i,))
 
