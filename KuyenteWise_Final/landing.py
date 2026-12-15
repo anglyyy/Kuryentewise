@@ -357,12 +357,6 @@ def render():
     <div class="kw-banner"><h2>Know your bill before it knows you.</h2><p>Save your household once, and come back whenever the kuryente feels high.</p></div>
     """, unsafe_allow_html=True)
         _open_auth("Start saving", "final_cta", "signup")
-        if st.button("Continue as guest", key="continue_guest"):
-            st.session_state["guest_mode"] = True
-            st.session_state["appliances"] = []
-            st.session_state["history"] = []
-            st.session_state["rate"] = 13.0
-            st.rerun()
 
     with st.container(key="room_footer"):
         st.markdown('<div class="kw-footer">KuryenteWise · BSIT-3B · Applications Development and Emerging Technologies</div>', unsafe_allow_html=True)

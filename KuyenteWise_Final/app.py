@@ -57,11 +57,6 @@ if user:
                     st.error("The account could not be deleted. Run supabase_delete_account.sql, then try again.")
                 else:
                     st.rerun()
-else:
-    st.info("Guest mode: your data is not saved. Sign up to keep it.")
-    if st.button("Sign up or log in", key="guest_auth"):
-        st.session_state["auth_choice"] = "Sign up"
-        auth_dialog()
 
 init_state()
 st.session_state["forecast"] = session_forecast(
