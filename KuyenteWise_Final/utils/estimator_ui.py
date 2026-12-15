@@ -54,6 +54,13 @@ CSS = """
 .kw-ap small { color:#4a5878; }
 .kw-ap .price { font-weight:800; color:#0b4a8b; font-size:1.1rem; margin-top:.1rem; }
 .kw-empty { background:#fff; border:1px dashed #b9d6ff; border-radius:22px; padding:1.6rem 1rem; text-align:center; color:#4a5878; margin:.6rem 0 1rem; }
+.kw-basis { background:#fff; border-radius:22px; padding:1.1rem 1.4rem; box-shadow:0 10px 28px #143c8c14; margin:.6rem 0 1rem; border-left:6px solid #1a6cc0; }
+.kw-basis small { display:block; letter-spacing:.08em; font-size:.75rem; color:#4a5878; }
+.kw-basis .row { display:flex; gap:1.6rem; flex-wrap:wrap; margin:.3rem 0 .5rem; }
+.kw-basis .row b { display:block; font-size:1.35rem; color:#0b4a8b; }
+.kw-basis .bar { height:12px; background:#e3eeff; border-radius:999px; overflow:hidden; margin:.3rem 0 .5rem; }
+.kw-basis .bar span { display:block; height:100%; background:linear-gradient(90deg,#4da3ef,#1a6cc0); border-radius:999px; }
+.kw-basis p { margin:0; color:#33415c; }
 .stApp .st-key-public_appliances, .stApp .st-key-public_rate { margin-top: 1.5rem; }
 .stApp .st-key-public_add { margin: 1.5rem 0; }
 </style>
@@ -84,6 +91,36 @@ def _hours_from_kwh(name: str, watts_key: str, hours_key: str, kwh_key: str) -> 
     st.session_state[hours_key] = min(24.0, 24.0 * st.session_state[kwh_key] / full_day)
 
 
+def _rate_from_bill() -> None:
+    """A previous bill with its kWh gives the household's real PHP/kWh, so use it as the rate."""
+    bill = st.session_state.get("public_prev_bill", 0.0)
+    kwh = st.session_state.get("public_prev_kwh", 0.0)
+    if bill > 0 and kwh > 0:
+        st.session_state["public_rate"] = float(min(100.0, max(1.0, round(bill / kwh, 2))))
+
+
+def _basis_card(bill: float, bill_kwh: float, est_kwh: float, est_cost: float, rate: float) -> str:
+    """Compare the appliance estimate with the previous bill the visitor typed in."""
+    share = min(100.0, 100.0 * est_kwh / bill_kwh) if bill_kwh else 0.0
+    gap = bill_kwh - est_kwh
+    if abs(gap) <= 0.1 * bill_kwh:
+        note = "Your appliances line up closely with your previous bill."
+    elif gap > 0:
+        note = (f"About {gap:,.0f} kWh (PHP {gap * rate:,.0f}) of your previous bill is not explained by "
+                "these appliances yet. Add more appliances to find where it goes.")
+    else:
+        note = (f"These appliances add up to {-gap:,.0f} kWh more than your previous bill. "
+                "Check the watts and hours, they may be too high.")
+    return (
+        '<div class="kw-basis"><small>COMPARED WITH YOUR PREVIOUS BILL</small>'
+        f'<div class="row"><div>Previous bill<b>PHP {bill:,.2f}</b></div>'
+        f'<div>Previous usage<b>{bill_kwh:,.1f} kWh</b></div>'
+        f'<div>Appliance estimate<b>PHP {est_cost:,.2f}</b></div></div>'
+        f'<div class="bar"><span style="width:{share:.0f}%"></span></div>'
+        f"<p><b>{share:.0f}%</b> of your previous usage is covered. {note}</p></div>"
+    )
+
+
 def _card(name: str, qty: int, watts: int, hours: float, kwh: float, cost: float) -> str:
     uri = _image_uri(name)
     inner = f'<img src="{uri}" alt="{escape(name)}">' if uri else '<span class="ph">⚡</span>'
@@ -102,10 +139,26 @@ def render_estimator(open_auth) -> None:
     st.session_state["public_items"] = items
 
     st.markdown('<div class="kw-section-title">Try it now — no account needed</div>', unsafe_allow_html=True)
+    # Optional: a previous bill gives the estimate something real to be checked against.
+    bill_column, kwh_column, hint_column = st.columns([1, 1, 2], vertical_alignment="bottom")
+    prev_bill = bill_column.number_input("Previous bill (PHP), optional", min_value=0.0, max_value=10000000.0, value=0.0,
+                                         step=100.0, format="%.2f", key="public_prev_bill", on_change=_rate_from_bill,
+                                         help="Leave at 0 to skip. We use it as your basis.")
+    prev_kwh = kwh_column.number_input("kWh on that bill, optional", min_value=0.0, max_value=100000.0, value=0.0,
+                                       step=10.0, format="%.1f", key="public_prev_kwh", on_change=_rate_from_bill,
+                                       help="Find it on your bill. With it we work out your real PHP/kWh rate.")
+    if prev_bill > 0 and prev_kwh > 0:
+        hint_column.caption(f"Your rate from this bill: PHP {prev_bill / prev_kwh:,.2f} per kWh.")
+    elif prev_bill > 0:
+        hint_column.caption("Add the kWh on that bill to use your own rate. Until then we use the rate below.")
+    else:
+        hint_column.caption("Add last month's bill to see how much of it your appliances explain.")
+
     top, rate_column = st.columns([4, 1])
     names = top.multiselect("Choose appliances (up to 5)", list(COMMON_APPLIANCES), default=[next(iter(COMMON_APPLIANCES))],
                             max_selections=MAX_PICK, key="public_appliances")
-    rate = rate_column.number_input("Your PHP/kWh rate", min_value=1.0, max_value=100.0, value=float(DEFAULT_RATE_PER_KWH), step=0.1, key="public_rate")
+    st.session_state.setdefault("public_rate", float(DEFAULT_RATE_PER_KWH))
+    rate = rate_column.number_input("Your PHP/kWh rate", min_value=1.0, max_value=100.0, step=0.1, key="public_rate")
 
     # One row per unit, so two aircons can have different watts, hours and kWh.
     picked = []
@@ -151,6 +204,10 @@ def render_estimator(open_auth) -> None:
         f"<span>{len(rows)} appliance{'s' if len(rows) != 1 else ''} · {total_kwh:,.1f} kWh a month</span></div>",
         unsafe_allow_html=True,
     )
+
+    if prev_bill > 0:
+        bill_kwh = prev_kwh if prev_kwh > 0 else prev_bill / rate
+        st.markdown(_basis_card(prev_bill, bill_kwh, total_kwh, total_cost, rate), unsafe_allow_html=True)
 
     for start in range(0, len(rows), PER_ROW):
         cols = st.columns(PER_ROW)
