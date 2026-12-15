@@ -4,6 +4,7 @@ import pandas as pd
 from utils.appliance_picker import appliance_picker, center_title, heading_with_remove
 from utils.appliances import COMMON_APPLIANCES
 from utils.estimator import build_table, duty_cycle, total_kwh
+from utils.estimator_ui import _image_uri
 from utils.state import load_demo
 from utils.theme import STRETCH, summary_card, room
 from utils.bulk_edit import totals, validate_appliances
@@ -147,6 +148,26 @@ def _high_bill_popup(name, total_php, hour_kwh, hour_php):
         st.rerun()
 
 
+# Name, picture and estimated price range (PHP) of each energy-saving option.
+PRICE_OPTIONS = (
+    ("Split-type inverter aircon, 1.0 HP", "Aircon (1.5 HP inverter)", "18,999 – 29,600"),
+    ("Window inverter aircon, 0.75–1.0 HP (Kolin, LG)", "Aircon (1.0 HP window)", "20,946 – 29,700"),
+    ("Stand or desk fan", "Electric fan (stand)", "1,000 – 4,750"),
+    ("Two-door inverter refrigerator", "Refrigerator", "15,993 – 18,995"),
+)
+
+
+def _price_cards():
+    """The energy-saving options as cards, styled like the appliance cards."""
+    cards = "".join(
+        f'<div class="kw-tile"><div class="pic"><img src="{_image_uri(image)}" alt=""></div>'
+        f'<div class="nm">{name}</div>'
+        f'<div class="kw" style="font-size:1.25rem">PHP {price}</div>'
+        f'<div class="ft">Estimated price</div></div>'
+        for name, image, price in PRICE_OPTIONS)
+    st.markdown(f'<div class="kw-tiles">{cards}</div>', unsafe_allow_html=True)
+
+
 with room("list", "white"):
     apps = st.session_state["appliances"]
     if st.session_state.get("guest_import_pending"):
@@ -179,21 +200,12 @@ with room("list", "white"):
         if not errors and candidate != apps:
             st.session_state["appliances"] = candidate
             st.rerun()
-        left, _ = st.columns(2)
-        with left.container(border=True):
+        with st.container(border=True):
             st.markdown("**Recommendations to use less electricity**")
             for app_name in dict.fromkeys(a["name"] for a in apps):
                 st.markdown(f"**{app_name}:** {_recommendation(app_name)}")
-            st.markdown("""
-**Estimated prices of energy-saving options**
-
-| Item | Estimated price |
-|---|---|
-| Split-type inverter aircon, 1.0 HP | PHP 18,999 – 29,600 |
-| Window inverter aircon, 0.75–1.0 HP (Kolin, LG) | PHP 20,946 – 29,700 |
-| Stand or desk fan | PHP 1,000 – 4,750 |
-| Two-door inverter refrigerator | PHP 15,993 – 18,995 |
-""")
+            st.markdown("**Estimated prices of energy-saving options**")
+            _price_cards()
             st.caption("Estimate only, not verified. Check the store before buying.")
 
 with room("rate", "blue"):
