@@ -65,6 +65,33 @@ with room("add", "blue"):
         if st.session_state.get("add_error"):
             st.error(st.session_state["add_error"])
 
+def _recommendation(name):
+    """One practical way to use less electricity for this appliance."""
+    n = name.lower()
+    if "aircon" in n:
+        if "inverter" in n:
+            return "Set it to 24–25°C, clean the filter every 2 weeks, and use a timer."
+        return ("When you replace it, consider an **inverter split-type** of the right HP for your room. "
+                "For now, set it to 24–25°C and clean the filter every 2 weeks.")
+    if "refrigerator" in n:
+        return "Consider an **inverter refrigerator**. Check the door seal and avoid leaving the door open."
+    if "fan" in n:
+        return "Turn it off when no one is in the room and keep the blades clean."
+    if "bulb" in n or "light" in n:
+        return "Use **LED bulbs** and switch them off when not needed."
+    if "tv" in n:
+        return "Lower the brightness and unplug it or switch off the power strip when not in use."
+    if "washing" in n:
+        return "Wash full loads and air-dry clothes when you can."
+    if "rice cooker" in n:
+        return "Unplug it after cooking instead of leaving it on warm."
+    if "desktop" in n or "laptop" in n or "computer" in n:
+        return "Turn on sleep mode. A **laptop** usually uses less than a desktop."
+    if "heater" in n or "kettle" in n:
+        return "Heat only the water you need and shorten the heating time."
+    return "Use it for fewer hours and unplug it when not in use."
+
+
 with room("list", "white"):
     apps = st.session_state["appliances"]
     if st.session_state.get("guest_import_pending"):
@@ -97,6 +124,22 @@ with room("list", "white"):
         if not errors and candidate != apps:
             st.session_state["appliances"] = candidate
             st.rerun()
+        left, _ = st.columns(2)
+        with left.container(border=True):
+            st.markdown("**Recommendations to use less electricity**")
+            for app_name in dict.fromkeys(a["name"] for a in apps):
+                st.markdown(f"**{app_name}:** {_recommendation(app_name)}")
+            st.markdown("""
+**Estimated prices of energy-saving options**
+
+| Item | Estimated price |
+|---|---|
+| Split-type inverter aircon, 1.0 HP | PHP 18,999 – 29,600 |
+| Window inverter aircon, 0.75–1.0 HP (Kolin, LG) | PHP 20,946 – 29,700 |
+| Stand or desk fan | PHP 1,000 – 4,750 |
+| Two-door inverter refrigerator | PHP 15,993 – 18,995 |
+""")
+            st.caption("Estimate only, not verified. Check the store before buying.")
 
 with room("rate", "blue"):
     center_title("Rate and data", caps=True)
