@@ -5,3 +5,8 @@ backgroundColor = "#F3F8FF"
 secondaryBackgroundColor = "#FFFFFF"
 textColor = "#0A0F1C"
 font = "sans serif"
+
+
+[global]
+# Avoids the "Cached ForwardMsg MISS" connection error by not caching messages.
+minCachedMessageSize = 1000000000
