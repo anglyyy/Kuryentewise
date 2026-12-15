@@ -35,6 +35,7 @@ def _add_appliance():
         "hours": float(s["add_hours"]),
     })
     s["add_error"] = None
+    s["just_added"] = s["appliances"][-1]["name"]
     s["add_name"] = list(COMMON_APPLIANCES)[0]
     s["add_custom"], s["add_watts"], s["add_qty"], s["add_hours"] = "", 0, 1, 4.0
 
@@ -90,6 +91,35 @@ def _recommendation(name):
     if "heater" in n or "kettle" in n:
         return "Heat only the water you need and shorten the heating time."
     return "Use it for fewer hours and unplug it when not in use."
+
+
+# The pop-up appears after Add when the estimated monthly total reaches this amount (PHP).
+HIGH_BILL_PHP = 1000
+
+
+def _price_for(name):
+    """Estimated (not verified) price of the energy-saving option, or None."""
+    n = name.lower()
+    if "aircon" in n and "inverter" not in n:
+        return ("Split-type inverter aircon, 1.0 HP: **PHP 18,999 – 29,600**\n\n"
+                "Window inverter aircon, 0.75–1.0 HP (Kolin, LG): **PHP 20,946 – 29,700**")
+    if "refrigerator" in n:
+        return "Two-door inverter refrigerator: **PHP 15,993 – 18,995**"
+    if "fan" in n:
+        return "Stand or desk fan: **PHP 1,000 – 4,750**"
+    return None
+
+
+@st.dialog("Your estimated bill is high")
+def _high_bill_popup(name, total_php):
+    st.warning(f"Your appliances are estimated at PHP {total_php:,.0f} a month.")
+    st.markdown(f"**Recommendation for {name}:** {_recommendation(name)}")
+    price = _price_for(name)
+    if price:
+        st.markdown(price)
+        st.caption("Estimate only, not verified. Check the store before buying.")
+    if st.button("Got it", type="primary"):
+        st.rerun()
 
 
 with room("list", "white"):
@@ -186,3 +216,9 @@ with room("data", "white"):
         summary_card(total_kwh(apps), st.session_state["rate"], len(apps),
                      table.sort_values("kWh/month").iloc[-1]["Appliance"])
     st.caption("Estimate uses 30 days. Bill = kWh × your rate. Add billed readings in History for forecasting.")
+
+added = st.session_state.pop("just_added", None)
+if added:
+    monthly = sum(row["php_month"] for row in totals(st.session_state["appliances"], float(st.session_state["rate"])))
+    if monthly >= HIGH_BILL_PHP:
+        _high_bill_popup(added, monthly)
