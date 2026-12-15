@@ -88,6 +88,14 @@ html body .stApp [data-testid="stMainBlockContainer"] > [data-testid="stVertical
   width:100% !important; display:flex !important; justify-content:center !important; }
 html body .stApp .st-key-final_cta button {
   width:auto !important; min-width:220px; margin:1.2rem auto 0 !important; }
+/* guest button: outlined pill under Start saving, same size */
+.stApp .st-key-continue_guest, .stApp .st-key-continue_guest [data-testid="stButton"], .stApp .st-key-continue_guest .stButton {
+  width:100% !important; display:flex !important; justify-content:center !important; }
+html body .stApp .st-key-continue_guest button {
+  width:auto !important; min-width:220px; margin:.2rem auto 0 !important; padding:.6rem 1.5rem !important;
+  background:transparent !important; border:1.5px solid #ffffffa0 !important; border-radius:999px !important; box-shadow:none !important; }
+html body .stApp .st-key-continue_guest button * { color:#ffffff !important; font-weight:700 !important; }
+html body .stApp .st-key-continue_guest button:hover { background:#ffffff1f !important; }
 </style>
 """
 
@@ -349,12 +357,12 @@ def render():
     <div class="kw-banner"><h2>Know your bill before it knows you.</h2><p>Save your household once, and come back whenever the kuryente feels high.</p></div>
     """, unsafe_allow_html=True)
         _open_auth("Start saving", "final_cta", "signup")
+        if st.button("Continue as guest", key="continue_guest"):
+            st.session_state["guest_mode"] = True
+            st.session_state["appliances"] = []
+            st.session_state["history"] = []
+            st.session_state["rate"] = 13.0
+            st.rerun()
 
     with st.container(key="room_footer"):
         st.markdown('<div class="kw-footer">KuryenteWise · BSIT-3B · Applications Development and Emerging Technologies</div>', unsafe_allow_html=True)
-    if st.button("Continue as guest", key="continue_guest"):
-        st.session_state["guest_mode"] = True
-        st.session_state["appliances"] = []
-        st.session_state["history"] = []
-        st.session_state["rate"] = 13.0
-        st.rerun()

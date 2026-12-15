@@ -6,10 +6,8 @@ from utils.appliances import COMMON_APPLIANCES
 from utils.estimator import build_table, total_kwh
 from utils.state import load_demo
 from utils.theme import STRETCH, summary_card, room
-from utils.bulk_edit import bulk_update, totals, validate_appliances
+from utils.bulk_edit import totals, validate_appliances
 from utils.state import import_guest_data
-from utils.tou import is_shiftable, shift_savings, hourly_profile
-import plotly.graph_objects as go
 from utils.catalog import load, appliance_from_label
 
 def _request_demo_confirmation():
@@ -111,23 +109,6 @@ with room("list", "white"):
         if not errors and candidate != apps:
             st.session_state["appliances"] = candidate
             st.rerun()
-        with st.expander("Bulk actions"):
-            selected_rows = st.multiselect("Select appliances by row", list(range(1, len(apps)+1)), key="bulk_rows")
-            action = st.selectbox("Action", ["Set hours for selected", "Set quantity for selected", "Multiply watts by X%", "Reset to default watts"], key="bulk_action")
-            value = None
-            if action == "Set hours for selected": value = st.number_input("Hours/day", 0.0, 24.0, 4.0, key="bulk_hours")
-            elif action == "Set quantity for selected": value = st.number_input("Quantity", 1, 99, 1, key="bulk_qty")
-            elif action == "Multiply watts by X%": value = st.number_input("Percent of current watts", 1.0, 1000.0, 100.0, key="bulk_percent")
-            if st.button("Apply to selected", disabled=not selected_rows):
-                kind = {"Set hours for selected": "hours", "Set quantity for selected": "qty",
-                        "Multiply watts by X%": "watts_percent", "Reset to default watts": "reset"}[action]
-                changed = bulk_update(apps, [i-1 for i in selected_rows], kind, value, COMMON_APPLIANCES)
-                changed, errors = validate_appliances(changed)
-                if errors:
-                    for error in errors: st.error(error)
-                else:
-                    st.session_state["appliances"] = changed
-                    st.rerun()
 
 with room("rate", "blue"):
     center_title("Rate and data", caps=True)
@@ -160,43 +141,6 @@ with room("rate", "blue"):
         if no.button("Cancel"):
             st.session_state["confirm_clear"] = False
             st.rerun()
-    with st.expander("Best time to use · optional time-of-use rates"):
-        st.caption("Default: flat rate, no time-of-use bands. Moving use only lowers the bill when your utility charges different rates by time.")
-        bands_df = st.data_editor(pd.DataFrame(st.session_state.get("tou_bands", []), columns=["name", "start", "end", "rate"]),
-            num_rows="dynamic", key="tou_bands_editor", column_config={
-                "name": st.column_config.TextColumn("Band name", required=True),
-                "start": st.column_config.NumberColumn("Start hour", min_value=0, max_value=23, step=1),
-                "end": st.column_config.NumberColumn("End hour", min_value=0, max_value=24, step=1),
-                "rate": st.column_config.NumberColumn("PHP/kWh", min_value=0.01)}, **STRETCH)
-        st.session_state["tou_bands"] = bands_df.dropna().to_dict("records")
-        bands = st.session_state["tou_bands"]
-        for i, appliance in enumerate(st.session_state["appliances"]):
-            cols = st.columns([3, 1, 1])
-            default_shift = appliance.get("shiftable", is_shiftable(appliance["name"]))
-            appliance["shiftable"] = cols[0].checkbox(f"{appliance['name']} · shiftable", value=default_shift, key=f"shiftable_{i}")
-            appliance["start_hour"] = cols[1].number_input("Usual start hour", 0, 23, int(appliance.get("start_hour", 18)), key=f"start_hour_{i}")
-        if bands:
-            result_rows = []
-            for appliance in st.session_state["appliances"]:
-                result = shift_savings(appliance, bands, float(st.session_state["rate"]))
-                if result is not None: result_rows.append({"Appliance": appliance["name"], **result})
-            st.caption("Estimated savings assume the entered start time and a 30-day month.")
-            if result_rows: st.dataframe(pd.DataFrame(result_rows), hide_index=True, **STRETCH)
-            profile = pd.DataFrame(hourly_profile(st.session_state["appliances"], bands, st.session_state["rate"]))
-            chart = go.Figure()
-            for band in bands:
-                start, end = float(band["start"]), float(band["end"])
-                spans = [(start, end)] if start < end else [(start, 24), (0, end)]
-                for lo, hi in spans:
-                    chart.add_vrect(x0=lo-.5, x1=hi-.5, fillcolor="#7FB2FF", opacity=.18, line_width=0,
-                                    annotation_text=f"{band['name']} · PHP {float(band['rate']):g}/kWh" if lo == start else None,
-                                    annotation_position="top left")
-            chart.add_bar(x=profile["hour"], y=profile["kwh"], name="Estimated kWh")
-            chart.update_layout(title="Estimated use per hour · TOU bands shaded", xaxis_title="Hour of day", yaxis_title="Estimated kWh")
-            st.plotly_chart(chart, **STRETCH)
-        else:
-            st.markdown("**Comfort and load tips**")
-            st.write("Spread heavy appliances to avoid using them at the same time. Use the aircon timer, pre-cool the room, then raise the temperature. No peso savings are estimated without your utility's time-of-use rates.")
 
 with room("data", "white"):
     if not apps:
