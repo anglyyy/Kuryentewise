@@ -1,7 +1,7 @@
 import streamlit as st
 from utils.theme import room
 from utils.banner import banner
-from utils.ai_engine import recommendations, detect_anomalies, answer, chat_accuracy
+from utils.ai_engine import detect_anomalies, answer, chat_accuracy
 st.set_page_config(page_title="AI Advisor",page_icon="💡",layout="wide")
 with room("title", "white"):
  banner("AI Energy-Saving Advisor","Local machine-learning classification and household-based rules; no generative AI.","banner_advisor.webp",alt="AI Energy-Saving Advisor")
@@ -45,28 +45,6 @@ with room("chat", "blue"):
    with st.chat_message(item["role"]): st.markdown(item["content"])
  st.caption(f"Intent model: TF-IDF character n-grams + Logistic Regression · 3-fold cross-validated accuracy: {chat_accuracy():.0%}.")
  if chat and st.button("Clear chat"): st.session_state["chat"]=[]; st.rerun()
-with room("actions", "white"):
- if not apps: st.info("Add appliances on Home to personalize advice.")
- else:
-  st.subheader("Ranked saving actions"); st.dataframe(recommendations(apps,rate),hide_index=True,use_container_width=True)
- if apps:
-  from utils.catalog import upgrade_options
-  options=upgrade_options(apps,rate)
-  st.subheader("Upgrade options from DOE energy labels")
-  if options:
-   import pandas as pd
-   st.dataframe(pd.DataFrame([{"Appliance":o["appliance"],"Labelled model":f"{o['brand']} {o['model']}","DOE label":o["control_no"],"Estimated saving kWh/month":o["saved_kwh"],"Estimated saving PHP/month":o["saved_php"]} for o in options]),hide_index=True,use_container_width=True)
-   st.caption("Estimates from DOE Philippine Energy Label data and your own hours. No store price is assumed. Enter the extra purchase cost to estimate payback.")
-   for i, option in enumerate(options):
-    extra = st.number_input(f"Extra price to upgrade {option['appliance']} (PHP; check the store)", min_value=0.0, value=0.0, key=f"upgrade_extra_{i}")
-    if extra > 0 and option["saved_php"] > 0:
-     st.caption(f"Estimated payback: {extra/option['saved_php']:.1f} months at this usage and rate.")
-  else: st.info("No clearly better labelled model found for your current appliances.")
- if history:
-  from utils.benchmarks import peer_comparison
-  import numpy as np
-  usage=float(np.mean([float(r["kwh"])*30/float(r.get("days",30)) for r in history])); peer=peer_comparison(usage)
-  if peer: st.info(f"Your average is {usage:.0f} kWh per 30 days: higher than {peer['percentile']}% of {peer['n']} surveyed Cebu households (median {peer['median_kwh']:.0f} kWh). {peer['note']}")
 with room("checks", "blue"):
  st.subheader("Bill checks")
  checks=detect_anomalies(history,apps,rate)
