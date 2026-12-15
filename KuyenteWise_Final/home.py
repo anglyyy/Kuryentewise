@@ -32,6 +32,12 @@ def _unit_rows(name, qty, is_custom):
                                 args=(name, watts_key, hours_key, kwh_key))
 
 
+def _fill_typical_watts():
+    """When another appliance is picked, show its typical watts (custom appliances start empty)."""
+    name = st.session_state["add_name"]
+    st.session_state["add_watts"] = 0 if name.startswith("Other") else int(COMMON_APPLIANCES[name])
+
+
 def _add_appliance():
     """Runs when Add is pressed. Checks the inputs, saves the appliance, then clears the form."""
     s = st.session_state
@@ -63,7 +69,7 @@ def _add_appliance():
     s["add_error"] = None
     s["just_added"] = qty
     s["add_name"] = list(COMMON_APPLIANCES)[0]
-    s["add_custom"], s["add_watts"], s["add_qty"], s["add_hours"] = "", 0, 1, 4.0
+    s["add_custom"], s["add_watts"], s["add_qty"], s["add_hours"] = "", int(COMMON_APPLIANCES[s["add_name"]]), 1, 4.0
 
 
 # Filled at the end of the page, so it always shows the latest rate and appliances.
@@ -71,12 +77,13 @@ with room("summary", "white"):
     summary = st.empty()
 
 with room("add", "blue"):
-    for key, default in (("add_watts", 0), ("add_qty", 1), ("add_hours", 4.0)):
+    for key, default in (("add_watts", int(next(iter(COMMON_APPLIANCES.values())))), ("add_qty", 1), ("add_hours", 4.0)):
         st.session_state.setdefault(key, default)
     center_title("Add appliance")
     with st.container(key="add_card"):
         first = st.columns(2)
-        name = first[0].selectbox("Appliance", list(COMMON_APPLIANCES) + ["Other (custom)"], key="add_name")
+        name = first[0].selectbox("Appliance", list(COMMON_APPLIANCES) + ["Other (custom)"], key="add_name",
+                                 on_change=_fill_typical_watts)
         is_custom = name.startswith("Other")
         if is_custom:  # the name box only appears for "Other (custom)"
             first[1].text_input("Custom name (required for Other)", max_chars=50, key="add_custom",
@@ -87,7 +94,7 @@ with room("add", "blue"):
             columns[0].number_input(
                 "Watts", min_value=0, max_value=10000, key="add_watts",
                 help="Enter the watts from the label or manual." if is_custom
-                else f"Leave at 0 to use the typical {COMMON_APPLIANCES[name]:,} W.")
+                else f"Typical is {COMMON_APPLIANCES[name]:,} W. Change it to match your appliance's label.")
         columns[1].number_input("Quantity", min_value=1, max_value=50, key="add_qty")
         if qty == 1:
             columns[2].number_input("Hours/day", min_value=0.0, max_value=24.0, step=0.5, key="add_hours")
