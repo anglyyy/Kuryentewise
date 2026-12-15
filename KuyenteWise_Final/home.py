@@ -85,6 +85,11 @@ with room("add", "blue"):
         name = first[0].selectbox("Appliance", list(COMMON_APPLIANCES) + ["Other (custom)"], key="add_name",
                                  on_change=_fill_typical_watts)
         is_custom = name.startswith("Other")
+        # Always show the typical watts for the chosen appliance (even for a stale 0 from before),
+        # and refill whenever the appliance changes. Custom appliances start empty.
+        if st.session_state.get("_add_watts_for") != name:
+            st.session_state["add_watts"] = 0 if is_custom else int(COMMON_APPLIANCES[name])
+            st.session_state["_add_watts_for"] = name
         if is_custom:  # the name box only appears for "Other (custom)"
             first[1].text_input("Custom name (required for Other)", max_chars=50, key="add_custom",
                                 placeholder="e.g. Electric griddle")
