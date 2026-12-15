@@ -13,6 +13,10 @@
 
 ## Unreleased
 
+- Home: edit many appliances at once.
+- Added `prices.csv` template, `scripts/build_prices.py` and `catalog.price_estimate` (not shown in the UI yet).
+- Calculator: each appliance unit has its own watts, hours and kWh.
+
 - Confirm before demo data replaces saved data.
 - Refrigerator estimates apply an assumed 42% duty cycle; removed the unsafe "use it one hour less" tip.
 - Forecast ranges are labelled by how they were calculated.
