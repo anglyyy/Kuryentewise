@@ -3,8 +3,8 @@ import pandas as pd
 
 from utils.appliance_picker import appliance_picker, center_title, heading_with_remove
 from utils.appliances import COMMON_APPLIANCES
-from utils.estimator import build_table, duty_cycle, total_kwh
-from utils.estimator_ui import _image_uri
+from utils.estimator import appliance_kwh, build_table, duty_cycle, total_kwh
+from utils.estimator_ui import _hours_from_kwh, _image_uri
 from utils.state import load_demo
 from utils.theme import STRETCH, summary_card, room
 from utils.bulk_edit import totals, validate_appliances
@@ -16,27 +16,52 @@ def _request_demo_confirmation():
     else:
         load_demo()
 
+def _unit_rows(name, qty, is_custom):
+    """One row per unit, so different brands can have their own watts, hours and kWh."""
+    for i in range(qty):
+        watts_key, hours_key, kwh_key = (f"add_{field}_{name}_{i}" for field in ("watts", "hours", "kwh"))
+        st.session_state.setdefault(watts_key, 0 if is_custom else int(COMMON_APPLIANCES[name]))
+        st.session_state.setdefault(hours_key, 4.0)
+        columns = st.columns([2, 1, 1, 1], vertical_alignment="bottom")
+        columns[0].markdown(f"**{'Custom appliance' if is_custom else name}** — unit {i + 1}")
+        watts = columns[1].number_input("Watts", min_value=0, max_value=10000, step=5, key=watts_key)
+        hours = columns[2].number_input("Hours/day", min_value=0.0, max_value=24.0, step=0.5, key=hours_key)
+        st.session_state[kwh_key] = float(appliance_kwh(watts, 1, hours, name=name))
+        columns[3].number_input("kWh a month", min_value=0.0, step=1.0, format="%.1f", key=kwh_key,
+                                disabled=not watts, on_change=_hours_from_kwh,
+                                args=(name, watts_key, hours_key, kwh_key))
+
+
 def _add_appliance():
     """Runs when Add is pressed. Checks the inputs, saves the appliance, then clears the form."""
     s = st.session_state
     name = s["add_name"]
     is_custom = name.startswith("Other")
     custom = (s.get("add_custom") or "").strip()
-    watts = int(s.get("add_watts") or 0)
     if is_custom and not custom:
         s["add_error"] = "Enter the appliance name in the Custom name box before adding."
         return
-    if is_custom and not watts:
+    qty = int(s["add_qty"])
+    if qty == 1:
+        units = [(int(s.get("add_watts") or 0), float(s["add_hours"]))]
+    else:  # each unit has its own watts and hours
+        units = [(int(s.get(f"add_watts_{name}_{i}") or 0), float(s.get(f"add_hours_{name}_{i}", 4.0)))
+                 for i in range(qty)]
+    if is_custom and not all(watts for watts, _ in units):
         s["add_error"] = "Enter the wattage for your custom appliance. Check its label or manual for the watts (W)."
         return
-    s["appliances"].append({
-        "name": custom if is_custom else name,
-        "watts": watts or COMMON_APPLIANCES[name],
-        "qty": int(s["add_qty"]),
-        "hours": float(s["add_hours"]),
-    })
+    for watts, hours in units:
+        s["appliances"].append({
+            "name": custom if is_custom else name,
+            "watts": watts or COMMON_APPLIANCES[name],
+            "qty": 1,
+            "hours": hours,
+        })
+    for i in range(qty):
+        for field in ("watts", "hours", "kwh"):
+            s.pop(f"add_{field}_{name}_{i}", None)
     s["add_error"] = None
-    s["just_added"] = s["appliances"][-1]["name"]
+    s["just_added"] = qty
     s["add_name"] = list(COMMON_APPLIANCES)[0]
     s["add_custom"], s["add_watts"], s["add_qty"], s["add_hours"] = "", 0, 1, 4.0
 
@@ -56,14 +81,20 @@ with room("add", "blue"):
         if is_custom:  # the name box only appears for "Other (custom)"
             first[1].text_input("Custom name (required for Other)", max_chars=50, key="add_custom",
                                 placeholder="e.g. Electric griddle")
+        qty = int(st.session_state["add_qty"])
         columns = st.columns(4, vertical_alignment="bottom")
-        columns[0].number_input(
-            "Watts", min_value=0, max_value=10000, key="add_watts",
-            help="Enter the watts from the label or manual." if is_custom
-            else f"Leave at 0 to use the typical {COMMON_APPLIANCES[name]:,} W.")
+        if qty == 1:
+            columns[0].number_input(
+                "Watts", min_value=0, max_value=10000, key="add_watts",
+                help="Enter the watts from the label or manual." if is_custom
+                else f"Leave at 0 to use the typical {COMMON_APPLIANCES[name]:,} W.")
         columns[1].number_input("Quantity", min_value=1, max_value=50, key="add_qty")
-        columns[2].number_input("Hours/day", min_value=0.0, max_value=24.0, step=0.5, key="add_hours")
-        columns[3].button("Add", type="primary", on_click=_add_appliance, **STRETCH)
+        if qty == 1:
+            columns[2].number_input("Hours/day", min_value=0.0, max_value=24.0, step=0.5, key="add_hours")
+            columns[3].button("Add", type="primary", on_click=_add_appliance, **STRETCH)
+        else:
+            _unit_rows(name, qty, is_custom)
+            st.button("Add appliances", type="primary", on_click=_add_appliance, **STRETCH)
         if st.session_state.get("add_error"):
             st.error(st.session_state["add_error"])
 
@@ -257,8 +288,8 @@ with room("data", "white"):
 added = st.session_state.pop("just_added", None)
 if added:
     rate = float(st.session_state["rate"])
-    new_app = st.session_state["appliances"][-1]
-    hour_kwh = new_app["watts"] * new_app["qty"] * duty_cycle(new_app["name"]) / 1000
+    new_apps = st.session_state["appliances"][-added:]
+    hour_kwh = sum(a["watts"] * a["qty"] * duty_cycle(a["name"]) for a in new_apps) / 1000
     monthly = sum(row["php_month"] for row in totals(st.session_state["appliances"], rate))
     if monthly >= HIGH_BILL_PHP or hour_kwh >= HIGH_KWH_PER_HOUR:
-        _high_bill_popup(added, monthly, hour_kwh, hour_kwh * rate)
+        _high_bill_popup(new_apps[0]["name"], monthly, hour_kwh, hour_kwh * rate)
