@@ -3,7 +3,7 @@ import pandas as pd
 
 from utils.appliance_picker import appliance_picker, center_title, heading_with_remove
 from utils.appliances import COMMON_APPLIANCES
-from utils.estimator import build_table, total_kwh
+from utils.estimator import build_table, duty_cycle, total_kwh
 from utils.state import load_demo
 from utils.theme import STRETCH, summary_card, room
 from utils.bulk_edit import totals, validate_appliances
@@ -95,6 +95,26 @@ def _recommendation(name):
 
 # The pop-up appears after Add when the estimated monthly total reaches this amount (PHP).
 HIGH_BILL_PHP = 1000
+# It also appears when the added appliance uses at least this many kWh in one hour.
+HIGH_KWH_PER_HOUR = 0.7
+
+
+def _best_time(name):
+    """Better time to use an appliance, from earlier VECO advice on peak demand."""
+    n = name.lower()
+    if "refrigerator" in n:
+        return "Keep it running. Do not switch it off routinely."
+    if "aircon" in n:
+        return "Use it efficiently and avoid unnecessary use from 12:00 noon to 3:00 p.m."
+    if "rice cooker" in n:
+        return "Cook before the peak period when practical. Keep-warm mode also uses electricity."
+    if "water heater" in n:
+        return "Heat water outside 9:00 a.m. to 6:00 p.m. if your routine allows."
+    if any(word in n for word in ("oven", "stove", "induction")):
+        return "Prefer early morning, evening or weekends."
+    if any(word in n for word in ("washing", "dryer", "iron")):
+        return "Before 9:00 a.m. or after 6:00 p.m."
+    return "Use it before 9:00 a.m., after 6:00 p.m. or on weekends when practical."
 
 
 def _price_for(name):
@@ -110,10 +130,15 @@ def _price_for(name):
     return None
 
 
-@st.dialog("Your estimated bill is high")
-def _high_bill_popup(name, total_php):
-    st.warning(f"Your appliances are estimated at PHP {total_php:,.0f} a month.")
+@st.dialog("High electricity use")
+def _high_bill_popup(name, total_php, hour_kwh, hour_php):
+    st.warning(f"{name} uses about {hour_kwh:.2f} kWh (PHP {hour_php:,.2f}) per hour. "
+               f"All your appliances are estimated at PHP {total_php:,.0f} a month.")
     st.markdown(f"**Recommendation for {name}:** {_recommendation(name)}")
+    st.markdown(f"**Better time to use:** {_best_time(name)}")
+    st.caption("Peak-time advice earlier given by VECO, not cheaper billing hours. On 30 Sept 2026, NGCP said "
+               "Visayas supply is tighter in the evening and asked consumers to move heavy tasks, such as ironing, "
+               "to daytime. Never leave irons, dryers or ovens unattended.")
     price = _price_for(name)
     if price:
         st.markdown(price)
@@ -219,6 +244,9 @@ with room("data", "white"):
 
 added = st.session_state.pop("just_added", None)
 if added:
-    monthly = sum(row["php_month"] for row in totals(st.session_state["appliances"], float(st.session_state["rate"])))
-    if monthly >= HIGH_BILL_PHP:
-        _high_bill_popup(added, monthly)
+    rate = float(st.session_state["rate"])
+    new_app = st.session_state["appliances"][-1]
+    hour_kwh = new_app["watts"] * new_app["qty"] * duty_cycle(new_app["name"]) / 1000
+    monthly = sum(row["php_month"] for row in totals(st.session_state["appliances"], rate))
+    if monthly >= HIGH_BILL_PHP or hour_kwh >= HIGH_KWH_PER_HOUR:
+        _high_bill_popup(added, monthly, hour_kwh, hour_kwh * rate)
